@@ -972,6 +972,13 @@ html[dir="rtl"] .about-btn .ab-chev svg{transform:scaleX(-1)}
 .about-btn .ab-chev,.ord-icon{font-style:normal}
 .about-btn .ab-chev{display:grid}
 
+/* Order number card */
+.ord-no{padding:12px 16px;background:linear-gradient(135deg,rgba(34,197,94,.12),rgba(124,58,237,.12));border-color:rgba(255,255,255,.12)}
+.ord-no .on-l{display:flex;flex-direction:column;gap:2px}
+.ord-no .on-l small{font-family:"Rubik",sans-serif;font-size:.68rem;letter-spacing:.18em;color:var(--green,#22c55e);font-weight:700;direction:ltr;text-align:start}
+.ord-no b{font-size:1.55rem;font-weight:800;letter-spacing:.04em}
+#ord-send:disabled,#ord-copy:disabled{opacity:.5;pointer-events:none}
+
 </style>
 </head>
 <body>
@@ -1177,7 +1184,7 @@ html[dir="rtl"] .about-btn .ab-chev svg{transform:scaleX(-1)}
   <button class="icon-btn close" data-close data-icon="close" aria-label="Close"></button>
   <div class="order-inner">
     <div class="ord-head"><i class="ord-icon" data-icon="messenger"></i><h3 data-t="ord_title"></h3><p data-t="ord_sub"></p></div>
-    <div class="ord-no"><span data-t="ord_no"></span><b id="ord-no"></b></div>
+    <div class="ord-no"><div class="on-l"><small>SERVICE STORE</small><span data-t="ord_no"></span></div><b id="ord-no"></b></div>
     <pre class="ord-text" id="ord-text"></pre>
     <p class="ord-step" data-t="ord_step"></p>
     <button class="btn block messenger" id="ord-send"><span data-icon="messenger"></span><span data-t="ord_send"></span></button>
@@ -1834,7 +1841,20 @@ const ReviewStore = (() => {
     return { count, avg, dist };
   }
 
-  return { live, init, list, save, signInGoogle, signInEmail, signOut, stats,
+  // Next order number: a shared counter in Firestore (counters/orders), goes 1, 2, 3…
+  async function nextOrder(){
+    if(!live) throw new Error("demo");
+    await init();
+    const ref = db.collection("counters").doc("orders");
+    return db.runTransaction(async tx => {
+      const d = await tx.get(ref);
+      const n = d.exists ? (d.data().n || 0) + 1 : 1;
+      tx.set(ref, { n });
+      return n;
+    });
+  }
+
+  return { live, init, list, save, nextOrder, signInGoogle, signInEmail, signOut, stats,
            onAuth: f => listeners.push(f), get user(){ return user; } };
 })();
 
@@ -2592,11 +2612,27 @@ function orderText(){
   const note = $("#cart-note").value.trim();
   return [T("msg_intro"), `${T("ord_no")}: ${orderNo}`, "", ...lines, "", `${T("total")}: ${moneyPlain(cartTotal())}`, note ? `${T("msg_note")}: ${note}` : ""].join("\n").trim();
 }
+function messengerPage(){
+  const v = String(SETTINGS.messenger || "").trim();
+  return v.replace(/^https?:\/\/(www\.|m\.)?(m\.me|facebook\.com|fb\.com)\//, "").replace(/[/?#].*$/, "");
+}
 function messengerUrl(text){
   const v = String(SETTINGS.messenger || "").trim();
-  if(/facebook\.com\/share\//.test(v)) return v;                 // share link: opens your page, customer taps "Message"
-  const page = v.replace(/^https?:\/\/(www\.|m\.)?(m\.me|facebook\.com|fb\.com)\//, "").replace(/[/?#].*$/, "");
+  if(/facebook\.com\/share\//.test(v)) return v;
+  const page = messengerPage();
   return page ? `https://m.me/${encodeURIComponent(page)}?text=${encodeURIComponent(text)}` : "https://m.me/";
+}
+/* Phones: open the Messenger app straight away. If it doesn't open (app not installed), fall back to m.me */
+function openMessenger(text){
+  const web = messengerUrl(text), page = messengerPage();
+  const phone = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if(!phone || !/^\d+$/.test(page)){ window.location.href = web; return; }
+  let left = false;
+  const mark = () => { left = true; };
+  document.addEventListener("visibilitychange", mark, { once: true });
+  window.addEventListener("pagehide", mark, { once: true });
+  window.location.href = `fb-messenger://user-thread/${page}`;
+  setTimeout(() => { if(!left && !document.hidden) window.location.href = web; }, 1800);
 }
 async function copyText(t){
   try { await navigator.clipboard.writeText(t); return true; }
@@ -2605,13 +2641,33 @@ async function copyText(t){
       document.body.appendChild(ta); ta.select(); const ok = document.execCommand("copy"); ta.remove(); return ok; } catch(e2){ return false; }
   }
 }
-function openOrder(){
+/* Order number: #0001, #0002 … from Firebase. If that can't be reached: date-based, e.g. #1201-482 */
+function fallbackOrderNo(){
+  const d = new Date(), pad = (n, l = 2) => String(n).padStart(l, "0");
+  return `#${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(Math.floor(Math.random() * 1000), 3)}`;
+}
+async function getOrderNo(){
+  try {
+    const n = await Promise.race([ReviewStore.nextOrder(), new Promise((_, rej) => setTimeout(() => rej(new Error("slow")), 6000))]);
+    return "#" + String(n).padStart(4, "0");
+  } catch(e){ return fallbackOrderNo(); }
+}
+async function openOrder(){
   if(!cart.length) return;
-  orderNo = "SS-" + Date.now().toString(36).slice(-5).toUpperCase();
+  ["#drawer","#modal","#menu"].forEach(s => $(s).classList.remove("open"));
+  const sig = JSON.stringify(cart);
+  if(!orderNo || openOrder.sig !== sig){
+    orderNo = "";
+    $("#ord-no").textContent = "…";
+    $("#ord-send").disabled = $("#ord-copy").disabled = true;
+    $("#ord-text").textContent = "";
+    show("#order-modal");
+    orderNo = await getOrderNo();
+    openOrder.sig = sig;
+    $("#ord-send").disabled = $("#ord-copy").disabled = false;
+  } else show("#order-modal");
   $("#ord-no").textContent = orderNo;
   $("#ord-text").textContent = orderText();
-  ["#drawer","#modal","#menu"].forEach(s => $(s).classList.remove("open"));
-  show("#order-modal");
 }
 
 /* ---------- Popups ---------- */
@@ -2700,12 +2756,13 @@ document.addEventListener("click", e => {
   if(t.id === "cart-btn") return show("#drawer");
   if(t.id === "checkout") return openOrder();
   if(t.id === "ord-send" || t.id === "ord-copy"){
+    if(!orderNo) return;
     const text = orderText();
     copyText(text).then(ok => ok && toast(T("ord_copied")));
-    if(t.id === "ord-send") window.location.href = messengerUrl(text);
+    if(t.id === "ord-send") openMessenger(text);
     return;
   }
-  if(t.id === "ord-done"){ cart = []; saveCart(); renderCart(); $("#cart-note").value = ""; hideAll(); return; }
+  if(t.id === "ord-done"){ orderNo = ""; cart = []; saveCart(); renderCart(); $("#cart-note").value = ""; hideAll(); return; }
 });
 
 $("#overlay").addEventListener("click", hideAll);

@@ -108,6 +108,19 @@ const ReviewStore = (() => {
     return { count, avg, dist };
   }
 
-  return { live, init, list, save, signInGoogle, signInEmail, signOut, stats,
+  // Next order number: a shared counter in Firestore (counters/orders), goes 1, 2, 3…
+  async function nextOrder(){
+    if(!live) throw new Error("demo");
+    await init();
+    const ref = db.collection("counters").doc("orders");
+    return db.runTransaction(async tx => {
+      const d = await tx.get(ref);
+      const n = d.exists ? (d.data().n || 0) + 1 : 1;
+      tx.set(ref, { n });
+      return n;
+    });
+  }
+
+  return { live, init, list, save, nextOrder, signInGoogle, signInEmail, signOut, stats,
            onAuth: f => listeners.push(f), get user(){ return user; } };
 })();
