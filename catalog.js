@@ -20,7 +20,18 @@ const Catalog = (() => {
   });
   const ORIGINAL = snapshot();          // data.js exactly as written
 
+  /* Products marked isNew in data.js are added to a catalog saved earlier in the store manager,
+     unless the manager already knew them (cat.known), so deleting one there keeps it deleted. */
+  function mergeNew(cat){
+    const have = new Set(cat.products.map(p => p.id)), known = new Set(cat.known || []);
+    ORIGINAL.products.filter(p => p.isNew && !have.has(p.id) && !known.has(p.id)).forEach(p => {
+      let at = -1; cat.products.forEach((q, i) => { if(q.cat === p.cat) at = i; });
+      cat.products.splice(at < 0 ? cat.products.length : at + 1, 0, copy(p));
+    });
+    return cat;
+  }
   function apply(cat, images = {}){
+    mergeNew(cat);
     const cats = cat.categories.filter(c => c.key);
     if(!cats.some(c => c.key === "all")) cats.unshift(ORIGINAL.categories.find(c => c.key === "all"));
     cats.sort((a, b) => (a.key === "all" ? -1 : b.key === "all" ? 1 : 0));
@@ -59,6 +70,7 @@ const Catalog = (() => {
 
   /* newImages: { id: "data:image/jpeg;base64,..." }, removed: [id, ...] */
   async function save(cat, newImages, removed){
+    cat.known = [...new Set([...(cat.known || []), ...ORIGINAL.products.map(p => p.id)])];
     if(!live){
       const all = Object.assign(LS.get("demo_images") || {}, newImages);
       removed.forEach(id => delete all[id]);
@@ -78,5 +90,5 @@ const Catalog = (() => {
     await db.collection("catalog").doc("main").delete();
   }
 
-  return { live, load, fetchSaved, save, reset, original: () => copy(ORIGINAL) };
+  return { live, load, fetchSaved, save, reset, mergeNew, original: () => copy(ORIGINAL) };
 })();

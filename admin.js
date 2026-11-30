@@ -83,7 +83,7 @@ async function start(){
   $("#login").hidden = true; $("#main").hidden = false; $("#savebar").hidden = false;
   try {
     const saved = await Catalog.fetchSaved();
-    cat = saved ? saved.cat : Catalog.original();
+    cat = saved ? Catalog.mergeNew(saved.cat) : Catalog.original();
     images = saved ? saved.images : {};
   } catch(e){ cat = Catalog.original(); images = {}; status("Could not load saved data: " + e.message); }
   loadedImageIds = Object.keys(images);

@@ -246,19 +246,19 @@ const PRODUCTS = [
     desc:{ en:"HD streaming, bigger uploads and server boosts.", ckb:"ستریمی HD، ناردنی فایلی گەورەتر و بووستی سێرڤەر.", ar:"بث بجودة عالية، رفع ملفات أكبر وتعزيز السيرفرات." },
     options:[ {label:M1, price:10000}, {label:Y1, price:60000} ] },
 
-  { id:"telegram-premium", cat:"ai", platform:"TELEGRAM", art:"discord", icon:"star", label:"TELEGRAM PREMIUM", sold:280,
+  { id:"telegram-premium", isNew:true, cat:"ai", platform:"TELEGRAM", art:"discord", icon:"star", label:"TELEGRAM PREMIUM", sold:280,
     image:"telegram.jpg", bg:"#000000",
     name:{ en:"Telegram Premium", ckb:"تێلیگرام پریمیەم", ar:"تيليجرام بريميوم" },
     desc:{ en:"Send us your Telegram username and we activate Premium on your account for you.", ckb:"یوزەرنەیمی تێلیگرامەکەت بۆمان بنێرە و ئێمە پریمیەمت بۆ چالاک دەکەین.", ar:"أرسل لنا اسم المستخدم في تيليجرام ونفعّل لك البريميوم على حسابك." },
     options:[ {label:M3, price:24000}, {label:M6, price:30000} ] },
 
-  { id:"windows-11-pro", cat:"ai", platform:"WINDOWS", art:"office", icon:"monitor", label:"WINDOWS 11 PRO", sold:240,
+  { id:"windows-11-pro", isNew:true, cat:"ai", platform:"WINDOWS", art:"office", icon:"monitor", label:"WINDOWS 11 PRO", sold:240,
     image:"windows.jpg", bg:"#0a1f5c",
     name:{ en:"Windows 11 Pro Key", ckb:"کلیلی ویندۆز ١١ پرۆ", ar:"مفتاح ويندوز ١١ برو" },
     desc:{ en:"We send you a Windows 11 Pro license key with instructions, then you activate it on your computer yourself.", ckb:"کلیلی لایسنسی ویندۆز ١١ پرۆ لەگەڵ ڕێنمایی بۆت دەنێرین، پاشان خۆت لەسەر کۆمپیوتەرەکەت چالاکی دەکەیت.", ar:"نرسل لك مفتاح ترخيص ويندوز ١١ برو مع التعليمات، ثم تفعّله بنفسك على حاسوبك." },
     options:[ {label:{ en:"Lifetime · 1 PC", ckb:"هەتاهەتایی · یەک کۆمپیوتەر", ar:"مدى الحياة · جهاز واحد" }, price:8000} ] },
 
-  { id:"adobe-cc", cat:"ai", platform:"ADOBE", art:"office", icon:"sparkle", label:"ADOBE CREATIVE CLOUD", sold:190,
+  { id:"adobe-cc", isNew:true, cat:"ai", platform:"ADOBE", art:"office", icon:"sparkle", label:"ADOBE CREATIVE CLOUD", sold:190,
     image:"adobe.jpg", bg:"#f3b6d8",
     name:{ en:"Adobe Creative Cloud", ckb:"ئەدۆبی کریەیتیڤ کلاود", ar:"أدوبي كريتيف كلاود" },
     desc:{ en:"We give you a new account that has the Adobe Creative Cloud subscription on it: Photoshop, Premiere, Illustrator, After Effects and all apps.", ckb:"ئەکاونتێکی نوێت پێدەدەین کە بەشداریکردنی ئەدۆبی کریەیتیڤ کلاودی لەسەرە: فۆتۆشۆپ، پریمیەر، ئیلەستریتەر، ئافتەر ئیفێکتس و هەموو ئەپەکان.", ar:"نعطيك حساباً جديداً عليه اشتراك أدوبي كريتيف كلاود: فوتوشوب، بريمير، إليستريتور، أفتر إفكتس وكل التطبيقات." },
