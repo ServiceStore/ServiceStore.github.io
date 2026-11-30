@@ -966,4 +966,5 @@ html[dir="rtl"] .about-btn .ab-chev svg{transform:scaleX(-1)}
 .ord-no .on-l{display:flex;flex-direction:column;gap:2px}
 .ord-no .on-l small{font-family:"Rubik",sans-serif;font-size:.68rem;letter-spacing:.18em;color:var(--green,#22c55e);font-weight:700;direction:ltr;text-align:start}
 .ord-no b{font-size:1.55rem;font-weight:800;letter-spacing:.04em}
-#ord-send:disabled,#ord-copy:disabled{opacity:.5;pointer-events:none}
+#ord-send.wait,#ord-copy:disabled{opacity:.5;pointer-events:none}
+a.btn{text-decoration:none}

@@ -977,7 +977,8 @@ html[dir="rtl"] .about-btn .ab-chev svg{transform:scaleX(-1)}
 .ord-no .on-l{display:flex;flex-direction:column;gap:2px}
 .ord-no .on-l small{font-family:"Rubik",sans-serif;font-size:.68rem;letter-spacing:.18em;color:var(--green,#22c55e);font-weight:700;direction:ltr;text-align:start}
 .ord-no b{font-size:1.55rem;font-weight:800;letter-spacing:.04em}
-#ord-send:disabled,#ord-copy:disabled{opacity:.5;pointer-events:none}
+#ord-send.wait,#ord-copy:disabled{opacity:.5;pointer-events:none}
+a.btn{text-decoration:none}
 
 </style>
 </head>
@@ -1187,7 +1188,7 @@ html[dir="rtl"] .about-btn .ab-chev svg{transform:scaleX(-1)}
     <div class="ord-no"><div class="on-l"><small>SERVICE STORE</small><span data-t="ord_no"></span></div><b id="ord-no"></b></div>
     <pre class="ord-text" id="ord-text"></pre>
     <p class="ord-step" data-t="ord_step"></p>
-    <button class="btn block messenger" id="ord-send"><span data-icon="messenger"></span><span data-t="ord_send"></span></button>
+    <a class="btn block messenger" id="ord-send" href="https://m.me/"><span data-icon="messenger"></span><span data-t="ord_send"></span></a>
     <div class="ord-row">
       <button class="btn ghost" id="ord-copy"><span data-icon="copy"></span><span data-t="ord_copy"></span></button>
       <button class="btn ghost" id="ord-done" data-t="ord_done"></button>
@@ -2659,15 +2660,16 @@ async function openOrder(){
   if(!orderNo || openOrder.sig !== sig){
     orderNo = "";
     $("#ord-no").textContent = "…";
-    $("#ord-send").disabled = $("#ord-copy").disabled = true;
+    $("#ord-send").classList.add("wait"); $("#ord-copy").disabled = true;
     $("#ord-text").textContent = "";
     show("#order-modal");
     orderNo = await getOrderNo();
     openOrder.sig = sig;
-    $("#ord-send").disabled = $("#ord-copy").disabled = false;
+    $("#ord-send").classList.remove("wait"); $("#ord-copy").disabled = false;
   } else show("#order-modal");
   $("#ord-no").textContent = orderNo;
   $("#ord-text").textContent = orderText();
+  $("#ord-send").href = messengerUrl(orderText());   // real link: iPhone/Android open the Messenger app with the order typed in
 }
 
 /* ---------- Popups ---------- */
@@ -2756,11 +2758,11 @@ document.addEventListener("click", e => {
   if(t.id === "cart-btn") return show("#drawer");
   if(t.id === "checkout") return openOrder();
   if(t.id === "ord-send" || t.id === "ord-copy"){
-    if(!orderNo) return;
+    if(!orderNo){ e.preventDefault(); return; }
     const text = orderText();
-    copyText(text).then(ok => ok && toast(T("ord_copied")));
-    if(t.id === "ord-send") openMessenger(text);
-    return;
+    copyText(text).then(ok => ok && toast(T("ord_copied")));   // backup: also on the clipboard
+    return;                                                    // ord-send is a real m.me link, so the tap itself opens Messenger
+
   }
   if(t.id === "ord-done"){ orderNo = ""; cart = []; saveCart(); renderCart(); $("#cart-note").value = ""; hideAll(); return; }
 });
