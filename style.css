@@ -968,3 +968,6 @@ html[dir="rtl"] .about-btn .ab-chev svg{transform:scaleX(-1)}
 .ord-no b{font-size:1.55rem;font-weight:800;letter-spacing:.04em}
 #ord-send.wait,#ord-copy:disabled{opacity:.5;pointer-events:none}
 a.btn{text-decoration:none}
+.ord-steps{list-style:none;margin:0;padding:12px;display:grid;gap:8px;background:var(--bg-2);border:1px solid var(--line-2);border-radius:14px}
+.ord-steps li{display:flex;align-items:center;gap:10px;font-size:.88rem;line-height:1.5}
+.ord-steps b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:.85rem;color:#fff;background:linear-gradient(135deg,#1877f2,#a033ff,#ff5c87)}

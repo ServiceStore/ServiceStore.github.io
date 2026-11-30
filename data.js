@@ -246,6 +246,28 @@ const PRODUCTS = [
     desc:{ en:"HD streaming, bigger uploads and server boosts.", ckb:"ستریمی HD، ناردنی فایلی گەورەتر و بووستی سێرڤەر.", ar:"بث بجودة عالية، رفع ملفات أكبر وتعزيز السيرفرات." },
     options:[ {label:M1, price:10000}, {label:Y1, price:60000} ] },
 
+  { id:"telegram-premium", cat:"ai", platform:"TELEGRAM", art:"discord", icon:"star", label:"TELEGRAM PREMIUM", sold:280,
+    image:"telegram.jpg", bg:"#000000",
+    name:{ en:"Telegram Premium", ckb:"تێلیگرام پریمیەم", ar:"تيليجرام بريميوم" },
+    desc:{ en:"Send us your Telegram username and we activate Premium on your account for you.", ckb:"یوزەرنەیمی تێلیگرامەکەت بۆمان بنێرە و ئێمە پریمیەمت بۆ چالاک دەکەین.", ar:"أرسل لنا اسم المستخدم في تيليجرام ونفعّل لك البريميوم على حسابك." },
+    options:[ {label:M3, price:24000}, {label:M6, price:30000} ] },
+
+  { id:"windows-11-pro", cat:"ai", platform:"WINDOWS", art:"office", icon:"monitor", label:"WINDOWS 11 PRO", sold:240,
+    image:"windows.jpg", bg:"#0a1f5c",
+    name:{ en:"Windows 11 Pro Key", ckb:"کلیلی ویندۆز ١١ پرۆ", ar:"مفتاح ويندوز ١١ برو" },
+    desc:{ en:"We send you a Windows 11 Pro license key with instructions, then you activate it on your computer yourself.", ckb:"کلیلی لایسنسی ویندۆز ١١ پرۆ لەگەڵ ڕێنمایی بۆت دەنێرین، پاشان خۆت لەسەر کۆمپیوتەرەکەت چالاکی دەکەیت.", ar:"نرسل لك مفتاح ترخيص ويندوز ١١ برو مع التعليمات، ثم تفعّله بنفسك على حاسوبك." },
+    options:[ {label:{ en:"Lifetime · 1 PC", ckb:"هەتاهەتایی · یەک کۆمپیوتەر", ar:"مدى الحياة · جهاز واحد" }, price:8000} ] },
+
+  { id:"adobe-cc", cat:"ai", platform:"ADOBE", art:"office", icon:"sparkle", label:"ADOBE CREATIVE CLOUD", sold:190,
+    image:"adobe.jpg", bg:"#f3b6d8",
+    name:{ en:"Adobe Creative Cloud", ckb:"ئەدۆبی کریەیتیڤ کلاود", ar:"أدوبي كريتيف كلاود" },
+    desc:{ en:"We give you a new account that has the Adobe Creative Cloud subscription on it: Photoshop, Premiere, Illustrator, After Effects and all apps.", ckb:"ئەکاونتێکی نوێت پێدەدەین کە بەشداریکردنی ئەدۆبی کریەیتیڤ کلاودی لەسەرە: فۆتۆشۆپ، پریمیەر، ئیلەستریتەر، ئافتەر ئیفێکتس و هەموو ئەپەکان.", ar:"نعطيك حساباً جديداً عليه اشتراك أدوبي كريتيف كلاود: فوتوشوب، بريمير، إليستريتور، أفتر إفكتس وكل التطبيقات." },
+    options:[
+      {label:{ en:"1 Month · 1 device", ckb:"١ مانگ · یەک ئامێر", ar:"شهر واحد · جهاز واحد" }, price:18000},
+      {label:{ en:"1 Month · 2 devices", ckb:"١ مانگ · دوو ئامێر", ar:"شهر واحد · جهازان" }, price:35000},
+      {label:{ en:"3 Months · 1 device", ckb:"٣ مانگ · یەک ئامێر", ar:"٣ أشهر · جهاز واحد" }, price:45000},
+      {label:{ en:"3 Months · 2 devices", ckb:"٣ مانگ · دوو ئامێر", ar:"٣ أشهر · جهازان" }, price:90000} ] },
+
   /* ----- Xbox games ----- */
   { id:"bf1", cat:"xbox", platform:"XBOX", art:"xbox", icon:"controller", label:"BATTLEFIELD 1", sold:900,
     image:"bf1.jpg", bg:"#111",
@@ -321,7 +343,7 @@ const PRODUCTS = [
 /* ---------- 4) TEXT (every sentence in 3 languages) ---------- */
 const TEXT = {
   en:{
-    ord_title:"Your order", ord_no:"Order number", ord_sub:"Send this order to us on Messenger. We reply and deliver quickly.",
+    st1:"Tap the button below. Your order is copied and Messenger opens.", st2:"In the chat, press and hold the message box (Aa) and tap Paste.", st3:"Tap Send. Done! We reply quickly.", ord_title:"Your order", ord_no:"Order number", ord_sub:"Send this order to us on Messenger. We reply and deliver quickly.",
     ord_send:"Send on Messenger", ord_copy:"Copy order", ord_copied:"Order copied. Paste it in the chat if it isn't there.",
     ord_done:"Done, clear my cart", ord_step:"Tap the button: your order is copied and Messenger opens. If the text isn't already in the chat, long-press and Paste.",
     about_sub:"Who we are and how we work",
@@ -380,7 +402,7 @@ const TEXT = {
     contact_btn:"Contact us",
   },
   ckb:{
-    ord_title:"داواکارییەکەت", ord_no:"ژمارەی داواکاری", ord_sub:"ئەم داواکارییە لە مەسنجەر بۆمان بنێرە. بە خێرایی وەڵام دەدەینەوە و دەیگەیەنین.",
+    st1:"کرتە لە دوگمەی خوارەوە بکە. داواکارییەکەت کۆپی دەکرێت و مەسنجەر دەکرێتەوە.", st2:"لە چاتەکەدا، پەنجە لەسەر شوێنی نووسین (Aa) ڕابگرە و Paste دابگرە.", st3:"Send دابگرە. تەواو! بە خێرایی وەڵامت دەدەینەوە.", ord_title:"داواکارییەکەت", ord_no:"ژمارەی داواکاری", ord_sub:"ئەم داواکارییە لە مەسنجەر بۆمان بنێرە. بە خێرایی وەڵام دەدەینەوە و دەیگەیەنین.",
     ord_send:"ناردن لە مەسنجەر", ord_copy:"کۆپیکردنی داواکاری", ord_copied:"داواکارییەکە کۆپی کرا. ئەگەر لە چاتەکەدا نییە، Paste ی بکە.",
     ord_done:"تەواو، سەبەتەکەم بەتاڵ بکەرەوە", ord_step:"کرتە لە دوگمەکە بکە: داواکارییەکەت کۆپی دەکرێت و مەسنجەر دەکرێتەوە. ئەگەر دەقەکە لە چاتەکەدا نەبوو، پەنجە ڕابگرە و Paste بکە.",
     about_sub:"ئێمە کێین و چۆن کار دەکەین",
@@ -439,7 +461,7 @@ const TEXT = {
     contact_btn:"پەیوەندیمان پێوە بکە",
   },
   ar:{
-    ord_title:"طلبك", ord_no:"رقم الطلب", ord_sub:"أرسل هذا الطلب لنا على ماسنجر. نرد ونسلّم بسرعة.",
+    st1:"اضغط الزر بالأسفل. يُنسخ طلبك ويُفتح ماسنجر.", st2:"في المحادثة، اضغط مطولاً على مربع الكتابة (Aa) واختر لصق.", st3:"اضغط إرسال. تم! نرد عليك بسرعة.", ord_title:"طلبك", ord_no:"رقم الطلب", ord_sub:"أرسل هذا الطلب لنا على ماسنجر. نرد ونسلّم بسرعة.",
     ord_send:"أرسل على ماسنجر", ord_copy:"نسخ الطلب", ord_copied:"تم نسخ الطلب. الصقه في المحادثة إن لم يظهر.",
     ord_done:"تم، أفرغ سلتي", ord_step:"اضغط الزر: يُنسخ طلبك ويُفتح ماسنجر. إن لم يظهر النص في المحادثة، اضغط مطولاً واختر لصق.",
     about_sub:"من نحن وكيف نعمل",
