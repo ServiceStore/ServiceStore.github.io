@@ -443,7 +443,7 @@ html[dir="rtl"] .drawer{transform:translateX(-100%)}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s, transform .7s}
 .reveal.in{opacity:1;transform:none}
 
-/* Floating WhatsApp button */
+/* Floating chat button (unused) */
 .wa-float{
   position:fixed;bottom:22px;inset-inline-start:22px;z-index:35;width:56px;height:56px;border-radius:50%;
   background:var(--green);display:grid;place-items:center;box-shadow:0 10px 30px var(--glow);
@@ -922,3 +922,41 @@ html[lang="ar"]  :is(.m-plat,.pref > span,.ch-count,.demo-bar,.kicker,.badge,.sp
 .about-list li{display:flex;align-items:center;gap:12px;background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.92rem}
 .about-list svg{color:var(--green-2);flex-shrink:0}
 @media (max-width:720px){ .about-modal{width:100%} }
+
+/* About us button (side menu) */
+.about-btn{
+  display:flex;align-items:center;gap:14px;width:100%;padding:12px 14px;border-radius:18px;text-align:start;
+  background:linear-gradient(135deg, rgba(47,209,130,.22), rgba(47,209,130,.04) 60%), var(--panel);
+  border:1px solid rgba(47,209,130,.45);box-shadow:0 8px 26px rgba(47,209,130,.12);
+  transition:transform .15s, border-color .2s;
+}
+.about-btn:active{transform:scale(.98)}
+.about-btn:hover{border-color:var(--green-2)}
+.about-btn img{width:46px;height:46px;flex-shrink:0;clip-path:circle(48%);box-shadow:0 0 0 2px rgba(47,209,130,.5)}
+.about-btn .ab-text{flex:1;display:flex;flex-direction:column;line-height:1.35}
+.about-btn .ab-text b{font-size:1.02rem;color:#fff}
+.about-btn .ab-text small{font-size:.8rem;color:var(--muted)}
+.about-btn .ab-chev{color:var(--green-2)}
+html[dir="rtl"] .about-btn .ab-chev svg{transform:scaleX(-1)}
+
+/* Messenger buttons + order page */
+.btn.messenger{background:linear-gradient(135deg,#0a7cff,#a033ff 60%,#ff5280);color:#fff}
+.btn.messenger:hover{filter:brightness(1.08);box-shadow:0 10px 30px rgba(10,124,255,.35);background:linear-gradient(135deg,#0a7cff,#a033ff 60%,#ff5280)}
+.order-modal{width:min(520px,94vw)}
+.order-inner{padding:26px 22px 22px;display:grid;gap:14px}
+.ord-head{text-align:center}
+.ord-icon{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:50%;margin-bottom:8px;
+  background:linear-gradient(135deg,#0a7cff,#a033ff 60%,#ff5280);color:#fff}
+.ord-icon svg{width:30px;height:30px}
+.ord-head h3{font-size:1.35rem}
+.ord-head p{color:var(--muted);font-size:.9rem;margin-top:4px}
+.ord-no{display:flex;justify-content:space-between;align-items:center;background:var(--bg-2);border:1px solid var(--line-2);border-radius:12px;padding:10px 14px;font-size:.88rem;color:var(--muted)}
+.ord-no b{color:#fff;font-family:"Rubik",monospace;letter-spacing:.06em;direction:ltr}
+.ord-text{white-space:pre-wrap;background:var(--bg-2);border:1px dashed var(--line-2);border-radius:14px;padding:14px;
+  font:inherit;font-size:.88rem;line-height:1.7;max-height:34vh;overflow:auto;color:#d6d6dc}
+.ord-step{font-size:.8rem;color:var(--muted);text-align:center}
+.ord-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ord-row .btn{font-size:.85rem;padding:11px 10px}
+@media (max-width:720px){ .order-modal{width:100%} }
+.about-btn .ab-chev,.ord-icon{font-style:normal}
+.about-btn .ab-chev{display:grid}
