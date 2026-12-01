@@ -24,7 +24,13 @@ const Catalog = (() => {
      unless the manager already knew them (cat.known), so deleting one there keeps it deleted. */
   function mergeNew(cat){
     const have = new Set(cat.products.map(p => p.id)), known = new Set(cat.known || []);
-    ORIGINAL.products.filter(p => p.isNew && !have.has(p.id) && !known.has(p.id)).forEach(p => {
+    const haveCat = new Set(cat.categories.map(c => c.key)), knownCat = new Set(cat.knownCats || []);
+    ORIGINAL.categories.filter(c => c.isNew && !haveCat.has(c.key) && !knownCat.has(c.key)).forEach(c => {
+      const i = ORIGINAL.categories.indexOf(c), prev = ORIGINAL.categories.slice(0, i).reverse().find(o => haveCat.has(o.key));
+      const at = prev ? cat.categories.findIndex(o => o.key === prev.key) + 1 : cat.categories.length;
+      cat.categories.splice(at, 0, copy(c)); haveCat.add(c.key);
+    });
+    ORIGINAL.products.filter(p => p.isNew && haveCat.has(p.cat) && !have.has(p.id) && !known.has(p.id)).forEach(p => {
       let at = -1; cat.products.forEach((q, i) => { if(q.cat === p.cat) at = i; });
       cat.products.splice(at < 0 ? cat.products.length : at + 1, 0, copy(p));
     });
@@ -70,6 +76,7 @@ const Catalog = (() => {
 
   /* newImages: { id: "data:image/jpeg;base64,..." }, removed: [id, ...] */
   async function save(cat, newImages, removed){
+    cat.knownCats = [...new Set([...(cat.knownCats || []), ...ORIGINAL.categories.map(c => c.key)])];
     cat.known = [...new Set([...(cat.known || []), ...ORIGINAL.products.map(p => p.id)])];
     if(!live){
       const all = Object.assign(LS.get("demo_images") || {}, newImages);

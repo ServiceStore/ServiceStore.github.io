@@ -61,6 +61,8 @@ const CATEGORIES = {
                  tag:{ en:"Netflix, Shahid, Crunchyroll and more", ckb:"نێتفلیکس، شاهید، کرەنچیڕۆڵ و زیاتر", ar:"نتفليكس وشاهد وكرانشي رول والمزيد" } },
   ai:          { icon:"sparkle",    color: "#19c3b0", en: "AI & More",   ckb: "خزمەتگوزاری زیرەکی دەستکرد و هیتر", ar: "خدمات الذكاء الاصطناعي وغيرها",
                  tag:{ en:"ChatGPT, Claude, Gemini, Spotify and more", ckb:"ChatGPT، Claude، جێمینای، سپۆتیفای و زیاتر", ar:"ChatGPT وClaude وجيميني وسبوتيفاي والمزيد" } },
+  vpn:         { icon:"shield",     color: "#3b82f6", en: "VPN Subscriptions", ckb: "بەشداریکردنی VPN", ar: "اشتراكات VPN", isNew:true,
+                 tag:{ en:"Surfshark, ExpressVPN and NordVPN", ckb:"سێرفشارک، ئێکسپرێس VPN و نۆرد VPN", ar:"سيرفشارك وإكسبريس VPN ونورد VPN" } },
   pc:          { icon:"monitor",    color: "#66c0f4", en: "PC",          ckb: "کۆمپیوتەر",  ar: "كمبيوتر",
                  tag:{ en:"PC games", ckb:"یارییەکانی کۆمپیوتەر", ar:"ألعاب الكمبيوتر" } },   // hidden until it has products
   mobile:      { icon:"phone",      color: "#f2a900", en: "Mobile",      ckb: "مۆبایل",     ar: "موبايل",
@@ -267,6 +269,22 @@ const PRODUCTS = [
       {label:{ en:"1 Month · 2 devices", ckb:"١ مانگ · دوو ئامێر", ar:"شهر واحد · جهازان" }, price:35000},
       {label:{ en:"3 Months · 1 device", ckb:"٣ مانگ · یەک ئامێر", ar:"٣ أشهر · جهاز واحد" }, price:45000},
       {label:{ en:"3 Months · 2 devices", ckb:"٣ مانگ · دوو ئامێر", ar:"٣ أشهر · جهازان" }, price:90000} ] },
+
+  { id:"surfshark", isNew:true, cat:"vpn", platform:"VPN", art:"office", icon:"shield", label:"SURFSHARK", sold:150,
+    image:"surfshark.jpg", bg:"#1ebfbf",
+    name:{ en:"Surfshark", ckb:"سێرفشارک", ar:"سيرفشارك" },
+    desc:{ en:"We give you a ready account with the Surfshark subscription on it. Log in on your phone or computer and connect.\n✨ Unlimited devices on one account, plus CleanWeb that blocks ads and harmful sites.\n🎮 You can also use it for Xbox Game Pass Cloud Gaming on mobile.", ckb:"ئەکاونتێکی ئامادەت پێدەدەین کە بەشداریکردنی سێرفشارکی لەسەرە. لەسەر مۆبایل یان کۆمپیوتەرەکەت بچۆ ژوورەوە و پەیوەست بە.\n✨ ئامێری بێسنوور لەسەر یەک ئەکاونت، لەگەڵ CleanWeb کە ڕیکلام و ماڵپەڕی زیانبەخش دەوەستێنێت.\n🎮 دەتوانیت بۆ گەیم پاس کلاود (Xbox Cloud Gaming) لەسەر مۆبایلیش بەکاری بهێنیت.", ar:"نعطيك حساباً جاهزاً عليه اشتراك سيرفشارك. سجّل الدخول على هاتفك أو حاسوبك واتصل.\n✨ أجهزة غير محدودة على حساب واحد، مع CleanWeb لحظر الإعلانات والمواقع الضارة.\n🎮 ويمكنك استخدامه للعب Xbox Game Pass السحابي على الهاتف." },
+    options:[ {label:Y1, price:10000} ] },
+  { id:"expressvpn", isNew:true, cat:"vpn", platform:"VPN", art:"office", icon:"shield", label:"EXPRESSVPN", sold:170,
+    image:"expressvpn.jpg", bg:"#da3940",
+    name:{ en:"ExpressVPN", ckb:"ئێکسپرێس VPN", ar:"إكسبريس VPN" },
+    desc:{ en:"We give you a ready account with the ExpressVPN subscription on it. Log in on your phone or computer and connect.\n✨ One of the fastest VPNs, with its Lightway connection and servers in over 100 countries.\n🎮 You can also use it for Xbox Game Pass Cloud Gaming on mobile.", ckb:"ئەکاونتێکی ئامادەت پێدەدەین کە بەشداریکردنی ئێکسپرێس VPNی لەسەرە. لەسەر مۆبایل یان کۆمپیوتەرەکەت بچۆ ژوورەوە و پەیوەست بە.\n✨ یەکێکە لە خێراترین VPNەکان، بە پەیوەندی Lightway و سێرڤەر لە زیاتر لە ١٠٠ وڵات.\n🎮 دەتوانیت بۆ گەیم پاس کلاود (Xbox Cloud Gaming) لەسەر مۆبایلیش بەکاری بهێنیت.", ar:"نعطيك حساباً جاهزاً عليه اشتراك إكسبريس VPN. سجّل الدخول على هاتفك أو حاسوبك واتصل.\n✨ من أسرع شبكات VPN، باتصال Lightway وخوادم في أكثر من ١٠٠ دولة.\n🎮 ويمكنك استخدامه للعب Xbox Game Pass السحابي على الهاتف." },
+    options:[ {label:M6, price:10000} ] },
+  { id:"nordvpn", isNew:true, cat:"vpn", platform:"VPN", art:"office", icon:"shield", label:"NORDVPN", sold:160,
+    image:"nordvpn.jpg", bg:"#4980ff",
+    name:{ en:"NordVPN", ckb:"نۆرد VPN", ar:"نورد VPN" },
+    desc:{ en:"We give you a ready account with the NordVPN subscription on it. Log in on your phone or computer and connect.\n✨ Strong security with Threat Protection that blocks ads and malware, and the fast NordLynx connection.\n🎮 You can also use it for Xbox Game Pass Cloud Gaming on mobile.", ckb:"ئەکاونتێکی ئامادەت پێدەدەین کە بەشداریکردنی نۆرد VPNی لەسەرە. لەسەر مۆبایل یان کۆمپیوتەرەکەت بچۆ ژوورەوە و پەیوەست بە.\n✨ پاراستنی بەهێز بە Threat Protection کە ڕیکلام و ڤایرۆس دەوەستێنێت، لەگەڵ پەیوەندی خێرای NordLynx.\n🎮 دەتوانیت بۆ گەیم پاس کلاود (Xbox Cloud Gaming) لەسەر مۆبایلیش بەکاری بهێنیت.", ar:"نعطيك حساباً جاهزاً عليه اشتراك نورد VPN. سجّل الدخول على هاتفك أو حاسوبك واتصل.\n✨ حماية قوية مع Threat Protection لحظر الإعلانات والبرمجيات الخبيثة، واتصال NordLynx السريع.\n🎮 ويمكنك استخدامه للعب Xbox Game Pass السحابي على الهاتف." },
+    options:[ {label:M3, price:8000} ] },
 
   /* ----- Xbox games ----- */
   { id:"bf1", cat:"xbox", platform:"XBOX", art:"xbox", icon:"controller", label:"BATTLEFIELD 1", sold:900,
