@@ -191,7 +191,7 @@ $("#p-addopt").onclick = () => { editing.options.push({ label: { ckb:"", en:"", 
 $("#p-nopic").onclick = () => { delete editing.image; changed(); openProduct(editing); renderLists(); };
 $("#p-file").onchange = async e => {
   const f = e.target.files[0]; if(!f) return;
-  try { editing.image = await squareJpeg(f, 700); editing.bg = "#111"; changed(); openProduct(editing); renderLists(); }
+  try { editing.image = await squareJpeg(f, 1200); editing.bg = "#111"; changed(); openProduct(editing); renderLists(); }
   catch(err){ status("Could not read that picture."); }
   e.target.value = "";
 };
@@ -199,10 +199,10 @@ function squareJpeg(file, size){
   return new Promise((res, rej) => {
     const img = new Image(), url = URL.createObjectURL(file);
     img.onload = () => {
-      const s = Math.min(img.width, img.height), c = document.createElement("canvas");
+      const s = Math.min(img.width, img.height), c = document.createElement("canvas"); size = Math.min(size, Math.max(700, s));
       c.width = c.height = size;
       c.getContext("2d").drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, size, size);
-      URL.revokeObjectURL(url); res(c.toDataURL("image/jpeg", 0.82));
+      URL.revokeObjectURL(url); res(c.toDataURL("image/jpeg", 0.9));
     };
     img.onerror = rej; img.src = url;
   });
