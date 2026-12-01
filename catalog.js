@@ -34,6 +34,11 @@ const Catalog = (() => {
       let at = -1; cat.products.forEach((q, i) => { if(q.cat === p.cat) at = i; });
       cat.products.splice(at < 0 ? cat.products.length : at + 1, 0, copy(p));
     });
+    /* Pictures re-made in data.js (imgFix number went up) replace older saved pictures */
+    ORIGINAL.products.filter(p => p.imgFix).forEach(p => {
+      const q = cat.products.find(x => x.id === p.id);
+      if(q && (q.imgFix || 0) < p.imgFix){ q.image = p.image; q.imgFix = p.imgFix; }
+    });
     return cat;
   }
   function apply(cat, images = {}){
