@@ -1012,12 +1012,10 @@ a.btn{text-decoration:none}
 @media (prefers-reduced-motion:reduce){ .aur,.tw{animation:none!important} }
 
 /* =====================================================================
-   Product motion
+   Light running around every product card (in the product's colour)
    ===================================================================== */
-.card{--acc:#2fd182;transform-style:preserve-3d;
-  transition:transform .35s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .3s}
-.card.tilt{transform:perspective(700px) rotateX(var(--rx,0)) rotateY(var(--ry,0)) translateY(-4px);transition:transform .08s linear, border-color .3s, box-shadow .3s}
-.card:hover,.card.tilt{border-color:color-mix(in srgb, var(--acc) 60%, transparent);
+.card{--acc:#2fd182}
+.card:hover{border-color:color-mix(in srgb, var(--acc) 60%, transparent);
   box-shadow:0 18px 40px rgba(0,0,0,.45), 0 0 26px color-mix(in srgb, var(--acc) 35%, transparent)}
 .card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
   background:conic-gradient(from var(--ang,0deg), transparent 0 70%, var(--acc) 85%, transparent 100%);
@@ -1025,66 +1023,7 @@ a.btn{text-decoration:none}
   animation:spinBorder 5s linear infinite;animation-delay:calc(var(--sd) * -1);opacity:.75}
 @property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes spinBorder{to{--ang:360deg}}
-.card .art{box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
-.card .art img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.card:hover .art img,.card.tilt .art img{transform:scale(1.06)}
-.card.tilt .art::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
-  background:radial-gradient(circle at var(--mx) var(--my), rgba(255,255,255,.28), transparent 45%)}
-/* automatic shine sweep every few seconds */
-.card .art-shine,.modal .art-shine{z-index:3;transition:none;animation:autoShine 6s ease-in-out infinite;animation-delay:calc(var(--sd,0s) * -1)}
-@keyframes autoShine{0%,72%{transform:translateX(-120%)}88%,100%{transform:translateX(120%)}}
-
-.fx{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
-.fx i{position:absolute;left:var(--x);top:var(--y);display:block}
-/* coins (Fortnite) */
-.fx-coins i{top:-12%;width:calc(12px * var(--z));height:calc(12px * var(--z));border-radius:50%;
-  background:radial-gradient(circle at 35% 30%, #fff, #cfd8ff 30%, var(--acc) 70%);box-shadow:0 0 8px var(--acc);
-  animation:coinFall var(--d) linear var(--dl) infinite}
-@keyframes coinFall{0%{transform:translateY(0) rotateY(0);opacity:0}10%{opacity:1}100%{transform:translateY(260px) rotateY(720deg);opacity:0}}
-/* sparkles (AI, Disney, Telegram...) */
-.fx-sparkle i{width:calc(16px * var(--z));height:calc(16px * var(--z));margin:-8px;
-  background:radial-gradient(circle, #fff 0 12%, transparent 20%),
-    linear-gradient(90deg, transparent 45%, #fff 50%, transparent 55%), linear-gradient(0deg, transparent 45%, #fff 50%, transparent 55%);
-  filter:drop-shadow(0 0 4px var(--acc)) drop-shadow(0 0 8px var(--acc));animation:spark var(--d) ease-in-out var(--dl) infinite}
-@keyframes spark{0%,100%{opacity:0;transform:scale(.2) rotate(0)}50%{opacity:1;transform:scale(1) rotate(90deg)}}
-/* embers (Battlefield, PUBG, Crunchyroll) */
-.fx-embers i{top:auto;bottom:-6px;width:calc(4px * var(--z));height:calc(4px * var(--z));border-radius:50%;background:#ffd27a;
-  box-shadow:0 0 6px var(--acc), 0 0 12px var(--acc);animation:ember var(--d) ease-out var(--dl) infinite}
-@keyframes ember{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(calc((var(--z) - .9) * 60px), -200px);opacity:0}}
-/* bubbles (Discord, Snapchat) */
-.fx-bubbles i{top:auto;bottom:-20px;width:calc(16px * var(--z));height:calc(16px * var(--z));border-radius:50%;
-  border:1.5px solid color-mix(in srgb, var(--acc) 80%, #fff);background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.6), transparent 40%);
-  animation:bubble var(--d) ease-in var(--dl) infinite}
-@keyframes bubble{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.9}100%{transform:translateY(-230px) translateX(12px) scale(1.1);opacity:0}}
-/* confetti (gift cards) */
-.fx-confetti i{top:-10%;width:6px;height:10px;border-radius:2px;background:hsl(var(--h) 95% 62%);animation:confetti var(--d) linear var(--dl) infinite}
-@keyframes confetti{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(250px) rotate(540deg) translateX(20px);opacity:0}}
-/* equalizer bars (Spotify) */
-.fx-bars i{top:auto;bottom:10%;left:var(--x);width:4%;height:28%;border-radius:3px;transform-origin:bottom;
-  background:linear-gradient(to top, var(--acc), #fff);box-shadow:0 0 8px var(--acc);animation:eq calc(var(--d) * .35) ease-in-out var(--dl) infinite alternate}
-@keyframes eq{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
-/* pulse rings (Game Pass, YouTube, Prime) */
-.fx-pulse::before,.fx-pulse::after{content:"";position:absolute;left:50%;top:50%;width:40%;aspect-ratio:1;margin:-20% 0 0 -20%;border-radius:50%;
-  border:2px solid var(--acc);box-shadow:0 0 14px var(--acc), inset 0 0 14px var(--acc);animation:ring 2.8s ease-out infinite}
-.fx-pulse::after{animation-delay:-1.4s}
-@keyframes ring{0%{transform:scale(.5);opacity:.9}100%{transform:scale(2.6);opacity:0}}
-/* scanner line (VPN, Windows) */
-.fx-scan::before{content:"";position:absolute;left:0;right:0;height:22%;top:-22%;
-  background:linear-gradient(to bottom, transparent, color-mix(in srgb, var(--acc) 55%, transparent) 85%, #fff 98%, transparent);
-  animation:scan 2.6s cubic-bezier(.5,0,.5,1) infinite}
-.fx-scan::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, transparent 1px 4px)}
-@keyframes scan{0%{top:-22%}100%{top:100%}}
-/* light beams (Netflix) */
-.fx-beam::before{content:"";position:absolute;top:-10%;bottom:-10%;width:30%;left:-40%;
-  background:linear-gradient(90deg, transparent, color-mix(in srgb, var(--acc) 70%, transparent), #fff 50%, color-mix(in srgb, var(--acc) 70%, transparent), transparent);
-  filter:blur(6px);opacity:.55;transform:skewX(-12deg);animation:beam 3.4s ease-in-out infinite}
-@keyframes beam{0%{left:-40%}60%,100%{left:120%}}
-/* rainbow border (Adobe) */
-.fx-rainbow::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:3px;
-  background:conic-gradient(from var(--ang,0deg), #ff3d6e, #ffb300, #39d98a, #2ea8ff, #a35cff, #ff3d6e);
-  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinBorder 3s linear infinite}
-.modal .art .fx{border-radius:inherit}
-@media (prefers-reduced-motion:reduce){ .fx,.card::before{display:none} .card .art-shine{animation:none} }
+@media (prefers-reduced-motion:reduce){ .card::before{animation:none} }
 
 </style>
 </head>
@@ -2460,7 +2399,7 @@ function cardHTML(p){
   return `<button class="card" data-open="${p.id}" style="--acc:${fxOf(p)[1]};--sd:${(Math.random() * 6).toFixed(1)}s">
     <span class="badge plat">${p.platform}</span>
     ${deal ? `<span class="badge off">-${deal}%</span>` : ""}
-    ${artHTML(p).replace('<span class="art-shine"></span>', '<span class="art-shine"></span>' + fxHTML(p))}
+    ${artHTML(p)}
     <div class="card-body">
       <h3>${L(p.name)}</h3>
       ${p.note ? `<span class="note-pill">${ic("star")}<span>${L(p.note)}</span></span>` : ""}
@@ -2474,23 +2413,6 @@ function cardHTML(p){
     </div>
   </button>`;
 }
-
-/* 3D tilt: the card leans toward your finger */
-(() => {
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  let cur = null;
-  const move = e => {
-    const c = e.target.closest && e.target.closest(".card");
-    if(cur && cur !== c){ cur.style.removeProperty("--rx"); cur.style.removeProperty("--ry"); cur.classList.remove("tilt"); }
-    cur = c; if(!c) return;
-    const b = c.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5;
-    c.classList.add("tilt"); c.style.setProperty("--ry", (x * 14).toFixed(1) + "deg"); c.style.setProperty("--rx", (-y * 14).toFixed(1) + "deg");
-    c.style.setProperty("--mx", ((x + .5) * 100).toFixed(0) + "%"); c.style.setProperty("--my", ((y + .5) * 100).toFixed(0) + "%");
-  };
-  const leave = () => { if(cur){ cur.style.removeProperty("--rx"); cur.style.removeProperty("--ry"); cur.classList.remove("tilt"); cur = null; } };
-  addEventListener("pointermove", move, {passive: true}); addEventListener("pointerdown", move, {passive: true});
-  addEventListener("pointerup", e => { if(e.pointerType !== "mouse") setTimeout(leave, 250); }); addEventListener("scroll", leave, {passive: true});
-})();
 
 /* ---------- Animated background: aurora + star constellation (colour follows the section) ---------- */
 const hexRgb = h => { h = h.replace("#",""); if(h.length === 3) h = [...h].map(x => x + x).join(""); const n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
@@ -2808,7 +2730,7 @@ function renderModal(){
   const p = byId(modalState.id), o = p.options[modalState.opt];
   $("#modal-inner").style.setProperty("--acc", fxOf(p)[1]);
   $("#modal-inner").innerHTML = `
-    ${artHTML(p).replace('<span class="art-shine"></span>', '<span class="art-shine"></span>' + fxHTML(p))}
+    ${artHTML(p)}
     <div>
       <span class="m-plat">${p.platform} · ${L(CATEGORIES[p.cat])}</span>
       <h3>${L(p.name)}</h3>
