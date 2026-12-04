@@ -1071,9 +1071,9 @@ html.splash-on{overflow:hidden}
 #splash .sp-logo img{animation:spSpin 1s cubic-bezier(.2,.9,.3,1) both}
 #splash .sp-ring{position:absolute;inset:-14px;border-radius:50%;border:2px solid rgba(34,197,94,.7);animation:spRing 1.8s ease-out .5s infinite}
 #splash .sp-ring.r2{animation-delay:1.1s}
-#splash .sp-hi{margin:0;color:#cfe9dc;font-size:1.15rem;font-weight:600;letter-spacing:.3px;font-family:"Noto Kufi Arabic","Rubik",system-ui,sans-serif;
+#splash .sp-hi{margin:0;width:100%;text-align:center;color:#cfe9dc;font-size:1.15rem;font-weight:600;letter-spacing:.3px;font-family:"Noto Kufi Arabic","Rubik",system-ui,sans-serif;
   opacity:0;animation:spUp .7s ease .75s both}
-#splash .sp-name{margin:0;font:800 2rem/1.1 "Rubik",system-ui,sans-serif;letter-spacing:2px;color:#fff;opacity:0;animation:spUp .7s ease 1s both}
+#splash .sp-name{margin:0;width:100%;text-align:center;white-space:nowrap;font:800 clamp(1.5rem,8vw,2rem)/1.1 "Rubik",system-ui,sans-serif;letter-spacing:2px;color:#fff;opacity:0;animation:spUp .7s ease 1s both}
 #splash .sp-name b{color:#22c55e;text-shadow:0 0 18px rgba(34,197,94,.6)}
 @keyframes spPop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
 @keyframes spSpin{0%{transform:rotate(-180deg)}100%{transform:rotate(0)}}
@@ -1090,7 +1090,7 @@ html.splash-on{overflow:hidden}
   <div class="sp-glow"></div>
   <div class="sp-logo"><span class="sp-ring"></span><span class="sp-ring r2"></span><img src="logo.jpg" alt=""></div>
   <p class="sp-hi" id="sp-hi">Welcome to</p>
-  <h1 class="sp-name">SERVICE <b>STORE</b></h1>
+  <h1 class="sp-name" dir="ltr">SERVICE <b>STORE</b></h1>
 </div>
 <script>
 (function(){
