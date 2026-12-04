@@ -45,6 +45,23 @@ const Catalog = (() => {
       if(x.desc) for(const k of Object.keys(x.desc)) x.desc[k] = String(x.desc[k])
         .replace(" For one Xbox console only.", "").replace(" تەنها بۆ یەک کۆنسۆڵی ئێکس بۆکس.", "").replace(" لجهاز إكس بوكس واحد فقط.", "");
     });
+    /* Xbox games: "Full game" wording replaced by "bought for your personal account" */
+    const OLD_TXT = ["Full game for Xbox.", "یاری تەواو بۆ ئێکس بۆکس.", "اللعبة كاملة لإكس بوكس."], OLD_LBL = ["Full game", "یاری تەواو", "اللعبة كاملة"];
+    const NEW_D = ORIGINAL.products.find(p => p.cat === "xbox" && p.isNew), NEW_L = NEW_D && NEW_D.options[0].label;
+    if(NEW_D) cat.products.filter(x => x.cat === "xbox").forEach(x => {
+      if(x.desc && OLD_TXT.includes(String(x.desc.en || x.desc.ckb).trim())) x.desc = copy(NEW_D.desc);
+      (x.options || []).forEach(o => { if(o.label && OLD_LBL.includes(o.label.en || o.label.ckb)) o.label = copy(NEW_L); });
+    });
+    /* Xbox Store deal end dates always come from data.js */
+    ORIGINAL.products.forEach(p => {
+      const q = cat.products.find(x => x.id === p.id);
+      if(q){ if(p.dealEnd) q.dealEnd = p.dealEnd; else delete q.dealEnd; }
+    });
+    /* One-time: the Battlefield and FC 27 deal is over */
+    if((cat.fixes || 0) < 5){
+      cat.products.filter(x => /^(bf1|bf4|bf5|bf2042|bf6|fc27)$/.test(x.id)).forEach(x => (x.options || []).forEach(o => delete o.old));
+      cat.fixes = 5;
+    }
     return cat;
   }
   function apply(cat, images = {}){
