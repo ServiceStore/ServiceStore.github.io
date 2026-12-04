@@ -1035,8 +1035,11 @@ a.btn{text-decoration:none}
 .card .art{min-height:0}
 .art-wide.art-failed .art-label{font-size:.85rem;padding-inline:10px}
 
-/* Lighter on phones: cards far off screen are not drawn until you scroll near them */
-#catalog .card{content-visibility:auto;contain-intrinsic-size:auto 360px}
+/* Game banners: wide 16:9 picture filling the card (same shape for every Xbox game so rows line up) */
+.card[data-cat="xbox"] .art,.card .art-wide{aspect-ratio:16/9 !important}
+.modal .art-wide{aspect-ratio:16/9 !important}
+.art-wide .fgimg{object-fit:cover !important;object-position:center !important}
+.card[data-cat="xbox"] .art-img img{object-position:center 20%}
 
 </style>
 </head>
@@ -1722,7 +1725,7 @@ const PRODUCTS = [
     desc:{ en:"Full game for Xbox.", ckb:"یاری تەواو بۆ ئێکس بۆکس.", ar:"اللعبة كاملة لإكس بوكس." },
     options:[ {label:{ en:"Full game", ckb:"یاری تەواو", ar:"اللعبة كاملة" }, price:3000} ] },
   { isNew:true, id:"one-piece-ws", cat:"xbox", platform:"XBOX", art:"xbox", icon:"controller", label:"ONE PIECE: WORLD SEEKER", sold:278,
-    image:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/712670/header.jpg", wide:true, bg:"#0b0b0f",
+    image:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/755500/header.jpg", wide:true, bg:"#0b0b0f",
     name:{ en:"One Piece: World Seeker", ckb:"وەن پیس: وۆڵد سیکەر", ar:"One Piece: World Seeker" },
     desc:{ en:"Full game for Xbox.", ckb:"یاری تەواو بۆ ئێکس بۆکس.", ar:"اللعبة كاملة لإكس بوكس." },
     options:[ {label:{ en:"Full game", ckb:"یاری تەواو", ar:"اللعبة كاملة" }, price:4000} ] },
@@ -1812,7 +1815,7 @@ const PRODUCTS = [
     desc:{ en:"Full game for Xbox.", ckb:"یاری تەواو بۆ ئێکس بۆکس.", ar:"اللعبة كاملة لإكس بوكس." },
     options:[ {label:{ en:"Full game", ckb:"یاری تەواو", ar:"اللعبة كاملة" }, price:3000} ] },
   { isNew:true, id:"saints-row-3r", cat:"xbox", platform:"XBOX", art:"xbox", icon:"controller", label:"SAINTS ROW: THE THIRD REMASTERED", sold:260,
-    image:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1358700/header.jpg", wide:true, bg:"#0b0b0f",
+    image:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/978300/header.jpg", wide:true, bg:"#0b0b0f",
     name:{ en:"Saints Row: The Third Remastered", ckb:"سەینتس ڕۆو: سێیەم ڕیماستەرد", ar:"Saints Row: The Third Remastered" },
     desc:{ en:"Full game for Xbox.", ckb:"یاری تەواو بۆ ئێکس بۆکس.", ar:"اللعبة كاملة لإكس بوكس." },
     options:[ {label:{ en:"Full game", ckb:"یاری تەواو", ar:"اللعبة كاملة" }, price:7000} ] },
@@ -2711,7 +2714,7 @@ function fxHTML(p){
 
 function cardHTML(p){
   const deal = bestDeal(p);
-  return `<button class="card" data-open="${p.id}" style="--acc:${fxOf(p)[1]};--sd:${(Math.random() * 6).toFixed(1)}s">
+  return `<button class="card" data-open="${p.id}" data-cat="${p.cat}" style="--acc:${fxOf(p)[1]};--sd:${(Math.random() * 6).toFixed(1)}s">
     <span class="badge plat">${p.platform}</span>
     ${deal ? `<span class="badge off">-${deal}%</span>` : ""}
     ${artHTML(p)}

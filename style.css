@@ -1024,5 +1024,8 @@ a.btn{text-decoration:none}
 .card .art{min-height:0}
 .art-wide.art-failed .art-label{font-size:.85rem;padding-inline:10px}
 
-/* Lighter on phones: cards far off screen are not drawn until you scroll near them */
-#catalog .card{content-visibility:auto;contain-intrinsic-size:auto 360px}
+/* Game banners: wide 16:9 picture filling the card (same shape for every Xbox game so rows line up) */
+.card[data-cat="xbox"] .art,.card .art-wide{aspect-ratio:16/9 !important}
+.modal .art-wide{aspect-ratio:16/9 !important}
+.art-wide .fgimg{object-fit:cover !important;object-position:center !important}
+.card[data-cat="xbox"] .art-img img{object-position:center 20%}
