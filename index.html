@@ -210,7 +210,7 @@ html[dir="rtl"] .slide::after{background:linear-gradient(270deg, rgba(7,13,11,.9
 .stats span{font-size:.76rem;color:var(--muted)}
 
 /* Trust strip */
-.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
 .trust div{
   display:flex;align-items:center;gap:12px;background:var(--panel);
   border:1px solid var(--line);border-radius:var(--radius);padding:16px;
@@ -479,6 +479,7 @@ html[dir="rtl"] .drawer{transform:translateX(-100%)}
   .logo-ring img{width:96px;height:96px}
   .logo-card .stats{display:none}
   .trust{grid-template-columns:repeat(2,1fr)}
+  .trust div:last-child{grid-column:1 / -1}
   .best{grid-template-columns:1fr}
   .foot{grid-template-columns:1fr 1fr}
 }
@@ -1121,10 +1122,9 @@ a.btn{text-decoration:none}
       </div>
 
       <div class="trust">
-        <div><i data-icon="bolt"></i><p><b data-t="t1"></b><span data-t="t1d"></span></p></div>
+        <div><i data-icon="shield"></i><p><b data-t="t1"></b><span data-t="t1d"></span></p></div>
         <div><i data-icon="wallet"></i><p><b data-t="t2"></b><span data-t="t2d" class="ltr"></span></p></div>
-        <div><i data-icon="shield"></i><p><b data-t="t3"></b><span data-t="t3d"></span></p></div>
-        <div><i data-icon="chat"></i><p><b data-t="t4"></b><span data-t="t4d"></span></p></div>
+        <div><i data-icon="phone"></i><p><b data-t="t3"></b><span data-t="t3d"></span></p></div>
       </div>
     </div>
   </div>
@@ -1178,9 +1178,8 @@ a.btn{text-decoration:none}
       <div class="sec-head"><h2><span class="bar"></span><span data-t="faq"></span></h2></div>
       <div class="faq">
         <details open><summary data-t="q1"></summary><p data-t="a1"></p></details>
-        <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
+        <details><summary data-t="q2"></summary><p data-t="a2" class="ltr"></p></details>
         <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
-        <details><summary data-t="q4"></summary><p data-t="a4"></p></details>
       </div>
 
       <div class="follow">
@@ -1318,10 +1317,10 @@ a.btn{text-decoration:none}
 const SETTINGS = {
   messenger: "61558775286217",                      // your Facebook page/profile username, e.g. "servicestore" (from facebook.com/servicestore)
   hours: { en: "12:00 PM – 12:00 AM", ckb: "١٢ی نیوەڕۆ – ١٢ی نیوەشەو", ar: "١٢ ظهراً – ١٢ منتصف الليل" },
-  payments: ["FIB", "FastPay", "Zain Cash", "Cash"],
+  payments: ["FastPay", "FIB", "Zain Cash", "Qi Card (Rafidain)", "AsiaPay"],
   socials: {                           // put your real links here
-    telegram: "https://t.me/",
-    facebook: "https://facebook.com/",
+    facebook: "https://www.facebook.com/profile.php?id=61558775286217",
+    messenger: "https://m.me/61558775286217",
   },
   /* REVIEWS: paste your Firebase web config here to make reviews public (see SETUP-REVIEWS.md).
      While this is null, reviews run in DEMO mode and are only saved in the visitor's own browser. */
@@ -1958,7 +1957,7 @@ const TEXT = {
     about_text:"Service Store is a digital store in Kurdistan for game subscriptions, gift cards, movie & anime services and AI tools. We deliver quickly and help every customer personally.",
     about_p1:"Fast delivery, usually within minutes",
     about_p2:"Original codes and accounts only",
-    about_p3:"Local payment: FIB, FastPay, Zain Cash",
+    about_p3:"Payment: FastPay, FIB, Zain Cash, Qi Card, AsiaPay",
     fs_title:"Fortnite Item Shop", fs_sub:"Today's real shop, gifted to your account. Updates automatically every day.",
     fs_reset:"New shop in", fs_leaves:"Leaves in {t}", fs_loading:"Loading today's shop…",
     fs_error:"Couldn't load the Fortnite shop right now.", fs_retry:"Try again", fs_count:"{n} items",
@@ -1982,20 +1981,12 @@ const TEXT = {
     featured:"Featured", from:"from", currency:"IQD",
     buy_now:"Buy now", add_cart:"Add to cart", details:"Details",
     logo_title:"Your trusted gaming store", customers:"Happy customers", avg_delivery:"Avg. delivery",
-    t1:"Instant delivery", t1d:"Codes sent within minutes",
-    t2:"Local payment", t2d:"FIB · FastPay · Zain Cash",
-    t3:"100% original", t3d:"Every code is tested",
-    t4:"Real support", t4d:"Real people reply fast",
-    flash:"Flash deals", ends:"Ends in",
+    t1:"Guaranteed", t1d:"Every service comes with a guarantee", t2:"Payment methods", t2d:"FastPay · FIB · Zain Cash · Qi Card · AsiaPay", t3:"Korek & Asia accepted", t3d:"Small extra charge on the price", flash:"Flash deals", ends:"Ends in",
     best:"Best sellers", sold:"sold",
     see_all:"See all", deal_ends:"Deal ends in {n} days", store_title:"All products",
     sort_popular:"Most popular", sort_low:"Price: low to high", sort_high:"Price: high to low",
     faq:"Questions",
-    q1:"How do I receive my code?", a1:"After payment we send your code on Messenger, usually within 5 minutes.",
-    q2:"Which payment methods do you accept?", a2:"FIB, FastPay, Zain Cash, or cash at our shop.",
-    q3:"Will the code work in my region?", a3:"Tell us your account region before ordering and we'll send a matching code.",
-    q4:"Do you need my password for top-ups?", a4:"No. For PUBG UC and Free Fire diamonds we only need your player ID.",
-    follow_t:"Stay in the loop", follow_d:"Follow us for new deals, flash sales and giveaways.",
+    q1:"Do the services come with a guarantee?", a1:"Yes, every service comes with a guarantee.", q2:"What payment methods do you accept?", a2:"FastPay, FIB, Zain Cash, Qi Card (Rafidain), AsiaPay.", q3:"Do you accept Korek and Asia balance if I have no other payment method?", a3:"Yes, we accept them, but paying with Korek or Asia adds a small extra charge to the price of every service.", follow_t:"Stay in the loop", follow_d:"Follow us for new deals, flash sales and giveaways.",
     choose:"Choose an option", qty:"Quantity", total:"Total",
     cart:"Your cart", cart_empty:"Your cart is empty", keep:"Continue shopping",
     note:"Player ID / account email / region (optional)",
@@ -2017,7 +2008,7 @@ const TEXT = {
     about_text:"سێرڤس ستۆر فرۆشگایەکی دیجیتاڵییە لە کوردستان بۆ خزمەتگوزاری یاری، کارتی دیاری، فیلم و ئەنیمی و ئامرازەکانی زیرەکی دەستکرد. بە خێرایی دەگەیەنین و یارمەتی هەموو کڕیارێک دەدەین.",
     about_p1:"گەیاندنی خێرا، زۆربەی کات لە چەند خولەکێکدا",
     about_p2:"تەنها کۆد و ئەکاونتی ئەسڵی",
-    about_p3:"پارەدانی ناوخۆیی: FIB، FastPay، Zain Cash",
+    about_p3:"پارەدان: FastPay، FIB، Zain Cash، Qi Card، AsiaPay",
     fs_title:"ئایتم شۆپی فۆرتنایت", fs_sub:"شۆپی ڕاستەقینەی ئەمڕۆ، وەک دیاری بۆ ئەکاونتەکەت. ڕۆژانە خۆکارانە نوێ دەبێتەوە.",
     fs_reset:"شۆپی نوێ دوای", fs_leaves:"دەڕوات دوای {t}", fs_loading:"شۆپی ئەمڕۆ بار دەکرێت…",
     fs_error:"ئێستا نەتوانرا شۆپی فۆرتنایت بار بکرێت.", fs_retry:"دووبارە هەوڵ بدەرەوە", fs_count:"{n} ئایتم",
@@ -2041,20 +2032,12 @@ const TEXT = {
     featured:"تایبەت", from:"لە", currency:"دینار",
     buy_now:"ئێستا بیکڕە", add_cart:"زیادکردن بۆ سەبەتە", details:"وردەکاری",
     logo_title:"فرۆشگای متمانەپێکراوی یارییەکانت", customers:"کڕیاری دڵخۆش", avg_delivery:"تێکڕای گەیاندن",
-    t1:"گەیاندنی خێرا", t1d:"کۆدەکان لە چەند خولەکێکدا دەنێردرێن",
-    t2:"پارەدانی ناوخۆیی", t2d:"FIB · FastPay · Zain Cash",
-    t3:"١٠٠٪ ئەسڵی", t3d:"هەموو کۆدێک تاقیکراوەتەوە",
-    t4:"پشتگیری ڕاستەقینە", t4d:"کەسی ڕاستەقینە بە خێرایی وەڵام دەداتەوە",
-    flash:"داشکاندنی خێرا", ends:"کۆتایی دێت لە",
+    t1:"گەرەنتی و زەمان", t1d:"هەموو خزمەتگوزارییەکان گەرەنتییان لەگەڵدایە", t2:"ڕێگاکانی پارەدان", t2d:"FastPay · FIB · Zain Cash · Qi Card · AsiaPay", t3:"کۆرەک و ئاسیا وەردەگرین", t3d:"بە زیادەیەکی کەم لە نرخ", flash:"داشکاندنی خێرا", ends:"کۆتایی دێت لە",
     best:"پڕفرۆشترینەکان", sold:"فرۆشراو",
     see_all:"هەمووی ببینە", deal_ends:"داشکاندن: {n} ڕۆژی ماوە", store_title:"هەموو بەرهەمەکان",
     sort_popular:"بەناوبانگترین", sort_low:"نرخ: کەم بۆ زۆر", sort_high:"نرخ: زۆر بۆ کەم",
     faq:"پرسیارەکان",
-    q1:"چۆن کۆدەکەم وەردەگرم؟", a1:"دوای پارەدان کۆدەکەت لە مەسنجەر بۆ دەنێرین، زۆربەی کات لە ماوەی ٥ خولەکدا.",
-    q2:"چ ڕێگایەکی پارەدان وەردەگرن؟", a2:"FIB، FastPay، Zain Cash یان پارەی نەختینە لە دوکانەکەمان.",
-    q3:"ئایا کۆدەکە لە ناوچەکەی من کار دەکات؟", a3:"پێش داواکردن ناوچەی ئەکاونتەکەت پێمان بڵێ و کۆدێکی گونجاوت بۆ دەنێرین.",
-    q4:"بۆ پڕکردنەوە پێویستتان بە وشەی نهێنی منە؟", a4:"نەخێر. بۆ UCی پەبجی و ئەڵماسی فری فایەر تەنها ئایدی یاریزانەکەتمان پێویستە.",
-    follow_t:"ئاگادار بە", follow_d:"فۆڵۆمان بکە بۆ داشکاندنی نوێ، ئۆفەری خێرا و خەڵات.",
+    q1:"ئایا خزمەتگوزارییەکان زەمانیان هەیە؟", a1:"بەڵێ، هەموو خزمەتگوزارییەکان گەرەنتی و زەمانیان لەگەڵدایە.", q2:"ڕێگاکانی پارەدان چین؟", a2:"FastPay, FIB, Zain Cash, Qi Card (Rafidain), AsiaPay.", q3:"ئایا کۆرەک و ئاسیا وەردەگرن گەر ڕێگاکانی تری پارەناردنم نەبێت؟", a3:"بەڵێ وەریدەگرین، بەڵام بە کۆرەک و ئاسیا نرخی هەموو خزمەتگوزارییەکان هەندێک زیاد دەکات.", follow_t:"ئاگادار بە", follow_d:"فۆڵۆمان بکە بۆ داشکاندنی نوێ، ئۆفەری خێرا و خەڵات.",
     choose:"هەڵبژاردنێک دیاری بکە", qty:"ژمارە", total:"کۆی گشتی",
     cart:"سەبەتەکەت", cart_empty:"سەبەتەکەت بەتاڵە", keep:"بەردەوام بە لە کڕین",
     note:"ئایدی یاریزان / ئیمەیڵی ئەکاونت / ناوچە (ئارەزوومەندانە)",
@@ -2076,7 +2059,7 @@ const TEXT = {
     about_text:"سيرفس ستور متجر رقمي في كوردستان لاشتراكات الألعاب وبطاقات الهدايا وخدمات الأفلام والأنمي وأدوات الذكاء الاصطناعي. نوصل بسرعة ونساعد كل عميل بنفسه.",
     about_p1:"تسليم سريع، عادةً خلال دقائق",
     about_p2:"أكواد وحسابات أصلية فقط",
-    about_p3:"دفع محلي: FIB وFastPay وزين كاش",
+    about_p3:"الدفع: FastPay وFIB وزين كاش وكي كارد وآسيا باي",
     fs_title:"متجر عناصر فورتنايت", fs_sub:"متجر اليوم الحقيقي، يُرسل هدية إلى حسابك. يتحدّث تلقائياً كل يوم.",
     fs_reset:"متجر جديد بعد", fs_leaves:"يغادر بعد {t}", fs_loading:"جارٍ تحميل متجر اليوم…",
     fs_error:"تعذّر تحميل متجر فورتنايت الآن.", fs_retry:"حاول مجدداً", fs_count:"{n} عنصر",
@@ -2100,20 +2083,12 @@ const TEXT = {
     featured:"مميز", from:"من", currency:"دينار",
     buy_now:"اشترِ الآن", add_cart:"أضف إلى السلة", details:"التفاصيل",
     logo_title:"متجر ألعابك الموثوق", customers:"عملاء سعداء", avg_delivery:"متوسط التسليم",
-    t1:"تسليم فوري", t1d:"تصلك الأكواد خلال دقائق",
-    t2:"دفع محلي", t2d:"FIB · FastPay · Zain Cash",
-    t3:"أصلي ١٠٠٪", t3d:"كل كود مجرّب",
-    t4:"دعم حقيقي", t4d:"أشخاص حقيقيون يردون بسرعة",
-    flash:"عروض سريعة", ends:"ينتهي خلال",
+    t1:"ضمان", t1d:"جميع الخدمات مع ضمان", t2:"طرق الدفع", t2d:"FastPay · FIB · Zain Cash · Qi Card · AsiaPay", t3:"نقبل كورك وآسيا", t3d:"مع زيادة بسيطة في السعر", flash:"عروض سريعة", ends:"ينتهي خلال",
     best:"الأكثر مبيعاً", sold:"مُباع",
     see_all:"عرض الكل", deal_ends:"العرض ينتهي خلال {n} أيام", store_title:"جميع المنتجات",
     sort_popular:"الأكثر شعبية", sort_low:"السعر: من الأقل", sort_high:"السعر: من الأعلى",
     faq:"الأسئلة الشائعة",
-    q1:"كيف أستلم الكود؟", a1:"بعد الدفع نرسل لك الكود على ماسنجر، عادةً خلال ٥ دقائق.",
-    q2:"ما طرق الدفع المتاحة؟", a2:"FIB وFastPay وزين كاش، أو نقداً في متجرنا.",
-    q3:"هل يعمل الكود في منطقتي؟", a3:"أخبرنا بمنطقة حسابك قبل الطلب وسنرسل لك كوداً مناسباً.",
-    q4:"هل تحتاجون كلمة المرور للشحن؟", a4:"لا. لشحن ببجي وفري فاير نحتاج فقط معرّف اللاعب.",
-    follow_t:"ابقَ على اطلاع", follow_d:"تابعنا للعروض الجديدة والتخفيضات والمسابقات.",
+    q1:"هل الخدمات عليها ضمان؟", a1:"نعم، جميع الخدمات مع ضمان.", q2:"ما طرق الدفع؟", a2:"FastPay, FIB, Zain Cash, Qi Card (Rafidain), AsiaPay.", q3:"هل تقبلون رصيد كورك وآسيا إذا لم تتوفر لدي طرق دفع أخرى؟", a3:"نعم نقبلها، لكن الدفع بكورك أو آسيا يزيد سعر جميع الخدمات قليلاً.", follow_t:"ابقَ على اطلاع", follow_d:"تابعنا للعروض الجديدة والتخفيضات والمسابقات.",
     choose:"اختر", qty:"الكمية", total:"المجموع",
     cart:"سلتك", cart_empty:"سلتك فارغة", keep:"متابعة التسوق",
     note:"معرّف اللاعب / إيميل الحساب / المنطقة (اختياري)",
