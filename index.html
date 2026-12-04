@@ -33,12 +33,13 @@
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:hidden}
 body{
   font-family:"Rubik",system-ui,sans-serif;
   background:var(--bg);
   color:var(--text);
   line-height:1.6;
+  overflow-x:hidden;
   overflow-x:clip;
 }
 html[lang="ckb"] body, html[lang="ar"] body{font-family:"Noto Kufi Arabic","Rubik",sans-serif}
@@ -1040,6 +1041,10 @@ a.btn{text-decoration:none}
 .modal .art-wide{aspect-ratio:16/9 !important}
 .art-wide .fgimg{object-fit:cover !important;object-position:center !important}
 .card[data-cat="xbox"] .art-img img{object-position:center 20%}
+
+.more-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:var(--green-2);min-height:220px}
+.more-card b{font-size:2rem;font-weight:800}
+.more-card span{font-size:.95rem;font-weight:700}
 
 </style>
 </head>
@@ -2956,6 +2961,8 @@ function renderBest(){
     </button>`).join("");
 }
 
+/* Home page rows show at most 12 products (big rows made iPhone Safari draw the page wrong); the rest is under 'See all' */
+const ROW_MAX = 12;
 function renderCatRows(){
   $("#cat-rows").innerHTML = visibleCats().map(([k]) => k).filter(k => k !== "all").map(k => {
     const items = PRODUCTS.filter(p => p.cat === k);
@@ -2970,7 +2977,8 @@ function renderCatRows(){
             <button class="arrow" data-scroll="${k}" data-dir="1" aria-label="Next"><span style="display:grid;transform:${isRTL()?"scaleX(-1)":"none"}">${ic("chevron")}</span></button>
           </div>
         </div>
-        <div class="row" id="row-${k}">${items.map(cardHTML).join("")}</div>
+        <div class="row" id="row-${k}">${items.slice(0, ROW_MAX).map(cardHTML).join("")}${items.length > ROW_MAX
+          ? `<a href="#store" class="card more-card" data-see="${k}"><b dir="ltr">+${items.length - ROW_MAX}</b><span>${T("see_all")}</span></a>` : ""}</div>
       </div>
     </section>`;
   }).join("");

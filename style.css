@@ -22,12 +22,13 @@
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:hidden}
 body{
   font-family:"Rubik",system-ui,sans-serif;
   background:var(--bg);
   color:var(--text);
   line-height:1.6;
+  overflow-x:hidden;
   overflow-x:clip;
 }
 html[lang="ckb"] body, html[lang="ar"] body{font-family:"Noto Kufi Arabic","Rubik",sans-serif}
@@ -1029,3 +1030,7 @@ a.btn{text-decoration:none}
 .modal .art-wide{aspect-ratio:16/9 !important}
 .art-wide .fgimg{object-fit:cover !important;object-position:center !important}
 .card[data-cat="xbox"] .art-img img{object-position:center 20%}
+
+.more-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:var(--green-2);min-height:220px}
+.more-card b{font-size:2rem;font-weight:800}
+.more-card span{font-size:.95rem;font-weight:700}
