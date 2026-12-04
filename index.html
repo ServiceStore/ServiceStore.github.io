@@ -1095,6 +1095,7 @@ body{background:#030605}
 body{background:#000}
 #theme-bg{background:#000}
 #theme-bg .page-glow,#theme-bg .theme-layer .aur{display:none}
+#theme-bg .sky{display:none}
 
 </style>
 </head>
@@ -2932,7 +2933,8 @@ function setTheme(cat){
   if(cat === currentTheme) return;
   currentTheme = cat;
   const holder = $("#theme-bg"); if(!holder) return;
-  if(!holder.querySelector(".sky")) Sky.init(holder);
+  /* background motion (green dots and lines) turned off: plain black background */
+  return;
   /* Page background always uses the opening-screen green (category banners keep their own colors) */
   if(holder.querySelector(".theme-layer")) return;
   const c = { color: PAGE_GREEN };
