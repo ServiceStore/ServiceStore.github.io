@@ -2832,7 +2832,7 @@ function cardHTML(p){
         ? `<span class="sub"><bdi class="vb">${p.vbucks} V-Bucks</bdi></span><span class="sub leaves" data-left="${p.outDate}"></span>`
         : `<span class="sub">${p.options.map(o => `<bdi>${L(o.label)}</bdi>`).slice(0,3).join(" · ")}</span>`}
       <div class="card-foot">
-        <div class="price"><small>${T("from")}</small><b>${money(minPrice(p))}</b></div>
+        <div class="price"><b>${money(minPrice(p))}</b></div>
         <span class="add-btn" aria-hidden="true">${ic("plus")}</span>
       </div>
     </div>
@@ -3063,7 +3063,7 @@ function renderBest(){
       <span class="rank">${i+1}</span>
       ${artHTML(p)}
       <div class="best-info"><b>${L(p.name)}</b><span>${p.platform}</span></div>
-      <div class="price"><small>${T("from")}</small><b>${money(minPrice(p))}</b></div>
+      <div class="price"><b>${money(minPrice(p))}</b></div>
     </button>`).join("");
 }
 
@@ -3143,7 +3143,7 @@ function runSearch(q, box = $("#search-results")){
     [p.name.en, p.name.ckb, p.name.ar, p.label, p.platform, CATEGORIES[p.cat].en].join(" ").toLowerCase().includes(q)
   ).slice(0,6);
   box.innerHTML = hits.length
-    ? hits.map(p => `<button class="sr-item" data-open="${p.id}">${artHTML(p)}<div><b>${L(p.name)}</b><span>${T("from")} ${moneyPlain(minPrice(p))}</span></div></button>`).join("")
+    ? hits.map(p => `<button class="sr-item" data-open="${p.id}">${artHTML(p)}<div><b>${L(p.name)}</b><span>${moneyPlain(minPrice(p))}</span></div></button>`).join("")
     : `<div class="sr-empty">${T("no_results")}</div>`;
   box.classList.add("open");
 }
