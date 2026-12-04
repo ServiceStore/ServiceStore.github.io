@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Service Store</title>
+<!-- Home Screen icon (iPhone + Android) -->
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Service Store">
+<meta name="application-name" content="Service Store">
+<meta name="theme-color" content="#0b0f0d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- fonts load in the background so the page never waits for them -->
@@ -1358,7 +1365,7 @@ const CATEGORIES = {
   gamepass:    { icon:"controller", color: "#52b043", en: "Game Pass (Xbox & PC)", ckb: "گەیم پاس (ئێکس بۆکس و PC)", ar: "جيم باس (إكس بوكس وPC)",
                  tag:{ en:"Ultimate, Premium, Essential and PC", ckb:"ئەڵتیمەیت، پریمیەم، ئێسێنشاڵ و PC", ar:"ألتيميت، بريميوم، إسينشال وPC" } },
   xbox:        { icon:"controller", color: "#107c10", en: "Xbox Games",  ckb: "یارییەکانی ئێکس بۆکس", ar: "ألعاب إكس بوكس",
-                 tag:{ en:"Battlefield, EA Sports FC and more", ckb:"باتڵفیڵد، EA Sports FC و زیاتر", ar:"باتلفيلد وEA Sports FC والمزيد" } },
+                 tag:{ en:"GTA V, Cyberpunk 2077, Forza and more", ckb:"GTA V، سایبەرپەنک 2077، فۆرزا و زیاتر", ar:"GTA V وسايبربانك 2077 وفورزا والمزيد" } },
   movies:      { icon:"film",       color: "#e50914", en: "Movies & Anime", ckb: "خزمەتگوزاری فیلم و ئەنیمی", ar: "خدمات الأفلام والأنمي",
                  tag:{ en:"Netflix, Shahid, Crunchyroll and more", ckb:"نێتفلیکس، شاهید، کرەنچیڕۆڵ و زیاتر", ar:"نتفليكس وشاهد وكرانشي رول والمزيد" } },
   ai:          { icon:"sparkle",    color: "#19c3b0", en: "AI & More",   ckb: "خزمەتگوزاری زیرەکی دەستکرد و هیتر", ar: "خدمات الذكاء الاصطناعي وغيرها",
@@ -2310,6 +2317,9 @@ const Catalog = (() => {
       const q = cat.products.find(x => x.id === p.id);
       if(q){ if(p.dealEnd) q.dealEnd = p.dealEnd; else delete q.dealEnd; }
     });
+    /* Xbox section text no longer names Battlefield / FC */
+    const xc = cat.categories.find(c => c.key === "xbox"), xo = ORIGINAL.categories.find(c => c.key === "xbox");
+    if(xc && xo && xc.tag && /Battlefield/.test(xc.tag.en || "")) xc.tag = copy(xo.tag);
     /* One-time: the Battlefield and FC 27 deal is over */
     if((cat.fixes || 0) < 5){
       cat.products.filter(x => /^(bf1|bf4|bf5|bf2042|bf6|fc27)$/.test(x.id)).forEach(x => (x.options || []).forEach(o => delete o.old));
@@ -3247,8 +3257,9 @@ function renderAll(){
 let io;
 function observeReveal(){
   if(!("IntersectionObserver" in window)){ $$(".reveal").forEach(e => e.classList.add("in")); return; }
-  io = io || new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold:.08 });
+  io = io || new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold:0, rootMargin:"0px 0px -40px 0px" });   // threshold 0: very tall sections (63 games) still show
   $$(".reveal:not(.in)").forEach(e => io.observe(e));
+  const st = $("#store"); if(st) st.classList.add("in");   // the store list never waits for scrolling
 }
 
 /* ---------- Events (one listener handles all clicks) ---------- */

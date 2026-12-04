@@ -57,6 +57,9 @@ const Catalog = (() => {
       const q = cat.products.find(x => x.id === p.id);
       if(q){ if(p.dealEnd) q.dealEnd = p.dealEnd; else delete q.dealEnd; }
     });
+    /* Xbox section text no longer names Battlefield / FC */
+    const xc = cat.categories.find(c => c.key === "xbox"), xo = ORIGINAL.categories.find(c => c.key === "xbox");
+    if(xc && xo && xc.tag && /Battlefield/.test(xc.tag.en || "")) xc.tag = copy(xo.tag);
     /* One-time: the Battlefield and FC 27 deal is over */
     if((cat.fixes || 0) < 5){
       cat.products.filter(x => /^(bf1|bf4|bf5|bf2042|bf6|fc27)$/.test(x.id)).forEach(x => (x.options || []).forEach(o => delete o.old));

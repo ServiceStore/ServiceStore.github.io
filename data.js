@@ -56,7 +56,7 @@ const CATEGORIES = {
   gamepass:    { icon:"controller", color: "#52b043", en: "Game Pass (Xbox & PC)", ckb: "گەیم پاس (ئێکس بۆکس و PC)", ar: "جيم باس (إكس بوكس وPC)",
                  tag:{ en:"Ultimate, Premium, Essential and PC", ckb:"ئەڵتیمەیت، پریمیەم، ئێسێنشاڵ و PC", ar:"ألتيميت، بريميوم، إسينشال وPC" } },
   xbox:        { icon:"controller", color: "#107c10", en: "Xbox Games",  ckb: "یارییەکانی ئێکس بۆکس", ar: "ألعاب إكس بوكس",
-                 tag:{ en:"Battlefield, EA Sports FC and more", ckb:"باتڵفیڵد، EA Sports FC و زیاتر", ar:"باتلفيلد وEA Sports FC والمزيد" } },
+                 tag:{ en:"GTA V, Cyberpunk 2077, Forza and more", ckb:"GTA V، سایبەرپەنک 2077، فۆرزا و زیاتر", ar:"GTA V وسايبربانك 2077 وفورزا والمزيد" } },
   movies:      { icon:"film",       color: "#e50914", en: "Movies & Anime", ckb: "خزمەتگوزاری فیلم و ئەنیمی", ar: "خدمات الأفلام والأنمي",
                  tag:{ en:"Netflix, Shahid, Crunchyroll and more", ckb:"نێتفلیکس، شاهید، کرەنچیڕۆڵ و زیاتر", ar:"نتفليكس وشاهد وكرانشي رول والمزيد" } },
   ai:          { icon:"sparkle",    color: "#19c3b0", en: "AI & More",   ckb: "خزمەتگوزاری زیرەکی دەستکرد و هیتر", ar: "خدمات الذكاء الاصطناعي وغيرها",
