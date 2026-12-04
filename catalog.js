@@ -39,6 +39,12 @@ const Catalog = (() => {
       const q = cat.products.find(x => x.id === p.id);
       if(q && (q.imgFix || 0) < p.imgFix){ q.image = p.image; q.imgFix = p.imgFix; }
     });
+    /* Xbox games no longer show the "one console" label */
+    cat.products.filter(x => x.cat === "xbox").forEach(x => {
+      if(x.note && /console/i.test(x.note.en || "")) delete x.note;
+      if(x.desc) for(const k of Object.keys(x.desc)) x.desc[k] = String(x.desc[k])
+        .replace(" For one Xbox console only.", "").replace(" تەنها بۆ یەک کۆنسۆڵی ئێکس بۆکس.", "").replace(" لجهاز إكس بوكس واحد فقط.", "");
+    });
     return cat;
   }
   function apply(cat, images = {}){
