@@ -1015,8 +1015,7 @@ a.btn{text-decoration:none}
 @media (prefers-reduced-motion:reduce){ .card::before{animation:none} }
 
 /* Wide game banners: sharp picture centred, blurred copy filling the card */
-.art-wide{background:var(--art)}
-.art-wide .bgimg{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover;filter:blur(18px) saturate(1.3) brightness(.65);z-index:0}
+.art-wide{background:radial-gradient(120% 90% at 50% 40%, #1c2027, #0b0b0f)}
 .art-wide .fgimg{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.5))}
 .art-wide .art-label{display:none;position:relative;z-index:1}
 .art-wide.art-failed img{display:none}
@@ -1024,3 +1023,6 @@ a.btn{text-decoration:none}
 .art-wide.art-failed{background:linear-gradient(135deg, #107c10, #0b3d0b)}
 .card .art{min-height:0}
 .art-wide.art-failed .art-label{font-size:.85rem;padding-inline:10px}
+
+/* Lighter on phones: cards far off screen are not drawn until you scroll near them */
+#catalog .card{content-visibility:auto;contain-intrinsic-size:auto 360px}

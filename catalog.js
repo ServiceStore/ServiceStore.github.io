@@ -37,7 +37,7 @@ const Catalog = (() => {
     /* Pictures re-made in data.js (imgFix number went up) replace older saved pictures */
     ORIGINAL.products.filter(p => p.imgFix).forEach(p => {
       const q = cat.products.find(x => x.id === p.id);
-      if(q && (q.imgFix || 0) < p.imgFix){ q.image = p.image; q.imgFix = p.imgFix; }
+      if(q && (q.imgFix || 0) < p.imgFix){ q.image = p.image; q.imgFix = p.imgFix; if(p.alt) q.alt = p.alt; if(p.wide) q.wide = true; }
     });
     /* Xbox games no longer show the "one console" label */
     cat.products.filter(x => x.cat === "xbox").forEach(x => {
