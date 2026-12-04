@@ -210,7 +210,7 @@ html[dir="rtl"] .slide::after{background:linear-gradient(270deg, rgba(7,13,11,.9
 .stats span{font-size:.76rem;color:var(--muted)}
 
 /* Trust strip */
-.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
 .trust div{
   display:flex;align-items:center;gap:12px;background:var(--panel);
   border:1px solid var(--line);border-radius:var(--radius);padding:16px;
@@ -295,7 +295,7 @@ html[dir="rtl"] .flip{transform:scaleX(-1)}
   position:absolute;top:18px;z-index:2;font-size:.7rem;font-weight:800;padding:4px 9px;border-radius:999px;
   font-family:"Rubik",sans-serif;letter-spacing:.03em;
 }
-.badge.plat{inset-inline-start:18px;background:rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.15)}
+.badge.plat{inset-inline-start:18px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.15)}
 .badge.off{inset-inline-end:18px;background:var(--red);color:#fff}
 
 /* ---------------- Product art (generated, no images needed) ---------------- */
@@ -479,7 +479,6 @@ html[dir="rtl"] .drawer{transform:translateX(-100%)}
   .logo-ring img{width:96px;height:96px}
   .logo-card .stats{display:none}
   .trust{grid-template-columns:repeat(2,1fr)}
-  .trust div:last-child{grid-column:1 / -1}
   .best{grid-template-columns:1fr}
   .foot{grid-template-columns:1fr 1fr}
 }
@@ -763,14 +762,14 @@ html[dir="rtl"] .rv-pick{flex-direction:row-reverse;justify-content:flex-end}
 /* =====================================================================
    Animated category backgrounds
    ===================================================================== */
-#theme-bg{--tcr:47,209,130;position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#theme-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .theme-layer{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}
 .theme-layer.in{opacity:1}
 .theme-glow{
   position:absolute;inset:-10%;
   background:
-    radial-gradient(700px 420px at 20% 10%, rgba(var(--tcr),0.4), transparent 70%),
-    radial-gradient(600px 420px at 90% 70%, rgba(var(--tcr),0.2), transparent 70%);
+    radial-gradient(700px 420px at 20% 10%, color-mix(in srgb, var(--tc) 40%, transparent), transparent 70%),
+    radial-gradient(600px 420px at 90% 70%, color-mix(in srgb, var(--tc) 20%, transparent), transparent 70%);
   animation:glowMove 16s ease-in-out infinite alternate;
 }
 @keyframes glowMove{to{transform:translate(4%, 3%) scale(1.08)}}
@@ -788,7 +787,7 @@ html[dir="rtl"] .rv-pick{flex-direction:row-reverse;justify-content:flex-end}
 @keyframes emblemPulse{50%{transform:scale(1.08) rotate(-360deg)}}
 .fl{
   position:absolute;width:var(--s);height:var(--s);color:var(--tc);opacity:var(--o);
-  filter:blur(var(--b)) drop-shadow(0 0 12px rgba(var(--tcr),0.6));
+  filter:blur(var(--b)) drop-shadow(0 0 12px color-mix(in srgb, var(--tc) 60%, transparent));
   animation:drift var(--d) ease-in-out var(--dl) infinite alternate;
   will-change:transform;
 }
@@ -807,17 +806,17 @@ html[dir="rtl"] .rv-pick{flex-direction:row-reverse;justify-content:flex-end}
 .cat-hero{
   position:relative;overflow:hidden;isolation:isolate;border-radius:24px;margin-bottom:18px;
   min-height:220px;display:flex;align-items:flex-end;padding:26px;
-  border:1px solid rgba(var(--tcr),0.55);
+  border:1px solid color-mix(in srgb, var(--tc) 55%, transparent);
   background:
-    radial-gradient(500px 260px at 85% 30%, rgba(var(--tcr),0.55), transparent 70%),
-    radial-gradient(400px 240px at 10% 110%, rgba(var(--tcr),0.35), transparent 70%),
-    linear-gradient(135deg, transparent, rgba(var(--tcr),.18)), #0d0d10;
-  box-shadow:0 20px 60px rgba(var(--tcr),0.25);
+    radial-gradient(500px 260px at 85% 30%, color-mix(in srgb, var(--tc) 55%, transparent), transparent 70%),
+    radial-gradient(400px 240px at 10% 110%, color-mix(in srgb, var(--tc) 35%, transparent), transparent 70%),
+    linear-gradient(135deg, #0d0d10, color-mix(in srgb, var(--tc) 18%, #0d0d10));
+  box-shadow:0 20px 60px color-mix(in srgb, var(--tc) 25%, transparent);
 }
 html[dir="rtl"] .cat-hero{background:
-    radial-gradient(500px 260px at 15% 30%, rgba(var(--tcr),0.55), transparent 70%),
-    radial-gradient(400px 240px at 90% 110%, rgba(var(--tcr),0.35), transparent 70%),
-    linear-gradient(225deg, transparent, rgba(var(--tcr),.18)), #0d0d10}
+    radial-gradient(500px 260px at 15% 30%, color-mix(in srgb, var(--tc) 55%, transparent), transparent 70%),
+    radial-gradient(400px 240px at 90% 110%, color-mix(in srgb, var(--tc) 35%, transparent), transparent 70%),
+    linear-gradient(225deg, #0d0d10, color-mix(in srgb, var(--tc) 18%, #0d0d10))}
 .cat-hero.pop{animation:heroPop .6s cubic-bezier(.2,.8,.2,1)}
 @keyframes heroPop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 .ch-scene{position:absolute;inset:0;z-index:-1}
@@ -829,16 +828,16 @@ html[dir="rtl"] .cat-hero{background:
 .ch-orb{
   position:absolute;top:50%;inset-inline-end:7%;transform:translateY(-50%);z-index:-1;
   width:150px;height:150px;border-radius:50%;display:grid;place-items:center;color:#fff;
-  background:radial-gradient(circle, rgba(var(--tcr),.9), rgba(var(--tcr),0.4) 60%, transparent 72%);
+  background:radial-gradient(circle, color-mix(in srgb, var(--tc) 80%, #fff 10%), color-mix(in srgb, var(--tc) 40%, transparent) 60%, transparent 72%);
   animation:orbFloat 5s ease-in-out infinite;
 }
 .ch-orb > svg{width:64px;height:64px;filter:drop-shadow(0 4px 18px rgba(0,0,0,.5))}
-.ch-ring{position:absolute;inset:-14px;border-radius:50%;border:2px dashed rgba(var(--tcr),.85);opacity:.6;animation:spin 14s linear infinite}
+.ch-ring{position:absolute;inset:-14px;border-radius:50%;border:2px dashed color-mix(in srgb, var(--tc) 70%, #fff);opacity:.6;animation:spin 14s linear infinite}
 .ch-ring.r2{inset:-34px;border-style:solid;border-width:1px;opacity:.3;animation-duration:22s;animation-direction:reverse}
 @keyframes orbFloat{50%{transform:translateY(calc(-50% - 12px))}}
 .ch-text{position:relative;max-width:60%}
 .ch-count{display:inline-block;font-size:.78rem;font-weight:700;padding:4px 12px;border-radius:999px;
-  background:rgba(var(--tcr),.35);border:1px solid rgba(var(--tcr),0.6);margin-bottom:10px}
+  background:color-mix(in srgb, var(--tc) 30%, rgba(0,0,0,.4));border:1px solid color-mix(in srgb, var(--tc) 60%, transparent);margin-bottom:10px}
 .ch-text h2{font-size:clamp(1.7rem,3.5vw,2.6rem);font-weight:800;line-height:1.15;text-shadow:0 4px 24px rgba(0,0,0,.5)}
 .ch-text p{color:#d4d4da;margin-top:6px}
 @media (max-width:720px){
@@ -858,7 +857,7 @@ html[dir="rtl"] .cat-hero{background:
 }
 .rain > i{
   display:block;width:var(--s);height:var(--s);margin-inline-start:calc(var(--s) / -2);
-  color:var(--tc);opacity:var(--o);
+  color:color-mix(in srgb, var(--tc) 78%, #fff);opacity:var(--o);
   filter:blur(var(--b)) drop-shadow(0 0 10px var(--tc));
   animation:sway var(--sw) ease-in-out var(--dl) infinite alternate;
 }
@@ -997,22 +996,22 @@ a.btn{text-decoration:none}
    ===================================================================== */
 #theme-bg .sky{position:absolute;inset:0;z-index:2}
 .theme-layer{transition:opacity 1.1s ease}
-.aur{position:absolute;border-radius:50%;opacity:.6;transform:translateZ(0)}
+.aur{position:absolute;border-radius:50%;filter:blur(60px);opacity:.75;mix-blend-mode:screen;will-change:transform}
 .aur.a1{width:75vmax;height:38vmax;left:-20vmax;top:-12vmax;
-  background:radial-gradient(closest-side, rgba(var(--tcr),0.85), transparent);
+  background:radial-gradient(closest-side, color-mix(in srgb, var(--tc) 85%, transparent), transparent);
   animation:aur1 22s ease-in-out infinite alternate}
 .aur.a2{width:60vmax;height:30vmax;right:-22vmax;top:30vh;
-  background:radial-gradient(closest-side, rgba(var(--tcr),.75), transparent);
+  background:radial-gradient(closest-side, color-mix(in srgb, var(--tc) 55%, #7c3aed 35%), transparent);
   animation:aur2 28s ease-in-out infinite alternate;opacity:.4}
 .aur.a3{width:55vmax;height:26vmax;left:10vw;bottom:-16vmax;
-  background:radial-gradient(closest-side, rgba(var(--tcr),.75), transparent);
+  background:radial-gradient(closest-side, color-mix(in srgb, var(--tc) 60%, #0ea5e9 30%), transparent);
   animation:aur3 25s ease-in-out infinite alternate;opacity:.35}
 @keyframes aur1{to{transform:translate(18vw,10vh) rotate(18deg) scale(1.15)}}
 @keyframes aur2{to{transform:translate(-22vw,-12vh) rotate(-24deg) scale(1.2)}}
 @keyframes aur3{to{transform:translate(14vw,-14vh) rotate(14deg) scale(.9)}}
 /* category banner */
 .ch-scene{overflow:hidden}
-.ch-scene .aur{opacity:.6}
+.ch-scene .aur{filter:blur(40px);opacity:.75}
 .ch-scene .aur.a1{width:70%;height:90%;left:-15%;top:-30%}
 .ch-scene .aur.a2{width:60%;height:80%;right:-10%;top:20%}
 .tw{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#fff;
@@ -1023,9 +1022,9 @@ a.btn{text-decoration:none}
 /* =====================================================================
    Light running around every product card (in the product's colour)
    ===================================================================== */
-.card{--acc:#2fd182;--accr:47,209,130}
-.card:hover{border-color:rgba(var(--accr),0.6);
-  box-shadow:0 18px 40px rgba(0,0,0,.45), 0 0 26px rgba(var(--accr),0.35)}
+.card{--acc:#2fd182}
+.card:hover{border-color:color-mix(in srgb, var(--acc) 60%, transparent);
+  box-shadow:0 18px 40px rgba(0,0,0,.45), 0 0 26px color-mix(in srgb, var(--acc) 35%, transparent)}
 .card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
   background:conic-gradient(from var(--ang,0deg), transparent 0 70%, var(--acc) 85%, transparent 100%);
   -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
@@ -1033,7 +1032,6 @@ a.btn{text-decoration:none}
 @property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes spinBorder{to{--ang:360deg}}
 @media (prefers-reduced-motion:reduce){ .card::before{animation:none} }
-@media (hover:none), (max-width:720px){ .card::before{animation:none;--ang:200deg;opacity:.55} }
 
 /* Wide game banners: sharp picture centred, blurred copy filling the card */
 .art-wide{background:radial-gradient(120% 90% at 50% 40%, #1c2027, #0b0b0f)}
@@ -1060,9 +1058,54 @@ a.btn{text-decoration:none}
 .deal-end svg{width:13px;height:13px;flex:none}
 .modal .deal-end{font-size:.85rem;margin:6px 0}
 
+/* ---------- Opening animation ---------- */
+html.splash-on{overflow:hidden}
+#splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  background:radial-gradient(circle at 50% 42%, #0f2a1d 0%, #07100b 55%, #030605 100%);transition:opacity .6s ease, visibility .6s;cursor:pointer}
+#splash.out{opacity:0;visibility:hidden}
+#splash .sp-glow{position:absolute;width:420px;height:420px;border-radius:50%;top:calc(50% - 300px);
+  background:radial-gradient(circle, rgba(34,197,94,.35), transparent 65%);filter:blur(10px);animation:spGlow 2.6s ease-in-out infinite}
+#splash .sp-logo{position:relative;width:150px;height:150px;margin-bottom:22px;animation:spPop 1s cubic-bezier(.2,1.4,.4,1) both}
+#splash .sp-logo img{position:relative;width:100%;height:100%;border-radius:50%;object-fit:cover;background:#fff;
+  box-shadow:0 0 0 5px #fff, 0 0 40px rgba(34,197,94,.55), 0 18px 40px rgba(0,0,0,.6)}
+#splash .sp-logo img{animation:spSpin 1s cubic-bezier(.2,.9,.3,1) both}
+#splash .sp-ring{position:absolute;inset:-14px;border-radius:50%;border:2px solid rgba(34,197,94,.7);animation:spRing 1.8s ease-out .5s infinite}
+#splash .sp-ring.r2{animation-delay:1.1s}
+#splash .sp-hi{margin:0;color:#cfe9dc;font-size:1.15rem;font-weight:600;letter-spacing:.3px;font-family:"Noto Kufi Arabic","Rubik",system-ui,sans-serif;
+  opacity:0;animation:spUp .7s ease .75s both}
+#splash .sp-name{margin:0;font:800 2rem/1.1 "Rubik",system-ui,sans-serif;letter-spacing:2px;color:#fff;opacity:0;animation:spUp .7s ease 1s both}
+#splash .sp-name b{color:#22c55e;text-shadow:0 0 18px rgba(34,197,94,.6)}
+@keyframes spPop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes spSpin{0%{transform:rotate(-180deg)}100%{transform:rotate(0)}}
+@keyframes spRing{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+@keyframes spUp{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}
+@keyframes spGlow{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){#splash *{animation-duration:.01s!important;animation-iteration-count:1!important}}
+
 </style>
 </head>
 <body>
+<!-- Opening animation: logo + "Welcome to Service Store" (once per visit) -->
+<div id="splash" aria-hidden="true">
+  <div class="sp-glow"></div>
+  <div class="sp-logo"><span class="sp-ring"></span><span class="sp-ring r2"></span><img src="logo.jpg" alt=""></div>
+  <p class="sp-hi" id="sp-hi">Welcome to</p>
+  <h1 class="sp-name">SERVICE <b>STORE</b></h1>
+</div>
+<script>
+(function(){
+  var sp = document.getElementById("splash");
+  try { if(sessionStorage.getItem("splashSeen")){ sp.remove(); return; } sessionStorage.setItem("splashSeen","1"); } catch(e){}
+  var l = "ckb"; try { l = JSON.parse(localStorage.getItem("lang")) || "ckb"; } catch(e){}
+  var hi = { ckb:"بەخێربێیت بۆ", ar:"أهلاً بك في", en:"Welcome to" }[l] || "بەخێربێیت بۆ";
+  document.getElementById("sp-hi").textContent = hi;
+  if(l !== "en") document.getElementById("sp-hi").dir = "rtl";
+  document.documentElement.classList.add("splash-on");
+  setTimeout(function(){ sp.classList.add("out"); document.documentElement.classList.remove("splash-on"); }, 2600);
+  setTimeout(function(){ sp.remove(); }, 3300);
+  sp.addEventListener("click", function(){ sp.classList.add("out"); document.documentElement.classList.remove("splash-on"); setTimeout(function(){ sp.remove(); }, 600); });
+})();
+</script>
 <div class="bg-fx"></div>
 <div id="theme-bg" aria-hidden="true"></div>
 
@@ -1122,9 +1165,10 @@ a.btn{text-decoration:none}
       </div>
 
       <div class="trust">
-        <div><i data-icon="shield"></i><p><b data-t="t1"></b><span data-t="t1d"></span></p></div>
+        <div><i data-icon="bolt"></i><p><b data-t="t1"></b><span data-t="t1d"></span></p></div>
         <div><i data-icon="wallet"></i><p><b data-t="t2"></b><span data-t="t2d" class="ltr"></span></p></div>
-        <div><i data-icon="phone"></i><p><b data-t="t3"></b><span data-t="t3d"></span></p></div>
+        <div><i data-icon="shield"></i><p><b data-t="t3"></b><span data-t="t3d"></span></p></div>
+        <div><i data-icon="chat"></i><p><b data-t="t4"></b><span data-t="t4d"></span></p></div>
       </div>
     </div>
   </div>
@@ -1178,8 +1222,9 @@ a.btn{text-decoration:none}
       <div class="sec-head"><h2><span class="bar"></span><span data-t="faq"></span></h2></div>
       <div class="faq">
         <details open><summary data-t="q1"></summary><p data-t="a1"></p></details>
-        <details><summary data-t="q2"></summary><p data-t="a2" class="ltr"></p></details>
+        <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
         <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
+        <details><summary data-t="q4"></summary><p data-t="a4"></p></details>
       </div>
 
       <div class="follow">
@@ -1281,7 +1326,7 @@ a.btn{text-decoration:none}
     <h3 data-t="about_us"></h3>
     <p data-t="about_text"></p>
     <ul class="about-list">
-      <li><span data-icon="shield"></span><span data-t="about_p1"></span></li>
+      <li><span data-icon="bolt"></span><span data-t="about_p1"></span></li>
       <li><span data-icon="shield"></span><span data-t="about_p2"></span></li>
       <li><span data-icon="wallet"></span><span data-t="about_p3"></span></li>
       <li><span data-icon="clock"></span><span><span data-t="hours"></span>: <span id="about-hours"></span></span></li>
@@ -1317,10 +1362,10 @@ a.btn{text-decoration:none}
 const SETTINGS = {
   messenger: "61558775286217",                      // your Facebook page/profile username, e.g. "servicestore" (from facebook.com/servicestore)
   hours: { en: "12:00 PM – 12:00 AM", ckb: "١٢ی نیوەڕۆ – ١٢ی نیوەشەو", ar: "١٢ ظهراً – ١٢ منتصف الليل" },
-  payments: ["FastPay", "FIB", "Zain Cash", "Qi Card (Rafidain)", "AsiaPay"],
+  payments: ["FIB", "FastPay", "Zain Cash", "Cash"],
   socials: {                           // put your real links here
-    facebook: "https://www.facebook.com/profile.php?id=61558775286217",
-    messenger: "https://m.me/61558775286217",
+    telegram: "https://t.me/",
+    facebook: "https://facebook.com/",
   },
   /* REVIEWS: paste your Firebase web config here to make reviews public (see SETUP-REVIEWS.md).
      While this is null, reviews run in DEMO mode and are only saved in the visitor's own browser. */
@@ -1949,15 +1994,15 @@ const PRODUCTS = [
 /* ---------- 4) TEXT (every sentence in 3 languages) ---------- */
 const TEXT = {
   en:{
-    st1:"Tap the button below. Your order is copied and Messenger opens.", st2:"In the chat, press and hold the message box (Aa) and tap Paste.", st3:"Tap Send. Done!", ord_title:"Your order", ord_no:"Order number", ord_sub:"Send this order to us on Messenger.",
+    st1:"Tap the button below. Your order is copied and Messenger opens.", st2:"In the chat, press and hold the message box (Aa) and tap Paste.", st3:"Tap Send. Done! We reply quickly.", ord_title:"Your order", ord_no:"Order number", ord_sub:"Send this order to us on Messenger. We reply and deliver quickly.",
     ord_send:"Send on Messenger", ord_copy:"Copy order", ord_copied:"Order copied. Paste it in the chat if it isn't there.",
     ord_done:"Done, clear my cart", ord_step:"Tap the button: your order is copied and Messenger opens. If the text isn't already in the chat, long-press and Paste.",
     about_sub:"Who we are and how we work",
     about_us:"About us",
-    about_text:"Service Store is a digital store in Kurdistan for Fortnite, Game Pass, Xbox games, movie & anime services, AI tools, VPN, mobile top-ups and gift cards. We help every customer personally.",
-    about_p1:"Every service comes with a guarantee",
+    about_text:"Service Store is a digital store in Kurdistan for game subscriptions, gift cards, movie & anime services and AI tools. We deliver quickly and help every customer personally.",
+    about_p1:"Fast delivery, usually within minutes",
     about_p2:"Original codes and accounts only",
-    about_p3:"Payment: FastPay, FIB, Zain Cash, Qi Card, AsiaPay",
+    about_p3:"Local payment: FIB, FastPay, Zain Cash",
     fs_title:"Fortnite Item Shop", fs_sub:"Today's real shop, gifted to your account. Updates automatically every day.",
     fs_reset:"New shop in", fs_leaves:"Leaves in {t}", fs_loading:"Loading today's shop…",
     fs_error:"Couldn't load the Fortnite shop right now.", fs_retry:"Try again", fs_count:"{n} items",
@@ -1976,39 +2021,47 @@ const TEXT = {
     rv_error:"Something went wrong. Please try again.", rv_one_per:"One review per person. Posting again updates your review.",
     rv_sort_new:"Newest", rv_sort_high:"Highest", rv_sort_low:"Lowest", rv_google_demo:"Google sign-in works after Firebase is connected.",
     store:"Service Store", tagline:"DIGITAL GAMING STORE",
-    announce:"🛡️ Guaranteed services · Local payment · Support 7 days a week",
+    announce:"⚡ Instant digital delivery · Local payment · Support 7 days a week",
     search:"Search subscriptions, gift cards, top-ups…", no_results:"No products found",
     featured:"Featured", from:"from", currency:"IQD",
     buy_now:"Buy now", add_cart:"Add to cart", details:"Details",
     logo_title:"Your trusted gaming store", customers:"Happy customers", avg_delivery:"Avg. delivery",
-    t1:"Guaranteed", t1d:"Every service comes with a guarantee", t2:"Payment methods", t2d:"FastPay · FIB · Zain Cash · Qi Card · AsiaPay", t3:"Korek & Asia accepted", t3d:"Small extra charge on the price", flash:"Flash deals", ends:"Ends in",
+    t1:"Instant delivery", t1d:"Codes sent within minutes",
+    t2:"Local payment", t2d:"FIB · FastPay · Zain Cash",
+    t3:"100% original", t3d:"Every code is tested",
+    t4:"Real support", t4d:"Real people reply fast",
+    flash:"Flash deals", ends:"Ends in",
     best:"Best sellers", sold:"sold",
     see_all:"See all", deal_ends:"Deal ends in {n} days", store_title:"All products",
     sort_popular:"Most popular", sort_low:"Price: low to high", sort_high:"Price: high to low",
     faq:"Questions",
-    q1:"Do the services come with a guarantee?", a1:"Yes, every service comes with a guarantee.", q2:"What payment methods do you accept?", a2:"FastPay, FIB, Zain Cash, Qi Card (Rafidain), AsiaPay.", q3:"Do you accept Korek and Asia balance if I have no other payment method?", a3:"Yes, we accept them, but paying with Korek or Asia adds a small extra charge to the price of every service.", follow_t:"Stay in the loop", follow_d:"Follow us for new deals, flash sales and giveaways.",
+    q1:"How do I receive my code?", a1:"After payment we send your code on Messenger, usually within 5 minutes.",
+    q2:"Which payment methods do you accept?", a2:"FIB, FastPay, Zain Cash, or cash at our shop.",
+    q3:"Will the code work in my region?", a3:"Tell us your account region before ordering and we'll send a matching code.",
+    q4:"Do you need my password for top-ups?", a4:"No. For PUBG UC and Free Fire diamonds we only need your player ID.",
+    follow_t:"Stay in the loop", follow_d:"Follow us for new deals, flash sales and giveaways.",
     choose:"Choose an option", qty:"Quantity", total:"Total",
     cart:"Your cart", cart_empty:"Your cart is empty", keep:"Continue shopping",
     note:"Player ID / account email / region (optional)",
     checkout:"Order on Messenger", added:"Added to cart",
     msg_intro:"Hello Service Store, I want to order:", msg_note:"Details",
-    about:"Service Store offers Game Pass for Xbox & PC, movie services, games and many other offers. One of the reliable stores in Iraq and Kurdistan.",
+    about:"Gaming subscriptions, gift cards and top-ups in Kurdistan, delivered in minutes.",
     f_store:"Store", f_help:"Help", f_contact:"Contact",
     how:"How to order", hours:"Working hours", rights:"All rights reserved.",
     spotlight:"Featured spotlight", price:"Price", lang_label:"LANG", cur_label:"CURRENCY",
-    promo_t:"Order on Messenger", promo_d:"Guaranteed services, real people, local payment", promo_btn:"Message us",
+    promo_t:"Order on Messenger", promo_d:"Instant codes, real people, local payment", promo_btn:"Message us",
     contact_btn:"Contact us",
   },
   ckb:{
-    st1:"کرتە لە دوگمەی خوارەوە بکە. داواکارییەکەت کۆپی دەکرێت و مەسنجەر دەکرێتەوە.", st2:"لە چاتەکەدا، پەنجە لەسەر شوێنی نووسین (Aa) ڕابگرە و Paste دابگرە.", st3:"Send دابگرە. تەواو!", ord_title:"داواکارییەکەت", ord_no:"ژمارەی داواکاری", ord_sub:"ئەم داواکارییە لە مەسنجەر بۆمان بنێرە.",
+    st1:"کرتە لە دوگمەی خوارەوە بکە. داواکارییەکەت کۆپی دەکرێت و مەسنجەر دەکرێتەوە.", st2:"لە چاتەکەدا، پەنجە لەسەر شوێنی نووسین (Aa) ڕابگرە و Paste دابگرە.", st3:"Send دابگرە. تەواو! بە خێرایی وەڵامت دەدەینەوە.", ord_title:"داواکارییەکەت", ord_no:"ژمارەی داواکاری", ord_sub:"ئەم داواکارییە لە مەسنجەر بۆمان بنێرە. بە خێرایی وەڵام دەدەینەوە و دەیگەیەنین.",
     ord_send:"ناردن لە مەسنجەر", ord_copy:"کۆپیکردنی داواکاری", ord_copied:"داواکارییەکە کۆپی کرا. ئەگەر لە چاتەکەدا نییە، Paste ی بکە.",
     ord_done:"تەواو، سەبەتەکەم بەتاڵ بکەرەوە", ord_step:"کرتە لە دوگمەکە بکە: داواکارییەکەت کۆپی دەکرێت و مەسنجەر دەکرێتەوە. ئەگەر دەقەکە لە چاتەکەدا نەبوو، پەنجە ڕابگرە و Paste بکە.",
     about_sub:"ئێمە کێین و چۆن کار دەکەین",
     about_us:"دەربارەی ئێمە",
-    about_text:"سێرڤس ستۆر فرۆشگایەکی دیجیتاڵییە لە کوردستان بۆ فۆرتنایت، گەیم پاس، یارییەکانی ئێکس بۆکس، فیلم و ئەنیمی، زیرەکی دەستکرد، VPN، پڕکردنەوەی مۆبایل و کارتی دیاری. یارمەتی هەموو کڕیارێک دەدەین.",
-    about_p1:"هەموو خزمەتگوزارییەکان گەرەنتییان لەگەڵدایە",
+    about_text:"سێرڤس ستۆر فرۆشگایەکی دیجیتاڵییە لە کوردستان بۆ خزمەتگوزاری یاری، کارتی دیاری، فیلم و ئەنیمی و ئامرازەکانی زیرەکی دەستکرد. بە خێرایی دەگەیەنین و یارمەتی هەموو کڕیارێک دەدەین.",
+    about_p1:"گەیاندنی خێرا، زۆربەی کات لە چەند خولەکێکدا",
     about_p2:"تەنها کۆد و ئەکاونتی ئەسڵی",
-    about_p3:"پارەدان: FastPay، FIB، Zain Cash، Qi Card، AsiaPay",
+    about_p3:"پارەدانی ناوخۆیی: FIB، FastPay، Zain Cash",
     fs_title:"ئایتم شۆپی فۆرتنایت", fs_sub:"شۆپی ڕاستەقینەی ئەمڕۆ، وەک دیاری بۆ ئەکاونتەکەت. ڕۆژانە خۆکارانە نوێ دەبێتەوە.",
     fs_reset:"شۆپی نوێ دوای", fs_leaves:"دەڕوات دوای {t}", fs_loading:"شۆپی ئەمڕۆ بار دەکرێت…",
     fs_error:"ئێستا نەتوانرا شۆپی فۆرتنایت بار بکرێت.", fs_retry:"دووبارە هەوڵ بدەرەوە", fs_count:"{n} ئایتم",
@@ -2027,39 +2080,47 @@ const TEXT = {
     rv_error:"هەڵەیەک ڕوویدا. تکایە دووبارە هەوڵ بدەرەوە.", rv_one_per:"هەر کەسێک یەک هەڵسەنگاندن. دووبارە ناردن هەڵسەنگاندنەکەت نوێ دەکاتەوە.",
     rv_sort_new:"نوێترین", rv_sort_high:"بەرزترین", rv_sort_low:"نزمترین", rv_google_demo:"چوونەژوورەوە بە گووگڵ دوای پەیوەستکردنی Firebase کار دەکات.",
     store:"سێرڤس ستۆر", tagline:"فرۆشگای دیجیتاڵی یاری",
-    announce:"🛡️ خزمەتگوزاری بە گەرەنتی · پارەدانی ناوخۆیی · پشتگیری ٧ ڕۆژ لە هەفتەدا",
+    announce:"⚡ گەیاندنی دیجیتاڵی خێرا · پارەدانی ناوخۆیی · پشتگیری ٧ ڕۆژ لە هەفتەدا",
     search:"گەڕان بۆ خزمەتگوزاری، کارتی دیاری، پڕکردنەوە…", no_results:"هیچ بەرهەمێک نەدۆزرایەوە",
     featured:"تایبەت", from:"لە", currency:"دینار",
     buy_now:"ئێستا بیکڕە", add_cart:"زیادکردن بۆ سەبەتە", details:"وردەکاری",
     logo_title:"فرۆشگای متمانەپێکراوی یارییەکانت", customers:"کڕیاری دڵخۆش", avg_delivery:"تێکڕای گەیاندن",
-    t1:"گەرەنتی و زەمان", t1d:"هەموو خزمەتگوزارییەکان گەرەنتییان لەگەڵدایە", t2:"ڕێگاکانی پارەدان", t2d:"FastPay · FIB · Zain Cash · Qi Card · AsiaPay", t3:"کۆرەک و ئاسیا وەردەگرین", t3d:"بە زیادەیەکی کەم لە نرخ", flash:"داشکاندنی کاتی", ends:"کۆتایی دێت لە",
+    t1:"گەیاندنی خێرا", t1d:"کۆدەکان لە چەند خولەکێکدا دەنێردرێن",
+    t2:"پارەدانی ناوخۆیی", t2d:"FIB · FastPay · Zain Cash",
+    t3:"١٠٠٪ ئەسڵی", t3d:"هەموو کۆدێک تاقیکراوەتەوە",
+    t4:"پشتگیری ڕاستەقینە", t4d:"کەسی ڕاستەقینە بە خێرایی وەڵام دەداتەوە",
+    flash:"داشکاندنی خێرا", ends:"کۆتایی دێت لە",
     best:"پڕفرۆشترینەکان", sold:"فرۆشراو",
     see_all:"هەمووی ببینە", deal_ends:"داشکاندن: {n} ڕۆژی ماوە", store_title:"هەموو بەرهەمەکان",
     sort_popular:"بەناوبانگترین", sort_low:"نرخ: کەم بۆ زۆر", sort_high:"نرخ: زۆر بۆ کەم",
     faq:"پرسیارەکان",
-    q1:"ئایا خزمەتگوزارییەکان زەمانیان هەیە؟", a1:"بەڵێ، هەموو خزمەتگوزارییەکان گەرەنتی و زەمانیان لەگەڵدایە.", q2:"ڕێگاکانی پارەدان چین؟", a2:"FastPay, FIB, Zain Cash, Qi Card (Rafidain), AsiaPay.", q3:"ئایا کۆرەک و ئاسیا وەردەگرن گەر ڕێگاکانی تری پارەناردنم نەبێت؟", a3:"بەڵێ وەریدەگرین، بەڵام بە کۆرەک و ئاسیا نرخی هەموو خزمەتگوزارییەکان هەندێک زیاد دەکات.", follow_t:"ئاگادار بە", follow_d:"فۆڵۆمان بکە بۆ داشکاندنی نوێ، ئۆفەری تایبەت و خەڵات.",
+    q1:"چۆن کۆدەکەم وەردەگرم؟", a1:"دوای پارەدان کۆدەکەت لە مەسنجەر بۆ دەنێرین، زۆربەی کات لە ماوەی ٥ خولەکدا.",
+    q2:"چ ڕێگایەکی پارەدان وەردەگرن؟", a2:"FIB، FastPay، Zain Cash یان پارەی نەختینە لە دوکانەکەمان.",
+    q3:"ئایا کۆدەکە لە ناوچەکەی من کار دەکات؟", a3:"پێش داواکردن ناوچەی ئەکاونتەکەت پێمان بڵێ و کۆدێکی گونجاوت بۆ دەنێرین.",
+    q4:"بۆ پڕکردنەوە پێویستتان بە وشەی نهێنی منە؟", a4:"نەخێر. بۆ UCی پەبجی و ئەڵماسی فری فایەر تەنها ئایدی یاریزانەکەتمان پێویستە.",
+    follow_t:"ئاگادار بە", follow_d:"فۆڵۆمان بکە بۆ داشکاندنی نوێ، ئۆفەری خێرا و خەڵات.",
     choose:"هەڵبژاردنێک دیاری بکە", qty:"ژمارە", total:"کۆی گشتی",
     cart:"سەبەتەکەت", cart_empty:"سەبەتەکەت بەتاڵە", keep:"بەردەوام بە لە کڕین",
     note:"ئایدی یاریزان / ئیمەیڵی ئەکاونت / ناوچە (ئارەزوومەندانە)",
     checkout:"داواکردن لە مەسنجەر", added:"زیادکرا بۆ سەبەتە",
     msg_intro:"سڵاو سێرڤس ستۆر، دەمەوێت ئەمانە داوا بکەم:", msg_note:"زانیاری",
-    about:"سێرڤس ستۆر ئۆفەری گەیم پاس بۆ ئێکس بۆکس و PC، خزمەتگوزارییەکانی فیلم، یاری و چەندین ئۆفەری تر پێشکەش دەکات. یەکێکە لە فرۆشگا متمانەپێکراوەکانی عێراق و کوردستان.",
+    about:"خزمەتگوزاری یاری، کارتی دیاری و پڕکردنەوە لە کوردستان، لە چەند خولەکێکدا دەگاتە دەستت.",
     f_store:"فرۆشگا", f_help:"یارمەتی", f_contact:"پەیوەندی",
     how:"چۆنیەتی داواکردن", hours:"کاتی کارکردن", rights:"هەموو مافەکان پارێزراون.",
     spotlight:"تایبەتی ئەم هەفتەیە", price:"نرخ", lang_label:"زمان", cur_label:"دراو",
-    promo_t:"داواکردن لە مەسنجەر", promo_d:"خزمەتگوزاری بە گەرەنتی، کەسی ڕاستەقینە، پارەدانی ناوخۆیی", promo_btn:"نامەمان بۆ بنێرە",
+    promo_t:"داواکردن لە مەسنجەر", promo_d:"کۆدی خێرا، کەسی ڕاستەقینە، پارەدانی ناوخۆیی", promo_btn:"نامەمان بۆ بنێرە",
     contact_btn:"پەیوەندیمان پێوە بکە",
   },
   ar:{
-    st1:"اضغط الزر بالأسفل. يُنسخ طلبك ويُفتح ماسنجر.", st2:"في المحادثة، اضغط مطولاً على مربع الكتابة (Aa) واختر لصق.", st3:"اضغط إرسال. تم!", ord_title:"طلبك", ord_no:"رقم الطلب", ord_sub:"أرسل هذا الطلب لنا على ماسنجر.",
+    st1:"اضغط الزر بالأسفل. يُنسخ طلبك ويُفتح ماسنجر.", st2:"في المحادثة، اضغط مطولاً على مربع الكتابة (Aa) واختر لصق.", st3:"اضغط إرسال. تم! نرد عليك بسرعة.", ord_title:"طلبك", ord_no:"رقم الطلب", ord_sub:"أرسل هذا الطلب لنا على ماسنجر. نرد ونسلّم بسرعة.",
     ord_send:"أرسل على ماسنجر", ord_copy:"نسخ الطلب", ord_copied:"تم نسخ الطلب. الصقه في المحادثة إن لم يظهر.",
     ord_done:"تم، أفرغ سلتي", ord_step:"اضغط الزر: يُنسخ طلبك ويُفتح ماسنجر. إن لم يظهر النص في المحادثة، اضغط مطولاً واختر لصق.",
     about_sub:"من نحن وكيف نعمل",
     about_us:"من نحن",
-    about_text:"سيرفس ستور متجر رقمي في كوردستان لفورتنايت وجيم باس وألعاب إكس بوكس وخدمات الأفلام والأنمي والذكاء الاصطناعي وVPN وشحن الموبايل وبطاقات الهدايا. نساعد كل عميل بنفسه.",
-    about_p1:"جميع الخدمات مع ضمان",
+    about_text:"سيرفس ستور متجر رقمي في كوردستان لاشتراكات الألعاب وبطاقات الهدايا وخدمات الأفلام والأنمي وأدوات الذكاء الاصطناعي. نوصل بسرعة ونساعد كل عميل بنفسه.",
+    about_p1:"تسليم سريع، عادةً خلال دقائق",
     about_p2:"أكواد وحسابات أصلية فقط",
-    about_p3:"الدفع: FastPay وFIB وزين كاش وكي كارد وآسيا باي",
+    about_p3:"دفع محلي: FIB وFastPay وزين كاش",
     fs_title:"متجر عناصر فورتنايت", fs_sub:"متجر اليوم الحقيقي، يُرسل هدية إلى حسابك. يتحدّث تلقائياً كل يوم.",
     fs_reset:"متجر جديد بعد", fs_leaves:"يغادر بعد {t}", fs_loading:"جارٍ تحميل متجر اليوم…",
     fs_error:"تعذّر تحميل متجر فورتنايت الآن.", fs_retry:"حاول مجدداً", fs_count:"{n} عنصر",
@@ -2078,27 +2139,35 @@ const TEXT = {
     rv_error:"حدث خطأ. حاول مرة أخرى.", rv_one_per:"تقييم واحد لكل شخص. النشر مرة أخرى يحدّث تقييمك.",
     rv_sort_new:"الأحدث", rv_sort_high:"الأعلى", rv_sort_low:"الأدنى", rv_google_demo:"الدخول عبر جوجل يعمل بعد ربط Firebase.",
     store:"سيرفس ستور", tagline:"متجر ألعاب رقمي",
-    announce:"🛡️ خدمات مع ضمان · دفع محلي · دعم ٧ أيام في الأسبوع",
+    announce:"⚡ تسليم رقمي فوري · دفع محلي · دعم ٧ أيام في الأسبوع",
     search:"ابحث عن اشتراكات، بطاقات هدايا، شحن…", no_results:"لا توجد منتجات",
     featured:"مميز", from:"من", currency:"دينار",
     buy_now:"اشترِ الآن", add_cart:"أضف إلى السلة", details:"التفاصيل",
     logo_title:"متجر ألعابك الموثوق", customers:"عملاء سعداء", avg_delivery:"متوسط التسليم",
-    t1:"ضمان", t1d:"جميع الخدمات مع ضمان", t2:"طرق الدفع", t2d:"FastPay · FIB · Zain Cash · Qi Card · AsiaPay", t3:"نقبل كورك وآسيا", t3d:"مع زيادة بسيطة في السعر", flash:"عروض لفترة محدودة", ends:"ينتهي خلال",
+    t1:"تسليم فوري", t1d:"تصلك الأكواد خلال دقائق",
+    t2:"دفع محلي", t2d:"FIB · FastPay · Zain Cash",
+    t3:"أصلي ١٠٠٪", t3d:"كل كود مجرّب",
+    t4:"دعم حقيقي", t4d:"أشخاص حقيقيون يردون بسرعة",
+    flash:"عروض سريعة", ends:"ينتهي خلال",
     best:"الأكثر مبيعاً", sold:"مُباع",
     see_all:"عرض الكل", deal_ends:"العرض ينتهي خلال {n} أيام", store_title:"جميع المنتجات",
     sort_popular:"الأكثر شعبية", sort_low:"السعر: من الأقل", sort_high:"السعر: من الأعلى",
     faq:"الأسئلة الشائعة",
-    q1:"هل الخدمات عليها ضمان؟", a1:"نعم، جميع الخدمات مع ضمان.", q2:"ما طرق الدفع؟", a2:"FastPay, FIB, Zain Cash, Qi Card (Rafidain), AsiaPay.", q3:"هل تقبلون رصيد كورك وآسيا إذا لم تتوفر لدي طرق دفع أخرى؟", a3:"نعم نقبلها، لكن الدفع بكورك أو آسيا يزيد سعر جميع الخدمات قليلاً.", follow_t:"ابقَ على اطلاع", follow_d:"تابعنا للعروض الجديدة والتخفيضات والمسابقات.",
+    q1:"كيف أستلم الكود؟", a1:"بعد الدفع نرسل لك الكود على ماسنجر، عادةً خلال ٥ دقائق.",
+    q2:"ما طرق الدفع المتاحة؟", a2:"FIB وFastPay وزين كاش، أو نقداً في متجرنا.",
+    q3:"هل يعمل الكود في منطقتي؟", a3:"أخبرنا بمنطقة حسابك قبل الطلب وسنرسل لك كوداً مناسباً.",
+    q4:"هل تحتاجون كلمة المرور للشحن؟", a4:"لا. لشحن ببجي وفري فاير نحتاج فقط معرّف اللاعب.",
+    follow_t:"ابقَ على اطلاع", follow_d:"تابعنا للعروض الجديدة والتخفيضات والمسابقات.",
     choose:"اختر", qty:"الكمية", total:"المجموع",
     cart:"سلتك", cart_empty:"سلتك فارغة", keep:"متابعة التسوق",
     note:"معرّف اللاعب / إيميل الحساب / المنطقة (اختياري)",
     checkout:"اطلب عبر ماسنجر", added:"أُضيف إلى السلة",
     msg_intro:"مرحباً سيرفس ستور، أريد طلب:", msg_note:"معلومات",
-    about:"سيرفس ستور يقدّم جيم باس لإكس بوكس وPC، خدمات الأفلام، الألعاب والعديد من العروض الأخرى. من المتاجر الموثوقة في العراق وكوردستان.",
+    about:"اشتراكات الألعاب وبطاقات الهدايا والشحن في كوردستان، تصلك خلال دقائق.",
     f_store:"المتجر", f_help:"المساعدة", f_contact:"تواصل معنا",
     how:"طريقة الطلب", hours:"ساعات العمل", rights:"جميع الحقوق محفوظة.",
     spotlight:"العروض المميزة", price:"السعر", lang_label:"اللغة", cur_label:"العملة",
-    promo_t:"اطلب عبر ماسنجر", promo_d:"خدمات مع ضمان، أشخاص حقيقيون، دفع محلي", promo_btn:"راسلنا",
+    promo_t:"اطلب عبر ماسنجر", promo_d:"أكواد فورية، أشخاص حقيقيون، دفع محلي", promo_btn:"راسلنا",
     contact_btn:"تواصل معنا",
   },
 };
@@ -2736,7 +2805,7 @@ function dealHTML(p){ const t = dealLeft(p); return t ? `<span class="deal-end">
 
 function cardHTML(p){
   const deal = bestDeal(p);
-  return `<button class="card" data-open="${p.id}" data-cat="${p.cat}" style="--acc:${fxOf(p)[1]};--accr:${rgbOf(fxOf(p)[1]).join()};--sd:${(Math.random() * 6).toFixed(1)}s">
+  return `<button class="card" data-open="${p.id}" data-cat="${p.cat}" style="--acc:${fxOf(p)[1]};--sd:${(Math.random() * 6).toFixed(1)}s">
     <span class="badge plat">${p.platform}</span>
     ${deal ? `<span class="badge off">-${deal}%</span>` : ""}
     ${artHTML(p)}
@@ -2755,18 +2824,17 @@ function cardHTML(p){
   </button>`;
 }
 
-function rgbOf(h){ h = String(h || "#2fd182").replace("#",""); if(h.length === 3) h = [...h].map(x => x + x).join(""); const n = parseInt(h, 16) || 0; return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
 /* ---------- Animated background: aurora + star constellation (colour follows the section) ---------- */
-const hexRgb = h => rgbOf(h);
+const hexRgb = h => { h = h.replace("#",""); if(h.length === 3) h = [...h].map(x => x + x).join(""); const n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
 const Sky = (() => {
   let cv, ctx, W = 0, H = 0, dpr = 1, pts = [], shots = [], col = [47,209,130], target = [47,209,130];
   let pointer = null, nextShot = 0, running = false, lastY = scrollY, scrollV = 0;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   function resize(){
-    W = innerWidth; H = innerHeight; dpr = W < 720 ? 1 : Math.min(devicePixelRatio || 1, 2);
+    dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
     cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = W < 720 ? 38 : Math.max(45, Math.min(110, Math.round(W * H / 9000)));
+    const n = Math.max(45, Math.min(120, Math.round(W * H / (W < 720 ? 5500 : 9000))));
     pts = Array.from({length: n}, () => {
       const z = Math.random();                                   // depth: 0 far, 1 near
       return { x: Math.random() * W, y: Math.random() * H, z, r: .8 + z * 2,
@@ -2778,11 +2846,8 @@ const Sky = (() => {
     shots.push({ x: fromLeft ? Math.random() * W * .5 : W * .5 + Math.random() * W * .5, y: -20 + Math.random() * H * .3,
                  vx: (fromLeft ? 1 : -1) * sp, vy: sp * .55, life: 1 });
   }
-  let lastF = 0;
   function frame(now){
     if(!running) return;
-    if(W < 720 && now - lastF < 31){ requestAnimationFrame(frame); return; }
-    lastF = now;
     for(let i = 0; i < 3; i++) col[i] += (target[i] - col[i]) * .04;
     const [r, g, b] = col.map(Math.round), link = W < 720 ? 105 : 135;
     scrollV += ((scrollY - lastY) - scrollV) * .2; lastY = scrollY;
@@ -2857,7 +2922,7 @@ function setTheme(cat){
   Sky.color(c.color);
   const layer = document.createElement("div");
   layer.className = "theme-layer";
-  layer.style.setProperty("--tc", c.color); layer.style.setProperty("--tcr", rgbOf(c.color).join());
+  layer.style.setProperty("--tc", c.color);
   layer.innerHTML = `<div class="aur a1"></div><div class="aur a2"></div><div class="aur a3"></div>`;
   holder.insertBefore(layer, holder.querySelector(".sky"));
   requestAnimationFrame(() => requestAnimationFrame(() => layer.classList.add("in")));
@@ -2869,9 +2934,9 @@ function renderCatHero(){
   const el = $("#cat-hero"); if(!el) return;
   const c = CATEGORIES[catalogCat] || CATEGORIES.all;
   const n = withShop(catalogCat).filter(p => catalogCat === "all" || p.cat === catalogCat).length;
-  el.style.setProperty("--tc", c.color); el.style.setProperty("--tcr", rgbOf(c.color).join());
+  el.style.setProperty("--tc", c.color);
   el.innerHTML = `
-    <div class="ch-scene"><div class="aur a1"></div><div class="aur a2"></div>${makeSparkles(innerWidth < 720 ? 14 : 40)}</div>
+    <div class="ch-scene"><div class="aur a1"></div><div class="aur a2"></div>${makeSparkles(innerWidth < 720 ? 26 : 40)}</div>
     <div class="ch-orb"><span class="ch-ring"></span><span class="ch-ring r2"></span>${ic(c.icon)}</div>
     <div class="ch-text">
       <span class="ch-count">${T("cat_count").replace("{n}", n)}</span>
@@ -3076,7 +3141,7 @@ function openModal(id){
 }
 function renderModal(){
   const p = byId(modalState.id), o = p.options[modalState.opt];
-  $("#modal-inner").style.setProperty("--acc", fxOf(p)[1]); $("#modal-inner").style.setProperty("--accr", rgbOf(fxOf(p)[1]).join());
+  $("#modal-inner").style.setProperty("--acc", fxOf(p)[1]);
   $("#modal-inner").innerHTML = `
     ${artHTML(p)}
     <div>
