@@ -98,13 +98,13 @@ const Catalog = (() => {
       });
     }
     /* One-time (Dec 11): account types and text for ChatGPT and Claude */
-    if((cat.fixes || 0) < 10){
+    if((cat.fixes || 0) < 11){
       ["chatgpt-plus","claude-pro"].forEach(id => {
         const x = cat.products.find(q => q.id === id), s = ORIGINAL.products.find(q => q.id === id);
         if(x && s){ x.desc = copy(s.desc); x.options = copy(s.options); }
       });
     }
-    if((cat.fixes || 0) < 10) cat.fixes = 10;
+    if((cat.fixes || 0) < 11) cat.fixes = 11;
     return cat;
   }
   function apply(cat, images = {}){

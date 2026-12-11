@@ -215,9 +215,9 @@ const PRODUCTS = [
                desc:{ en:"Helps with translation, learning, coding, building websites, seminars and more.\n\nPlus Shared: 3–4 people use the account.", ckb:"یارمەتیدەر بۆ وەرگێڕان، فێربوون، کۆدنووسین، دروستکردنی وێبسایت و سیمینار....\n\nPlus هاوبەش: ٣–٤ کەس ئەکاونتەکە بەکار دەهێنن.", ar:"مساعد في الترجمة والتعلم والبرمجة وإنشاء المواقع والسيمينارات وغيرها.\n\nPlus مشترك: يستخدم الحساب ٣–٤ أشخاص." } },
               {label:{ en:"Plus Private (1 Month)", ckb:"‏Plus تایبەت (١ مانگ)", ar:"‏Plus خاص (شهر واحد)" }, price:32000,
                desc:{ en:"Helps with translation, learning, coding, building websites, seminars and more.\n\nPlus Private: only you use it.", ckb:"یارمەتیدەر بۆ وەرگێڕان، فێربوون، کۆدنووسین، دروستکردنی وێبسایت و سیمینار....\n\nPlus تایبەت: تەنها خۆت بەکاری دەهێنیت.", ar:"مساعد في الترجمة والتعلم والبرمجة وإنشاء المواقع والسيمينارات وغيرها.\n\nPlus خاص: تستخدمه أنت وحدك." } },
-              {label:{ en:"Go", ckb:"Go", ar:"Go" }, price:10000,
+              {label:{ en:"Go (1 Month)", ckb:"‏Go (١ مانگ)", ar:"‏Go (شهر واحد)" }, price:10000,
                desc:{ en:"Helps with translation, learning, coding, building websites, seminars and more.\n\nGo: a personal account.", ckb:"یارمەتیدەر بۆ وەرگێڕان، فێربوون، کۆدنووسین، دروستکردنی وێبسایت و سیمینار....\n\nGo: ئەکاونتی شەخسی.", ar:"مساعد في الترجمة والتعلم والبرمجة وإنشاء المواقع والسيمينارات وغيرها.\n\nGo: حساب شخصي." } },
-              {label:{ en:"Business", ckb:"Business", ar:"Business" }, price:28000,
+              {label:{ en:"Business (1 Month)", ckb:"‏Business (١ مانگ)", ar:"‏Business (شهر واحد)" }, price:28000,
                desc:{ en:"Helps with translation, learning, coding, building websites, seminars and more.", ckb:"یارمەتیدەر بۆ وەرگێڕان، فێربوون، کۆدنووسین، دروستکردنی وێبسایت و سیمینار....", ar:"مساعد في الترجمة والتعلم والبرمجة وإنشاء المواقع والسيمينارات وغيرها." } } ] },
 
   { imgFix:3, id:"claude-pro", cat:"ai", platform:"AI", art:"claude", icon:"sparkle", label:"CLAUDE PRO", sold:760,
