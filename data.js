@@ -332,41 +332,11 @@ const PRODUCTS = [
     options:[ {label:M3, price:8000} ] },
 
   /* ----- Xbox games ----- */
-  { imgFix:3, id:"bf1", cat:"xbox", platform:"XBOX", art:"xbox", icon:"controller", label:"BATTLEFIELD 1", sold:900,
-    image:"bf1.jpg", bg:"#111",
-    name:{ en:"Battlefield 1", ckb:"باتڵفیڵد 1", ar:"باتلفيلد 1" },
-    desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
-    options:[ {label:{ en:"For your personal account", ckb:"بۆ ئەکاونتی تایبەتی خۆت", ar:"لحسابك الشخصي" }, price:3000} ] },
 
-  { imgFix:3, id:"bf5", cat:"xbox", platform:"XBOX", art:"xbox", icon:"controller", label:"BATTLEFIELD V", sold:850,
-    image:"bf5.jpg", bg:"#111",
-    name:{ en:"Battlefield V", ckb:"باتڵفیڵد V", ar:"باتلفيلد V" },
-    desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
-    options:[ {label:{ en:"For your personal account", ckb:"بۆ ئەکاونتی تایبەتی خۆت", ar:"لحسابك الشخصي" }, price:3000} ] },
 
-  { imgFix:3, id:"bf4", cat:"xbox", platform:"XBOX", art:"xbox", icon:"controller", label:"BATTLEFIELD 4", sold:800,
-    image:"bf4.jpg", bg:"#111",
-    name:{ en:"Battlefield 4", ckb:"باتڵفیڵد 4", ar:"باتلفيلد 4" },
-    desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
-    options:[ {label:{ en:"For your personal account", ckb:"بۆ ئەکاونتی تایبەتی خۆت", ar:"لحسابك الشخصي" }, price:3000} ] },
 
-  { imgFix:3, id:"bf2042", cat:"xbox", platform:"XBOX", art:"xbox", icon:"controller", label:"BATTLEFIELD 2042", sold:700,
-    image:"bf2042.jpg", bg:"#111",
-    name:{ en:"Battlefield 2042", ckb:"باتڵفیڵد 2042", ar:"باتلفيلد 2042" },
-    desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
-    options:[ {label:{ en:"For your personal account", ckb:"بۆ ئەکاونتی تایبەتی خۆت", ar:"لحسابك الشخصي" }, price:5000} ] },
 
-  { imgFix:3, id:"bf6", cat:"xbox", platform:"XBOX", art:"xbox", icon:"controller", label:"BATTLEFIELD 6", sold:1100,
-    image:"bf6.jpg", bg:"#111",
-    name:{ en:"Battlefield 6", ckb:"باتڵفیڵد 6", ar:"باتلفيلد 6" },
-    desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
-    options:[ {label:{ en:"For your personal account", ckb:"بۆ ئەکاونتی تایبەتی خۆت", ar:"لحسابك الشخصي" }, price:33000} ] },
 
-  { imgFix:3, id:"fc27", cat:"xbox", platform:"XBOX", art:"xbox", icon:"controller", label:"EA SPORTS FC 27", sold:1300,
-    image:"fc27.jpg", bg:"#111",
-    name:{ en:"EA Sports FC 27", ckb:"EA Sports FC 27", ar:"EA Sports FC 27" },
-    desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
-    options:[ {label:{ en:"For your personal account", ckb:"بۆ ئەکاونتی تایبەتی خۆت", ar:"لحسابك الشخصي" }, price:55000} ] },
   { isNew:true, imgFix:4, id:"blasphemous-bundle", cat:"xbox", dealEnd:"2026-12-16T10:00:00Z", platform:"XBOX", art:"xbox", icon:"controller", label:"BLASPHEMOUS + BLASPHEMOUS 2 BUNDLE", sold:300,
     image:"https://store-images.s-microsoft.com/image/apps.27930.14335824663265180.5753c354-2c90-483e-b78f-ad366dfbbb15.ec6c15a6-a2dc-4b57-8a10-31117919a8da?q=90&w=960&h=540", alt:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2114740/header.jpg", wide:true, bg:"#0b0b0f",
     name:{ en:"Blasphemous + Blasphemous 2 Bundle", ckb:"بلاسفێمەس + بلاسفێمەس 2", ar:"Blasphemous + Blasphemous 2 Bundle" },

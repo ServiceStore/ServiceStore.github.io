@@ -149,13 +149,21 @@ const Catalog = (() => {
       const c = LS.get("demo_catalog");
       return c ? { cat: c, images: LS.get("demo_images") || {} } : null;
     }
-    await ReviewStore.init();
-    const db = firebase.firestore();
-    const doc = await db.collection("catalog").doc("main").get();
-    if(!doc.exists) return null;
-    const images = {};
-    (await db.collection("images").get()).forEach(d => images[d.id] = d.data().data);
-    return { cat: JSON.parse(doc.data().json), images };
+    try {
+      await ReviewStore.init();
+      const db = firebase.firestore();
+      const doc = await db.collection("catalog").doc("main").get();
+      if(!doc.exists) return null;
+      const images = {};
+      (await db.collection("images").get()).forEach(d => images[d.id] = d.data().data);
+      const saved = { cat: JSON.parse(doc.data().json), images };
+      LS.set("live_catalog", saved) || LS.set("live_catalog", { cat: saved.cat, images: {} });
+      return saved;
+    } catch(err){
+      /* slow or blocked network, or an old phone: use the copy saved on this phone last time */
+      console.error("Catalog online:", err);
+      return LS.get("live_catalog");
+    }
   }
 
   async function load(){
