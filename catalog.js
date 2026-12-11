@@ -39,6 +39,12 @@ const Catalog = (() => {
       const q = cat.products.find(x => x.id === p.id);
       if(q && (q.imgFix || 0) < p.imgFix){ q.image = p.image; q.imgFix = p.imgFix; if(p.alt) q.alt = p.alt; if(p.wide) q.wide = true; }
     });
+    /* Clearer shared-account wording replaces the older saved text */
+    const OLD_SHARED = {"chatgpt-plus": "ئەکاونتێکت پێدەدەین کە دەستت بە ChatGPT Plus دەگات. چەند کەسێکی تریش دەستیان پێی هەیە و زۆر باش کار دەکات وەک ئیمەیڵی تایبەت، کە ئەوە تەنها بۆ یەک کەس گونجاوە.", "claude-pro": "ئەکاونتێکت پێدەدەین کە دەستت بە Claude Pro دەگات. چەند کەسێکی تریش دەستیان پێی هەیە و زۆر باش کار دەکات وەک ئیمەیڵی تایبەت، کە ئەوە تەنها بۆ یەک کەس گونجاوە."};
+    Object.keys(OLD_SHARED).forEach(id => {
+      const q = cat.products.find(x => x.id === id), p = ORIGINAL.products.find(x => x.id === id);
+      ((q && p && q.options) || []).forEach(o => { if(o.desc && o.desc.ckb === OLD_SHARED[id]) o.desc = copy(p.options[0].desc); });
+    });
     /* Xbox games no longer show the "one console" label */
     cat.products.filter(x => x.cat === "xbox").forEach(x => {
       if(x.note && /console/i.test(x.note.en || "")) delete x.note;
