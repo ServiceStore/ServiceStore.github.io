@@ -1151,14 +1151,18 @@ body{background:#000}
 @media (max-width:720px){.mq-item{width:64px;height:64px;border-radius:14px}}
 @media (prefers-reduced-motion:reduce){.ch-mq-track{animation-duration:calc(var(--mqd,30s) * 3)}}
 
-/* Older iPhones (iOS 14 and below) can't size pictures by shape: give them the same shapes another way */
+/* Product pictures: shape made with a spacer instead of aspect-ratio + flex, which some iPhones/Androids squash to zero height */
+.card .art{aspect-ratio:auto !important;height:auto !important;flex:none !important}
+.card .art::after{content:"";display:block;width:100%;flex:none;padding-top:75%}
+.card .art-img::after{padding-top:100%}
+.card[data-cat="xbox"] .art::after,.card .art-wide::after{padding-top:56.25%}
+.card .art > svg,.card .art > .art-label{position:absolute}
+.card .art > svg{top:38%;left:50%;transform:translate(-50%,-50%)}
+.card .art > .art-label{bottom:14%;left:0;right:0;text-align:center}
+.modal .art{flex:none}
 @supports not (aspect-ratio:1/1){
-  .card .art::after,.modal .art::after,.slide-art::after{content:"";display:block;width:100%;flex:none;padding-top:75%}
-  .card .art-img::after,.modal .art::after,.modal .art-img::after,.slide-art::after{padding-top:100%}
-  .card[data-cat="xbox"] .art::after,.card .art-wide::after,.modal .art-wide::after{padding-top:56.25%}
-  .card .art > svg,.card .art > .art-label{position:absolute}
-  .card .art > svg{top:38%;left:50%;transform:translate(-50%,-50%)}
-  .card .art > .art-label{bottom:14%;left:0;right:0;text-align:center}
+  .modal .art::after{content:"";display:block;width:100%;flex:none;padding-top:100%}
+  .modal .art-wide::after{padding-top:56.25%}
 }
 </style>
 </head>
@@ -1660,7 +1664,7 @@ const PRODUCTS = [
 
   { imgFix:3, id:"gemini", cat:"ai", platform:"AI", art:"gemini", icon:"sparkle", label:"GOOGLE AI PRO", sold:540,
     image:"gemini.jpg", bg:"#6f7fd8",
-    name:{ en:"Gemini (Google AI Pro / Plus)", ckb:"جێمینای (Google AI Pro / Plus)", ar:"جيميني (Google AI Pro / Plus)" },
+    name:{ en:"Gemini Pro / Plus", ckb:"جێمینای پرۆ / پلەس", ar:"جيميني برو / بلس" },
     desc:{ en:"We buy it for your personal email.", ckb:"بۆسەر ئیمەیڵی تایبەت (شەخسی) بەخۆت ئەیکڕین.", ar:"نشتريه على بريدك الإلكتروني الشخصي." },
     options:[ {label:{ en:"Pro (1 Month)", ckb:"‏Pro (١ مانگ)", ar:"‏Pro (شهر واحد)" }, price:10000, image:"gemini.jpg",
                desc:{ en:"We buy it for your personal email.\n\n✨ Google AI Pro features:\n• Expanded access to the most capable Gemini Pro model and Deep Research\n• 4x higher usage limits in Gemini\n• Create and edit images and videos\n• Gemini inside Gmail, Docs and Drive\n• NotebookLM with higher limits\n• At least 2 TB of storage for Gmail, Drive and Photos\n• Share it with up to 5 family members", ckb:"بۆسەر ئیمەیڵی تایبەت (شەخسی) بەخۆت ئەیکڕین.\n\n✨ تایبەتمەندییەکانی Google AI Pro:\n• دەستگەیشتنی فراوان بە بەهێزترین مۆدێلی Gemini Pro و Deep Research\n• ٤ هێندە سنووری بەکارهێنانی زیاتر لە Gemini\n• دروستکردن و دەستکاریکردنی وێنە و ڤیدیۆ\n• Gemini لەناو Gmail و Docs و Drive\n• NotebookLM بە سنووری زیاتر\n• لانیکەم 2 TB شوێنی هەڵگرتن بۆ Gmail و Drive و Photos\n• دەتوانیت لەگەڵ ٥ کەسی خێزانەکەت هاوبەشی بکەیت", ar:"نشتريه على بريدك الإلكتروني الشخصي.\n\n✨ مميزات Google AI Pro:\n• وصول موسّع إلى أقوى نموذج Gemini Pro وميزة Deep Research\n• حدود استخدام أعلى بـ ٤ أضعاف في Gemini\n• إنشاء وتعديل الصور والفيديو\n• Gemini داخل Gmail وDocs وDrive\n• NotebookLM بحدود أعلى\n• مساحة تخزين لا تقل عن 2 TB لـ Gmail وDrive وPhotos\n• مشاركته مع حتى ٥ من أفراد العائلة" } },
@@ -2497,7 +2501,12 @@ const Catalog = (() => {
         (x.options || []).forEach(o => { const im = o.label && pic[o.label.en]; if(im) o.image = im; });
       });
     }
-    if((cat.fixes || 0) < 14) cat.fixes = 14;
+    /* One-time (Dec 11): Gemini name that reads right in Kurdish and Arabic */
+    if((cat.fixes || 0) < 15){
+      const x = cat.products.find(q => q.id === "gemini"), s = ORIGINAL.products.find(q => q.id === "gemini");
+      if(x && s) x.name = copy(s.name);
+    }
+    if((cat.fixes || 0) < 15) cat.fixes = 15;
     return cat;
   }
   function apply(cat, images = {}){

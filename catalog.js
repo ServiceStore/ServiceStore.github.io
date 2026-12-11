@@ -124,7 +124,12 @@ const Catalog = (() => {
         (x.options || []).forEach(o => { const im = o.label && pic[o.label.en]; if(im) o.image = im; });
       });
     }
-    if((cat.fixes || 0) < 14) cat.fixes = 14;
+    /* One-time (Dec 11): Gemini name that reads right in Kurdish and Arabic */
+    if((cat.fixes || 0) < 15){
+      const x = cat.products.find(q => q.id === "gemini"), s = ORIGINAL.products.find(q => q.id === "gemini");
+      if(x && s) x.name = copy(s.name);
+    }
+    if((cat.fixes || 0) < 15) cat.fixes = 15;
     return cat;
   }
   function apply(cat, images = {}){
