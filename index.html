@@ -1114,6 +1114,9 @@ body{background:#000}
 #theme-bg .page-glow,#theme-bg .theme-layer .aur{display:none}
 #theme-bg .sky{display:none}
 
+/* Logo with a white ring (header, menu, footer) */
+.brand img{clip-path:none;border-radius:50%;box-shadow:0 0 14px rgba(34,197,94,.35)}
+
 </style>
 </head>
 <body>
@@ -1156,7 +1159,7 @@ body{background:#000}
     <div class="head">
       <button class="menu-btn" id="menu-btn" aria-label="Menu" data-icon="menu"></button>
       <a href="#top" class="brand">
-        <img src="logo.jpg" alt="Service Store">
+        <img src="logo-ring.png" alt="Service Store">
         <div><b>SERVICE <span class="gm">STORE</span></b><small data-t="tagline"></small></div>
       </a>
 
@@ -1269,7 +1272,7 @@ body{background:#000}
   <div class="container foot">
     <div>
       <a href="#top" class="brand" style="margin-bottom:12px">
-        <img src="logo.jpg" alt="Service Store"><div><b data-t="store"></b></div>
+        <img src="logo-ring.png" alt="Service Store"><div><b data-t="store"></b></div>
       </a>
       <p data-t="about"></p>
       <a class="rv-summary" href="reviews.html" target="_blank" rel="noopener">
@@ -1299,7 +1302,7 @@ body{background:#000}
 <aside class="menu" id="menu" aria-label="Menu">
   <div class="menu-head">
     <a href="#top" class="brand" data-close>
-      <img src="logo.jpg" alt="Service Store">
+      <img src="logo-ring.png" alt="Service Store">
       <div><b>SERVICE <span class="gm">STORE</span></b></div>
     </a>
     <button class="icon-btn" data-close data-icon="close" aria-label="Close"></button>
@@ -1513,7 +1516,7 @@ const PRODUCTS = [
     name:{ en:"Netflix", ckb:"نێتفلیکس", ar:"نتفليكس" },
     note:{ en:"4K Premium", ckb:"4K پریمیەم", ar:"4K بريميوم" },
     desc:{ en:"We give you an account. Sign in on your device and watch your favorite movies.", ckb:"ئەکاونتێکت پێدەدەین. لەسەر ئامێرەکەت بچۆ ژوورەوە و فیلمە دڵخوازەکانت ببینە.", ar:"نعطيك حساباً. سجّل الدخول على جهازك وشاهد أفلامك المفضلة." },
-    options:[ {label:M1, price:6000}, {label:M2, price:11000}, {label:M3, price:15000}, {label:M6, price:25000}, {label:Y1, price:50000} ] },
+    options:[ {label:M1, price:5000}, {label:M2, price:9000}, {label:M3, price:13000}, {label:M6, price:25000}, {label:Y1, price:40000} ] },
 
   { imgFix:3, id:"shahid", cat:"movies", platform:"SHAHID", art:"shahid", icon:"play", label:"SHAHID VIP", sold:1450,
     image:"shahid.jpg", bg:"#0b1a26",
@@ -2370,11 +2373,21 @@ const Catalog = (() => {
     /* Xbox section text no longer names Battlefield / FC */
     const xc = cat.categories.find(c => c.key === "xbox"), xo = ORIGINAL.categories.find(c => c.key === "xbox");
     if(xc && xo && xc.tag && /Battlefield/.test(xc.tag.en || "")) xc.tag = copy(xo.tag);
+    /* One-time: new Netflix prices (Dec 2026) */
+    if((cat.fixes || 0) < 6){
+      const nf = cat.products.find(x => x.id === "netflix"), src = ORIGINAL.products.find(x => x.id === "netflix");
+      if(nf && src){
+        const byLabel = {}; src.options.forEach(o => byLabel[o.label.en] = o.price);
+        let hit = 0;
+        (nf.options || []).forEach(o => { const p = o.label && byLabel[o.label.en]; if(p){ o.price = p; delete o.old; hit++; } });
+        if(!hit) nf.options = copy(src.options);
+      }
+    }
     /* One-time: the Battlefield and FC 27 deal is over */
     if((cat.fixes || 0) < 5){
       cat.products.filter(x => /^(bf1|bf4|bf5|bf2042|bf6|fc27)$/.test(x.id)).forEach(x => (x.options || []).forEach(o => delete o.old));
-      cat.fixes = 5;
     }
+    if((cat.fixes || 0) < 6) cat.fixes = 6;
     return cat;
   }
   function apply(cat, images = {}){

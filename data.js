@@ -130,7 +130,7 @@ const PRODUCTS = [
     name:{ en:"Netflix", ckb:"نێتفلیکس", ar:"نتفليكس" },
     note:{ en:"4K Premium", ckb:"4K پریمیەم", ar:"4K بريميوم" },
     desc:{ en:"We give you an account. Sign in on your device and watch your favorite movies.", ckb:"ئەکاونتێکت پێدەدەین. لەسەر ئامێرەکەت بچۆ ژوورەوە و فیلمە دڵخوازەکانت ببینە.", ar:"نعطيك حساباً. سجّل الدخول على جهازك وشاهد أفلامك المفضلة." },
-    options:[ {label:M1, price:6000}, {label:M2, price:11000}, {label:M3, price:15000}, {label:M6, price:25000}, {label:Y1, price:50000} ] },
+    options:[ {label:M1, price:5000}, {label:M2, price:9000}, {label:M3, price:13000}, {label:M6, price:25000}, {label:Y1, price:40000} ] },
 
   { imgFix:3, id:"shahid", cat:"movies", platform:"SHAHID", art:"shahid", icon:"play", label:"SHAHID VIP", sold:1450,
     image:"shahid.jpg", bg:"#0b1a26",
