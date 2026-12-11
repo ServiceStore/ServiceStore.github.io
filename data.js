@@ -43,7 +43,7 @@ const SETTINGS = {
   defaultLanguage: "ckb",
   defaultCurrency: "IQD",
   currencies: { IQD: 1, USD: 1310, EUR: 1420 },  // how many IQD = 1 USD / 1 EUR. Update when rates change.              // "ckb" Kurdish, "ar" Arabic, "en" English
-  heroProducts: ["fn-gift-800", "netflix", "gp-ultimate", "fn-gift-1600", "pubg-uc"],   // product ids shown in the big slider
+  heroProducts: ["bundle-streaming", "netflix", "prime", "disney", "gp-ultimate", "fn-gift-1600"],   // product ids shown in the big slider
   stats: { customers: "12K+", delivery: { en: "5 min", ckb: "٥ خولەک", ar: "٥ دقائق" } },
 };
 
@@ -132,6 +132,14 @@ const PRODUCTS = [
     desc:{ en:"We give you an account. Sign in on your device and watch your favorite movies.", ckb:"ئەکاونتێکت پێدەدەین. لەسەر ئامێرەکەت بچۆ ژوورەوە و فیلمە دڵخوازەکانت ببینە.", ar:"نعطيك حساباً. سجّل الدخول على جهازك وشاهد أفلامك المفضلة." },
     options:[ {label:M1, price:5000}, {label:M2, price:9000}, {label:M3, price:13000}, {label:M6, price:25000}, {label:Y1, price:40000} ] },
 
+  { isNew:true, imgFix:1, id:"bundle-streaming", cat:"movies", platform:"BUNDLE", art:"netflix", icon:"film", label:"NETFLIX + PRIME + DISNEY+", sold:3500,
+    image:"bundle-streaming-2.jpg", spotImage:"images/bundle-streaming-wide.jpg", bg:"#120d24",
+    name:{ en:"Netflix + Prime Video + Disney+", ckb:"نێتفلیکس + پرایم ڤیدیۆ + دیزنی+", ar:"نتفليكس + برايم فيديو + ديزني+" },
+    note:{ en:"Special offer · 3 packages", ckb:"ئۆفەری تایبەت · ٣ پاکێج", ar:"عرض خاص · ٣ باقات" },
+    desc:{ en:"Three services in one package: Netflix, Prime Video and Disney+ for 1 month. We give you the accounts, you sign in on your device and watch.",
+           ckb:"سێ خزمەتگوزاری لە یەک پاکێجدا: نێتفلیکس، پرایم ڤیدیۆ و دیزنی+ بۆ ماوەی ١ مانگ. ئەکاونتەکانت پێدەدەین، لەسەر ئامێرەکەت دەچیتە ژوورەوە و سەیر دەکەیت.",
+           ar:"ثلاث خدمات في باقة واحدة: نتفليكس وبرايم فيديو وديزني+ لمدة شهر. نعطيك الحسابات، تسجّل الدخول على جهازك وتشاهد." },
+    options:[ {label:M1, price:10000} ] },
   { imgFix:3, id:"shahid", cat:"movies", platform:"SHAHID", art:"shahid", icon:"play", label:"SHAHID VIP", sold:1450,
     image:"shahid.jpg", bg:"#0b1a26",
     name:{ en:"Shahid VIP", ckb:"شاهید VIP", ar:"شاهد VIP" },
@@ -173,7 +181,7 @@ const PRODUCTS = [
     name:{ en:"Xbox Game Pass Ultimate", ckb:"ئێکس بۆکس گەیم پاس ئەڵتیمەیت", ar:"إكس بوكس جيم باس ألتيميت" },
     note:{ en:"1 Xbox console", ckb:"یەک کۆنسۆڵ", ar:"كونسول واحد" },
     desc:{ en:"• New games on day one\n• 400+ games on console and PC\n• Online multiplayer\n• Cloud gaming\n• EA Play, Ubisoft+ Classics and Fortnite Crew included\nFor one Xbox console only.", ckb:"• یاری نوێ لە ڕۆژی یەکەمەوە\n• زیاتر لە ٤٠٠ یاری لەسەر کۆنسۆڵ و PC\n• یاری ئۆنلاین\n• یاری لە ڕێگەی هەور (Cloud)\n• EA Play و Ubisoft+ Classics و Fortnite Crew لەگەڵیدایە\nتەنها بۆ یەک کۆنسۆڵی ئێکس بۆکس.", ar:"• ألعاب جديدة من يوم إصدارها\n• أكثر من ٤٠٠ لعبة على الكونسول والكمبيوتر\n• اللعب أونلاين\n• اللعب السحابي\n• يشمل EA Play وUbisoft+ Classics وFortnite Crew\nلجهاز إكس بوكس واحد فقط." },
-    options:[ {label:M1, price:12000},
+    options:[ {label:M1, price:8000},
               {label:M2, price:17000},
               {label:{en:"2 Months 15 Days", ckb:"٢ مانگ و ١٥ ڕۆژ", ar:"شهران و١٥ يوماً"}, price:25000},
               {label:{en:"4 Months 15 Days", ckb:"٤ مانگ و ١٥ ڕۆژ", ar:"٤ أشهر و١٥ يوماً"}, price:40000},

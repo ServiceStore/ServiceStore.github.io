@@ -1117,6 +1117,16 @@ body{background:#000}
 /* Logo with a white ring (header, menu, footer) */
 .brand img{clip-path:none;border-radius:50%;box-shadow:0 0 14px rgba(34,197,94,.35)}
 
+/* 3-in-1 offer: its own three-colour light (Netflix red, Prime blue, Disney+ teal), moving on phones too */
+@keyframes trioSpin{to{--ang:360deg}}
+.card[data-open="bundle-streaming"]::before,
+.spot-card .trio-ring{position:absolute;inset:0;border-radius:inherit;padding:3px;pointer-events:none;z-index:3;
+  background:conic-gradient(from var(--ang,0deg), #e50914 0deg, transparent 70deg, #00a8e1 120deg, transparent 190deg, #1ce7e0 240deg, transparent 310deg, #e50914 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:trioSpin 3.5s linear infinite !important;opacity:1 !important}
+.card[data-open="bundle-streaming"]{box-shadow:0 0 22px rgba(229,9,20,.18), 0 0 22px rgba(0,168,225,.15)}
+@media (prefers-reduced-motion:reduce){ .card[data-open="bundle-streaming"]::before, .spot-card .trio-ring{animation:none !important} }
+
 </style>
 </head>
 <body>
@@ -1429,7 +1439,7 @@ const SETTINGS = {
   defaultLanguage: "ckb",
   defaultCurrency: "IQD",
   currencies: { IQD: 1, USD: 1310, EUR: 1420 },  // how many IQD = 1 USD / 1 EUR. Update when rates change.              // "ckb" Kurdish, "ar" Arabic, "en" English
-  heroProducts: ["fn-gift-800", "netflix", "gp-ultimate", "fn-gift-1600", "pubg-uc"],   // product ids shown in the big slider
+  heroProducts: ["bundle-streaming", "netflix", "prime", "disney", "gp-ultimate", "fn-gift-1600"],   // product ids shown in the big slider
   stats: { customers: "12K+", delivery: { en: "5 min", ckb: "٥ خولەک", ar: "٥ دقائق" } },
 };
 
@@ -1518,6 +1528,14 @@ const PRODUCTS = [
     desc:{ en:"We give you an account. Sign in on your device and watch your favorite movies.", ckb:"ئەکاونتێکت پێدەدەین. لەسەر ئامێرەکەت بچۆ ژوورەوە و فیلمە دڵخوازەکانت ببینە.", ar:"نعطيك حساباً. سجّل الدخول على جهازك وشاهد أفلامك المفضلة." },
     options:[ {label:M1, price:5000}, {label:M2, price:9000}, {label:M3, price:13000}, {label:M6, price:25000}, {label:Y1, price:40000} ] },
 
+  { isNew:true, imgFix:1, id:"bundle-streaming", cat:"movies", platform:"BUNDLE", art:"netflix", icon:"film", label:"NETFLIX + PRIME + DISNEY+", sold:3500,
+    image:"bundle-streaming-2.jpg", spotImage:"bundle-streaming-wide.jpg", bg:"#120d24",
+    name:{ en:"Netflix + Prime Video + Disney+", ckb:"نێتفلیکس + پرایم ڤیدیۆ + دیزنی+", ar:"نتفليكس + برايم فيديو + ديزني+" },
+    note:{ en:"Special offer · 3 packages", ckb:"ئۆفەری تایبەت · ٣ پاکێج", ar:"عرض خاص · ٣ باقات" },
+    desc:{ en:"Three services in one package: Netflix, Prime Video and Disney+ for 1 month. We give you the accounts, you sign in on your device and watch.",
+           ckb:"سێ خزمەتگوزاری لە یەک پاکێجدا: نێتفلیکس، پرایم ڤیدیۆ و دیزنی+ بۆ ماوەی ١ مانگ. ئەکاونتەکانت پێدەدەین، لەسەر ئامێرەکەت دەچیتە ژوورەوە و سەیر دەکەیت.",
+           ar:"ثلاث خدمات في باقة واحدة: نتفليكس وبرايم فيديو وديزني+ لمدة شهر. نعطيك الحسابات، تسجّل الدخول على جهازك وتشاهد." },
+    options:[ {label:M1, price:10000} ] },
   { imgFix:3, id:"shahid", cat:"movies", platform:"SHAHID", art:"shahid", icon:"play", label:"SHAHID VIP", sold:1450,
     image:"shahid.jpg", bg:"#0b1a26",
     name:{ en:"Shahid VIP", ckb:"شاهید VIP", ar:"شاهد VIP" },
@@ -1559,7 +1577,7 @@ const PRODUCTS = [
     name:{ en:"Xbox Game Pass Ultimate", ckb:"ئێکس بۆکس گەیم پاس ئەڵتیمەیت", ar:"إكس بوكس جيم باس ألتيميت" },
     note:{ en:"1 Xbox console", ckb:"یەک کۆنسۆڵ", ar:"كونسول واحد" },
     desc:{ en:"• New games on day one\n• 400+ games on console and PC\n• Online multiplayer\n• Cloud gaming\n• EA Play, Ubisoft+ Classics and Fortnite Crew included\nFor one Xbox console only.", ckb:"• یاری نوێ لە ڕۆژی یەکەمەوە\n• زیاتر لە ٤٠٠ یاری لەسەر کۆنسۆڵ و PC\n• یاری ئۆنلاین\n• یاری لە ڕێگەی هەور (Cloud)\n• EA Play و Ubisoft+ Classics و Fortnite Crew لەگەڵیدایە\nتەنها بۆ یەک کۆنسۆڵی ئێکس بۆکس.", ar:"• ألعاب جديدة من يوم إصدارها\n• أكثر من ٤٠٠ لعبة على الكونسول والكمبيوتر\n• اللعب أونلاين\n• اللعب السحابي\n• يشمل EA Play وUbisoft+ Classics وFortnite Crew\nلجهاز إكس بوكس واحد فقط." },
-    options:[ {label:M1, price:12000},
+    options:[ {label:M1, price:8000},
               {label:M2, price:17000},
               {label:{en:"2 Months 15 Days", ckb:"٢ مانگ و ١٥ ڕۆژ", ar:"شهران و١٥ يوماً"}, price:25000},
               {label:{en:"4 Months 15 Days", ckb:"٤ مانگ و ١٥ ڕۆژ", ar:"٤ أشهر و١٥ يوماً"}, price:40000},
@@ -2387,7 +2405,19 @@ const Catalog = (() => {
     if((cat.fixes || 0) < 5){
       cat.products.filter(x => /^(bf1|bf4|bf5|bf2042|bf6|fc27)$/.test(x.id)).forEach(x => (x.options || []).forEach(o => delete o.old));
     }
-    if((cat.fixes || 0) < 6) cat.fixes = 6;
+    /* One-time (Dec 11): new weekly specials order, Game Pass Ultimate 1 month = 8,000 */
+    if((cat.fixes || 0) < 7){
+      cat.hero = [...ORIGINAL.hero];
+      const gp = cat.products.find(x => x.id === "gp-ultimate");
+      if(gp) (gp.options || []).forEach(o => { if(o.label && o.label.en === "1 Month"){ o.price = 8000; delete o.old; } });
+    }
+    /* One-time (Dec 11): 3-in-1 offer first in weekly specials, Kurdish "3 packages" label */
+    if((cat.fixes || 0) < 8){
+      cat.hero = [...ORIGINAL.hero];
+      const b = cat.products.find(x => x.id === "bundle-streaming"), bs = ORIGINAL.products.find(x => x.id === "bundle-streaming");
+      if(b && bs){ b.note = copy(bs.note); b.image = bs.image; b.platform = bs.platform; }
+    }
+    if((cat.fixes || 0) < 8) cat.fixes = 8;
     return cat;
   }
   function apply(cat, images = {}){
@@ -3002,8 +3032,9 @@ function renderSpot(){
       </div>
     </div>
     <div class="spot-card ${p.image ? "has-img" : ""}" style="--art:${p.image ? p.bg : ART[p.art]}">
+      ${p.id === "bundle-streaming" ? `<span class="trio-ring"></span>` : ""}
       <span class="spot-plat">${ic(CATEGORIES[p.cat].icon)}${p.platform}</span>
-      ${p.image ? `<img class="spot-img" src="${p.image}" alt="">` : `<div class="spot-icon">${ic(p.icon)}</div><div class="spot-mark">${p.label}</div>`}
+      ${p.image ? `<img class="spot-img" src="${(p.id === "bundle-streaming" && "bundle-streaming-wide.jpg") || p.spotImage || p.image}" alt="">` : `<div class="spot-icon">${ic(p.icon)}</div><div class="spot-mark">${p.label}</div>`}
       <div class="spot-body">
         ${p.note ? `<span class="note-pill">${ic("star")}<span>${L(p.note)}</span></span>` : ""}
         <h1>${L(p.name)}</h1>

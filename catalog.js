@@ -74,7 +74,19 @@ const Catalog = (() => {
     if((cat.fixes || 0) < 5){
       cat.products.filter(x => /^(bf1|bf4|bf5|bf2042|bf6|fc27)$/.test(x.id)).forEach(x => (x.options || []).forEach(o => delete o.old));
     }
-    if((cat.fixes || 0) < 6) cat.fixes = 6;
+    /* One-time (Dec 11): new weekly specials order, Game Pass Ultimate 1 month = 8,000 */
+    if((cat.fixes || 0) < 7){
+      cat.hero = [...ORIGINAL.hero];
+      const gp = cat.products.find(x => x.id === "gp-ultimate");
+      if(gp) (gp.options || []).forEach(o => { if(o.label && o.label.en === "1 Month"){ o.price = 8000; delete o.old; } });
+    }
+    /* One-time (Dec 11): 3-in-1 offer first in weekly specials, Kurdish "3 packages" label */
+    if((cat.fixes || 0) < 8){
+      cat.hero = [...ORIGINAL.hero];
+      const b = cat.products.find(x => x.id === "bundle-streaming"), bs = ORIGINAL.products.find(x => x.id === "bundle-streaming");
+      if(b && bs){ b.note = copy(bs.note); b.image = bs.image; b.platform = bs.platform; }
+    }
+    if((cat.fixes || 0) < 8) cat.fixes = 8;
     return cat;
   }
   function apply(cat, images = {}){
