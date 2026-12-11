@@ -1048,7 +1048,8 @@ a.btn{text-decoration:none}
 @property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes spinBorder{to{--ang:360deg}}
 @media (prefers-reduced-motion:reduce){ .card::before{animation:none} }
-@media (hover:none), (max-width:720px){ .card::before{animation:none;--ang:200deg;opacity:.55} }
+/* the light moves on phones too; cards off screen wait, to keep scrolling smooth */
+:root:not(.no-io) .card:not(.lit)::before{animation-play-state:paused}
 
 /* Wide game banners: sharp picture centred, blurred copy filling the card */
 .art-wide{background:radial-gradient(120% 90% at 50% 40%, #1c2027, #0b0b0f)}
@@ -1131,14 +1132,6 @@ body{background:#000}
 /* Small pictures: keep the logo in the middle */
 .thumbs .art-img img, .c-item .art-img img, .sr-item .art-img img, .best-item .art-img img{object-position:center}
 .thumbs .art-img img[src^="bundle-streaming"]{object-fit:contain}
-
-/* Light running around cards: same speed on every side, on phones too */
-.card::before, .spot-card .trio-ring{display:none !important}
-.ring{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:3}
-.ring rect{fill:none;stroke-width:4px;stroke-linecap:round;stroke-dasharray:22 78;stroke-dashoffset:var(--at);
-  animation:ringRun 5s linear infinite;animation-play-state:paused}
-.ring.run rect{animation-play-state:running}
-@keyframes ringRun{from{stroke-dashoffset:var(--at)}to{stroke-dashoffset:calc(var(--at) - 100px)}}
 
 </style>
 </head>
@@ -1619,22 +1612,24 @@ const PRODUCTS = [
   { imgFix:3, id:"chatgpt-plus", cat:"ai", platform:"AI", art:"chatgpt", icon:"sparkle", label:"CHATGPT PLUS", sold:2300,
     image:"chatgpt.jpg", bg:"#0b5a45",
     name:{ en:"ChatGPT Plus", ckb:"ChatGPT Plus", ar:"ChatGPT Plus" },
-    desc:{ en:"We buy it for your personal email.", ckb:"بۆسەر ئیمەیڵی تایبەت (شەخسی) بەخۆت ئەیکڕین.", ar:"نشتريه على بريدك الإلكتروني الشخصي." },
-    options:[ {label:{en:"Shared account", ckb:"ئەکاونتی هاوبەش", ar:"حساب مشترك"}, price:8000,
-               desc:{ en:"We give you a ready account with ChatGPT Plus. A few other people use it too, and it works very well. Want it only for yourself? Choose 1 Month and we buy it for your own email.",
-                      ckb:"ئەکاونتێکی ئامادەت دەدەینێ لەگەڵ ChatGPT Plus. چەند کەسێکی کەمی تریش بەکاری دەهێنن، و زۆر باش کار دەکات. ئەگەر دەتەوێت تەنها هی خۆت بێت، «١ مانگ» هەڵبژێرە تا لەسەر ئیمەیڵی خۆت بۆت بکڕین.",
-                      ar:"نعطيك حساباً جاهزاً فيه ChatGPT Plus. يستخدمه معك عدد قليل من الأشخاص، ويعمل بشكل ممتاز. تريده لك وحدك؟ اختر «شهر واحد» ونشتريه على بريدك الشخصي." } }, 
-              {label:M1, price:32000} ] },
+    desc:{ en:"Helps with translation, learning, coding, building websites, seminars and more.", ckb:"یارمەتیدەر بۆ وەرگێڕان، فێربوون، کۆدنووسین، دروستکردنی وێبسایت و سیمینار....", ar:"مساعد في الترجمة والتعلم والبرمجة وإنشاء المواقع والسيمينارات وغيرها." },
+    options:[ {label:{ en:"Plus Shared (1 Month)", ckb:"‏Plus هاوبەش (١ مانگ)", ar:"‏Plus مشترك (شهر واحد)" }, price:8000,
+               desc:{ en:"Helps with translation, learning, coding, building websites, seminars and more.\n\nPlus Shared: 3–4 people use the account.", ckb:"یارمەتیدەر بۆ وەرگێڕان، فێربوون، کۆدنووسین، دروستکردنی وێبسایت و سیمینار....\n\nPlus هاوبەش: ٣–٤ کەس ئەکاونتەکە بەکار دەهێنن.", ar:"مساعد في الترجمة والتعلم والبرمجة وإنشاء المواقع والسيمينارات وغيرها.\n\nPlus مشترك: يستخدم الحساب ٣–٤ أشخاص." } },
+              {label:{ en:"Plus Private (1 Month)", ckb:"‏Plus تایبەت (١ مانگ)", ar:"‏Plus خاص (شهر واحد)" }, price:32000,
+               desc:{ en:"Helps with translation, learning, coding, building websites, seminars and more.\n\nPlus Private: only you use it.", ckb:"یارمەتیدەر بۆ وەرگێڕان، فێربوون، کۆدنووسین، دروستکردنی وێبسایت و سیمینار....\n\nPlus تایبەت: تەنها خۆت بەکاری دەهێنیت.", ar:"مساعد في الترجمة والتعلم والبرمجة وإنشاء المواقع والسيمينارات وغيرها.\n\nPlus خاص: تستخدمه أنت وحدك." } },
+              {label:{ en:"Go", ckb:"Go", ar:"Go" }, price:10000,
+               desc:{ en:"Helps with translation, learning, coding, building websites, seminars and more.\n\nGo: a personal account.", ckb:"یارمەتیدەر بۆ وەرگێڕان، فێربوون، کۆدنووسین، دروستکردنی وێبسایت و سیمینار....\n\nGo: ئەکاونتی شەخسی.", ar:"مساعد في الترجمة والتعلم والبرمجة وإنشاء المواقع والسيمينارات وغيرها.\n\nGo: حساب شخصي." } },
+              {label:{ en:"Business", ckb:"Business", ar:"Business" }, price:28000,
+               desc:{ en:"Helps with translation, learning, coding, building websites, seminars and more.", ckb:"یارمەتیدەر بۆ وەرگێڕان، فێربوون، کۆدنووسین، دروستکردنی وێبسایت و سیمینار....", ar:"مساعد في الترجمة والتعلم والبرمجة وإنشاء المواقع والسيمينارات وغيرها." } } ] },
 
   { imgFix:3, id:"claude-pro", cat:"ai", platform:"AI", art:"claude", icon:"sparkle", label:"CLAUDE PRO", sold:760,
     image:"claude.jpg", bg:"#e9dccb",
     name:{ en:"Claude Pro", ckb:"Claude Pro", ar:"Claude Pro" },
-    desc:{ en:"We buy it for your personal email.", ckb:"بۆسەر ئیمەیڵی تایبەت (شەخسی) بەخۆت ئەیکڕین.", ar:"نشتريه على بريدك الإلكتروني الشخصي." },
-    options:[ {label:{en:"Shared account", ckb:"ئەکاونتی هاوبەش", ar:"حساب مشترك"}, price:10000,
-               desc:{ en:"We give you a ready account with Claude Pro. A few other people use it too, and it works very well. Want it only for yourself? Choose 1 Month and we buy it for your own email.",
-                      ckb:"ئەکاونتێکی ئامادەت دەدەینێ لەگەڵ Claude Pro. چەند کەسێکی کەمی تریش بەکاری دەهێنن، و زۆر باش کار دەکات. ئەگەر دەتەوێت تەنها هی خۆت بێت، «١ مانگ» هەڵبژێرە تا لەسەر ئیمەیڵی خۆت بۆت بکڕین.",
-                      ar:"نعطيك حساباً جاهزاً فيه Claude Pro. يستخدمه معك عدد قليل من الأشخاص، ويعمل بشكل ممتاز. تريده لك وحدك؟ اختر «شهر واحد» ونشتريه على بريدك الشخصي." } }, 
-              {label:M1, price:32000} ] },
+    desc:{ en:"Helps with writing, translation, learning, coding and understanding files and documents.", ckb:"یارمەتیدەر بۆ نووسین، وەرگێڕان، فێربوون، کۆدنووسین و تێگەیشتن لە فایل و بەڵگەنامەکان.", ar:"مساعد في الكتابة والترجمة والتعلم والبرمجة وفهم الملفات والمستندات." },
+    options:[ {label:{ en:"Pro Shared (1 Month)", ckb:"‏Pro هاوبەش (١ مانگ)", ar:"‏Pro مشترك (شهر واحد)" }, price:10000,
+               desc:{ en:"Helps with writing, translation, learning, coding and understanding files and documents.\n\nPro Shared: 3–4 people use the account, so you get Claude Pro at a much lower price. Good for students and everyday use: long, detailed answers, reading PDFs and images, and strong help with coding. The usage limit is shared between everyone.", ckb:"یارمەتیدەر بۆ نووسین، وەرگێڕان، فێربوون، کۆدنووسین و تێگەیشتن لە فایل و بەڵگەنامەکان.\n\nPro هاوبەش: ٣–٤ کەس ئەکاونتەکە بەکار دەهێنن، بۆیە نرخەکەی زۆر هەرزانترە. گونجاوە بۆ خوێندکار و بەکارهێنانی ڕۆژانە: وەڵامی درێژ و ورد، خوێندنەوەی PDF و وێنە، و یارمەتییەکی بەهێز لە کۆدنووسین. سنووری بەکارهێنان لەنێوان هەمووان هاوبەشە.", ar:"مساعد في الكتابة والترجمة والتعلم والبرمجة وفهم الملفات والمستندات.\n\nPro مشترك: يستخدم الحساب ٣–٤ أشخاص، فتحصل على Claude Pro بسعر أقل بكثير. مناسب للطلاب وللاستخدام اليومي: إجابات طويلة ودقيقة، وقراءة ملفات PDF والصور، ومساعدة قوية في البرمجة. حد الاستخدام مشترك بين الجميع." } },
+              {label:{ en:"Pro Private (1 Month)", ckb:"‏Pro تایبەت (١ مانگ)", ar:"‏Pro خاص (شهر واحد)" }, price:32000,
+               desc:{ en:"Helps with writing, translation, learning, coding and understanding files and documents.\n\nPro Private: only you use it. We buy it for your own email.", ckb:"یارمەتیدەر بۆ نووسین، وەرگێڕان، فێربوون، کۆدنووسین و تێگەیشتن لە فایل و بەڵگەنامەکان.\n\nPro تایبەت: تەنها خۆت بەکاری دەهێنیت. لەسەر ئیمەیڵی خۆت دەیکڕین.", ar:"مساعد في الكتابة والترجمة والتعلم والبرمجة وفهم الملفات والمستندات.\n\nPro خاص: تستخدمه أنت وحدك، ونشتريه على بريدك الإلكتروني." } } ] },
 
   { imgFix:3, id:"gemini", cat:"ai", platform:"AI", art:"gemini", icon:"sparkle", label:"GOOGLE AI PRO", sold:540,
     image:"gemini.jpg", bg:"#6f7fd8",
@@ -2391,12 +2386,6 @@ const Catalog = (() => {
       const q = cat.products.find(x => x.id === p.id);
       if(q && (q.imgFix || 0) < p.imgFix){ q.image = p.image; q.imgFix = p.imgFix; if(p.alt) q.alt = p.alt; if(p.wide) q.wide = true; }
     });
-    /* Clearer shared-account wording replaces the older saved text */
-    const OLD_SHARED = {"chatgpt-plus": "ئەکاونتێکت پێدەدەین کە دەستت بە ChatGPT Plus دەگات. چەند کەسێکی تریش دەستیان پێی هەیە و زۆر باش کار دەکات وەک ئیمەیڵی تایبەت، کە ئەوە تەنها بۆ یەک کەس گونجاوە.", "claude-pro": "ئەکاونتێکت پێدەدەین کە دەستت بە Claude Pro دەگات. چەند کەسێکی تریش دەستیان پێی هەیە و زۆر باش کار دەکات وەک ئیمەیڵی تایبەت، کە ئەوە تەنها بۆ یەک کەس گونجاوە."};
-    Object.keys(OLD_SHARED).forEach(id => {
-      const q = cat.products.find(x => x.id === id), p = ORIGINAL.products.find(x => x.id === id);
-      ((q && p && q.options) || []).forEach(o => { if(o.desc && o.desc.ckb === OLD_SHARED[id]) o.desc = copy(p.options[0].desc); });
-    });
     /* Xbox games no longer show the "one console" label */
     cat.products.filter(x => x.cat === "xbox").forEach(x => {
       if(x.note && /console/i.test(x.note.en || "")) delete x.note;
@@ -2452,10 +2441,17 @@ const Catalog = (() => {
       });
       ["chatgpt-plus","claude-pro"].forEach(id => {
         const x = cat.products.find(q => q.id === id), s = ORIGINAL.products.find(q => q.id === id);
-        if(x && s && !(x.options || []).some(o => o.label && o.label.en === "Shared account")) x.options = [copy(s.options[0]), ...(x.options || [])];
+        if(x && s && !(x.options || []).some(o => o.label && String(o.label.en).startsWith("Shared account"))) x.options = [copy(s.options[0]), ...(x.options || [])];
       });
     }
-    if((cat.fixes || 0) < 9) cat.fixes = 9;
+    /* One-time (Dec 11): account types and text for ChatGPT and Claude */
+    if((cat.fixes || 0) < 10){
+      ["chatgpt-plus","claude-pro"].forEach(id => {
+        const x = cat.products.find(q => q.id === id), s = ORIGINAL.products.find(q => q.id === id);
+        if(x && s){ x.desc = copy(s.desc); x.options = copy(s.options); }
+      });
+    }
+    if((cat.fixes || 0) < 10) cat.fixes = 10;
     return cat;
   }
   function apply(cat, images = {}){
@@ -3133,7 +3129,8 @@ function renderFlash(){ if(!$("#row-flash")) return;
 }
 
 function renderBest(){
-  const top = [...PRODUCTS].sort((a,b) => b.sold - a.sold).slice(0,7);
+  const top = [...PRODUCTS].sort((a,b) => b.sold - a.sold).slice(0,7)
+    .map(p => (p.id === "shahid" && byId("surfshark")) || p);   // Surfshark takes this place
   $("#best").innerHTML = top.map((p,i) => `
     <button class="best-item" data-open="${p.id}">
       <span class="rank">${i+1}</span>
@@ -3490,31 +3487,10 @@ Catalog.load().then(changed => {
 
 </script>
 <script>
-/* Adds the running light to product cards and the spotlight; it only moves while on screen */
 (function(){
-  const NS = "http://www.w3.org/2000/svg";
-  const io = "IntersectionObserver" in window && new IntersectionObserver(list =>
-    list.forEach(e => e.target.querySelector(":scope > .ring").classList.toggle("run", e.isIntersecting)));
-  function add(el){
-    if(el.querySelector(":scope > .ring")) return;
-    const trio = el.dataset.open === "bundle-streaming" || !!el.querySelector(":scope > .trio-ring");
-    const spot = el.classList.contains("spot-card");
-    const shown = spot && document.querySelector(".thumbs .active");
-    const colors = trio ? ["#e50914","#00a8e1","#1ce7e0"]
-      : [spot ? (shown && typeof fxOf === "function" ? fxOf(heroItems()[+shown.dataset.thumb])[1] : "#2fd182") : "var(--acc)"];
-    const svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("class", io ? "ring" : "ring run"); svg.setAttribute("aria-hidden", "true");
-    colors.forEach((c, i) => {
-      const r = document.createElementNS(NS, "rect");
-      const attrs = { width:"100%", height:"100%", rx: spot ? 22 : 18, pathLength:100 };
-      for(const k in attrs) r.setAttribute(k, attrs[k]);
-      r.style.stroke = c; r.style.setProperty("--at", (-i * 100 / colors.length) + "px");
-      svg.appendChild(r);
-    });
-    el.appendChild(svg);
-    if(io) io.observe(el);
-  }
-  const scan = () => document.querySelectorAll(".card[data-open], .spot-card").forEach(add);
+  if(!("IntersectionObserver" in window)){ document.documentElement.classList.add("no-io"); return; }
+  const io = new IntersectionObserver(list => list.forEach(e => e.target.classList.toggle("lit", e.isIntersecting)));
+  const scan = () => document.querySelectorAll(".card[data-open]").forEach(el => io.observe(el));
   new MutationObserver(scan).observe(document.body, { childList:true, subtree:true });
   scan();
 })();

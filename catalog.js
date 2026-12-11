@@ -39,12 +39,6 @@ const Catalog = (() => {
       const q = cat.products.find(x => x.id === p.id);
       if(q && (q.imgFix || 0) < p.imgFix){ q.image = p.image; q.imgFix = p.imgFix; if(p.alt) q.alt = p.alt; if(p.wide) q.wide = true; }
     });
-    /* Clearer shared-account wording replaces the older saved text */
-    const OLD_SHARED = {"chatgpt-plus": "ئەکاونتێکت پێدەدەین کە دەستت بە ChatGPT Plus دەگات. چەند کەسێکی تریش دەستیان پێی هەیە و زۆر باش کار دەکات وەک ئیمەیڵی تایبەت، کە ئەوە تەنها بۆ یەک کەس گونجاوە.", "claude-pro": "ئەکاونتێکت پێدەدەین کە دەستت بە Claude Pro دەگات. چەند کەسێکی تریش دەستیان پێی هەیە و زۆر باش کار دەکات وەک ئیمەیڵی تایبەت، کە ئەوە تەنها بۆ یەک کەس گونجاوە."};
-    Object.keys(OLD_SHARED).forEach(id => {
-      const q = cat.products.find(x => x.id === id), p = ORIGINAL.products.find(x => x.id === id);
-      ((q && p && q.options) || []).forEach(o => { if(o.desc && o.desc.ckb === OLD_SHARED[id]) o.desc = copy(p.options[0].desc); });
-    });
     /* Xbox games no longer show the "one console" label */
     cat.products.filter(x => x.cat === "xbox").forEach(x => {
       if(x.note && /console/i.test(x.note.en || "")) delete x.note;
@@ -100,10 +94,17 @@ const Catalog = (() => {
       });
       ["chatgpt-plus","claude-pro"].forEach(id => {
         const x = cat.products.find(q => q.id === id), s = ORIGINAL.products.find(q => q.id === id);
-        if(x && s && !(x.options || []).some(o => o.label && o.label.en === "Shared account")) x.options = [copy(s.options[0]), ...(x.options || [])];
+        if(x && s && !(x.options || []).some(o => o.label && String(o.label.en).startsWith("Shared account"))) x.options = [copy(s.options[0]), ...(x.options || [])];
       });
     }
-    if((cat.fixes || 0) < 9) cat.fixes = 9;
+    /* One-time (Dec 11): account types and text for ChatGPT and Claude */
+    if((cat.fixes || 0) < 10){
+      ["chatgpt-plus","claude-pro"].forEach(id => {
+        const x = cat.products.find(q => q.id === id), s = ORIGINAL.products.find(q => q.id === id);
+        if(x && s){ x.desc = copy(s.desc); x.options = copy(s.options); }
+      });
+    }
+    if((cat.fixes || 0) < 10) cat.fixes = 10;
     return cat;
   }
   function apply(cat, images = {}){
