@@ -86,7 +86,18 @@ const Catalog = (() => {
       const b = cat.products.find(x => x.id === "bundle-streaming"), bs = ORIGINAL.products.find(x => x.id === "bundle-streaming");
       if(b && bs){ b.note = copy(bs.note); b.image = bs.image; b.platform = bs.platform; }
     }
-    if((cat.fixes || 0) < 8) cat.fixes = 8;
+    /* One-time (Dec 11): new best-sellers order; shared-account option for ChatGPT Plus and Claude Pro */
+    if((cat.fixes || 0) < 9){
+      ["netflix","gp-ultimate","chatgpt-plus","fn-gift-1600","shahid","spotify","pubg-uc","freefire","fn-gift-800","bundle-streaming"].forEach(id => {
+        const x = cat.products.find(q => q.id === id), s = ORIGINAL.products.find(q => q.id === id);
+        if(x && s) x.sold = s.sold;
+      });
+      ["chatgpt-plus","claude-pro"].forEach(id => {
+        const x = cat.products.find(q => q.id === id), s = ORIGINAL.products.find(q => q.id === id);
+        if(x && s && !(x.options || []).some(o => o.label && o.label.en === "Shared account")) x.options = [copy(s.options[0]), ...(x.options || [])];
+      });
+    }
+    if((cat.fixes || 0) < 9) cat.fixes = 9;
     return cat;
   }
   function apply(cat, images = {}){

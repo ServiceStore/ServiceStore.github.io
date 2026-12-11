@@ -94,7 +94,7 @@ const Y1  = { en: "1 Year",    ckb: "١ ساڵ",   ar: "سنة واحدة" };
 ------------------------------------------------------------------ */
 const PRODUCTS = [
   /* ----- Fortnite ----- */
-  { imgFix:3, id:"fn-gift-800", cat:"fortnite", platform:"FORTNITE", art:"fortnite", icon:"coin", label:"800 V-BUCKS", sold:1650,
+  { imgFix:3, id:"fn-gift-800", cat:"fortnite", platform:"FORTNITE", art:"fortnite", icon:"coin", label:"800 V-BUCKS", sold:1400,
     image:"vbucks-800.jpg", bg:"#2a0a5e",
     name:{ en:"Fortnite Gift · 800 V\u2011Bucks", ckb:"دیاری فۆرتنایت · \u2066800 V\u2011Bucks\u2069", ar:"هدية فورتنايت · 800 في-باكس" },
     desc:{ en:"Sent to you as a gift. Choose any Item Shop item worth up to 800 V-Bucks. In the game, add our account as a friend: after 2 days of being friends, we send the gift straight to your account.",
@@ -102,7 +102,7 @@ const PRODUCTS = [
            ar:"يصلك كهدية. اختر أي عنصر من متجر العناصر بسعر حتى 800 في-باكس. داخل اللعبة أضف حسابنا صديقاً: بعد يومين من الصداقة نرسل الهدية مباشرة إلى حسابك." },
     options:[ {label:GIFT, price:3000} ] },
 
-  { imgFix:3, id:"fn-gift-1600", cat:"fortnite", platform:"FORTNITE", art:"fortnite", icon:"coin", label:"1,600 V-BUCKS", sold:1420,
+  { imgFix:3, id:"fn-gift-1600", cat:"fortnite", platform:"FORTNITE", art:"fortnite", icon:"coin", label:"1,600 V-BUCKS", sold:2000,
     image:"vbucks-1600.jpg", bg:"#2a0a5e",
     name:{ en:"Fortnite Gift · 1,600 V\u2011Bucks", ckb:"دیاری فۆرتنایت · \u20661,600 V\u2011Bucks\u2069", ar:"هدية فورتنايت · 1,600 في-باكس" },
     desc:{ en:"Sent to you as a gift. Choose any Item Shop item worth up to 1,600 V-Bucks. In the game, add our account as a friend: after 2 days of being friends, we send the gift straight to your account.",
@@ -125,7 +125,7 @@ const PRODUCTS = [
     options:[ {label:M1, price:10000} ] },
 
   /* ----- Movies & TV ----- */
-  { imgFix:3, id:"netflix", cat:"movies", platform:"NETFLIX", art:"netflix", icon:"film", label:"NETFLIX", sold:2890,
+  { imgFix:3, id:"netflix", cat:"movies", platform:"NETFLIX", art:"netflix", icon:"film", label:"NETFLIX", sold:3000,
     image:"netflix.jpg", bg:"#2a0306",
     name:{ en:"Netflix", ckb:"نێتفلیکس", ar:"نتفليكس" },
     note:{ en:"4K Premium", ckb:"4K پریمیەم", ar:"4K بريميوم" },
@@ -140,7 +140,7 @@ const PRODUCTS = [
            ckb:"سێ خزمەتگوزاری لە یەک پاکێجدا: نێتفلیکس، پرایم ڤیدیۆ و دیزنی+ بۆ ماوەی ١ مانگ. ئەکاونتەکانت پێدەدەین، لەسەر ئامێرەکەت دەچیتە ژوورەوە و سەیر دەکەیت.",
            ar:"ثلاث خدمات في باقة واحدة: نتفليكس وبرايم فيديو وديزني+ لمدة شهر. نعطيك الحسابات، تسجّل الدخول على جهازك وتشاهد." },
     options:[ {label:M1, price:10000} ] },
-  { imgFix:3, id:"shahid", cat:"movies", platform:"SHAHID", art:"shahid", icon:"play", label:"SHAHID VIP", sold:1450,
+  { imgFix:3, id:"shahid", cat:"movies", platform:"SHAHID", art:"shahid", icon:"play", label:"SHAHID VIP", sold:1800,
     image:"shahid.jpg", bg:"#0b1a26",
     name:{ en:"Shahid VIP", ckb:"شاهید VIP", ar:"شاهد VIP" },
     note:{ en:"VIP", ckb:"VIP", ar:"VIP" },
@@ -176,7 +176,7 @@ const PRODUCTS = [
     options:[ {label:M1, price:3000}, {label:M2, price:5000}, {label:M3, price:8000}, {label:M6, price:15000}, {label:M12, price:25000} ] },
 
   /* ----- Xbox ----- */
-  { imgFix:3, id:"gp-ultimate", cat:"gamepass", platform:"XBOX", art:"xbox", icon:"controller", label:"GAME PASS ULTIMATE", sold:2210,
+  { imgFix:3, id:"gp-ultimate", cat:"gamepass", platform:"XBOX", art:"xbox", icon:"controller", label:"GAME PASS ULTIMATE", sold:2600,
     image:"gamepass-ultimate.jpg", bg:"#0e5a10",
     name:{ en:"Xbox Game Pass Ultimate", ckb:"ئێکس بۆکس گەیم پاس ئەڵتیمەیت", ar:"إكس بوكس جيم باس ألتيميت" },
     note:{ en:"1 Xbox console", ckb:"یەک کۆنسۆڵ", ar:"كونسول واحد" },
@@ -207,17 +207,25 @@ const PRODUCTS = [
               {label:M6, price:45000},
               {label:M12, price:75000} ] },
 
-  { imgFix:3, id:"chatgpt-plus", cat:"ai", platform:"AI", art:"chatgpt", icon:"sparkle", label:"CHATGPT PLUS", sold:1240,
+  { imgFix:3, id:"chatgpt-plus", cat:"ai", platform:"AI", art:"chatgpt", icon:"sparkle", label:"CHATGPT PLUS", sold:2300,
     image:"chatgpt.jpg", bg:"#0b5a45",
     name:{ en:"ChatGPT Plus", ckb:"ChatGPT Plus", ar:"ChatGPT Plus" },
     desc:{ en:"We buy it for your personal email.", ckb:"بۆسەر ئیمەیڵی تایبەت (شەخسی) بەخۆت ئەیکڕین.", ar:"نشتريه على بريدك الإلكتروني الشخصي." },
-    options:[ {label:M1, price:32000} ] },
+    options:[ {label:{en:"Shared account", ckb:"ئەکاونتی هاوبەش", ar:"حساب مشترك"}, price:8000,
+               desc:{ en:"We give you an account with access to ChatGPT Plus. A few other people also use it, and it works very well, just like a personal email. (A personal email is only for one person.)",
+                      ckb:"ئەکاونتێکت پێدەدەین کە دەستت بە ChatGPT Plus دەگات. چەند کەسێکی تریش دەستیان پێی هەیە و زۆر باش کار دەکات وەک ئیمەیڵی تایبەت، کە ئەوە تەنها بۆ یەک کەس گونجاوە.",
+                      ar:"نعطيك حساباً يتيح لك استخدام ChatGPT Plus. يستخدمه أيضاً عدد قليل من الأشخاص، ويعمل بشكل ممتاز تماماً مثل البريد الشخصي. (البريد الشخصي مناسب لشخص واحد فقط.)" } }, 
+              {label:M1, price:32000} ] },
 
   { imgFix:3, id:"claude-pro", cat:"ai", platform:"AI", art:"claude", icon:"sparkle", label:"CLAUDE PRO", sold:760,
     image:"claude.jpg", bg:"#e9dccb",
     name:{ en:"Claude Pro", ckb:"Claude Pro", ar:"Claude Pro" },
     desc:{ en:"We buy it for your personal email.", ckb:"بۆسەر ئیمەیڵی تایبەت (شەخسی) بەخۆت ئەیکڕین.", ar:"نشتريه على بريدك الإلكتروني الشخصي." },
-    options:[ {label:M1, price:32000} ] },
+    options:[ {label:{en:"Shared account", ckb:"ئەکاونتی هاوبەش", ar:"حساب مشترك"}, price:10000,
+               desc:{ en:"We give you an account with access to Claude Pro. A few other people also use it, and it works very well, just like a personal email. (A personal email is only for one person.)",
+                      ckb:"ئەکاونتێکت پێدەدەین کە دەستت بە Claude Pro دەگات. چەند کەسێکی تریش دەستیان پێی هەیە و زۆر باش کار دەکات وەک ئیمەیڵی تایبەت، کە ئەوە تەنها بۆ یەک کەس گونجاوە.",
+                      ar:"نعطيك حساباً يتيح لك استخدام Claude Pro. يستخدمه أيضاً عدد قليل من الأشخاص، ويعمل بشكل ممتاز تماماً مثل البريد الشخصي. (البريد الشخصي مناسب لشخص واحد فقط.)" } }, 
+              {label:M1, price:32000} ] },
 
   { imgFix:3, id:"gemini", cat:"ai", platform:"AI", art:"gemini", icon:"sparkle", label:"GOOGLE AI PRO", sold:540,
     image:"gemini.jpg", bg:"#6f7fd8",
@@ -226,7 +234,7 @@ const PRODUCTS = [
     desc:{ en:"A new account that works for 17 months.", ckb:"ئەکاونتێکی نوێیە کە بۆ ماوەی ١٧ مانگ کار دەکات.", ar:"حساب جديد يعمل لمدة ١٧ شهراً." },
     options:[ {label:{ en:"17 Months", ckb:"١٧ مانگ", ar:"١٧ شهراً" }, price:20000} ] },
 
-  { imgFix:3, id:"spotify", cat:"ai", platform:"MUSIC", art:"spotify", icon:"music", label:"SPOTIFY", sold:980,
+  { imgFix:3, id:"spotify", cat:"ai", platform:"MUSIC", art:"spotify", icon:"music", label:"SPOTIFY", sold:1700,
     image:"spotify.jpg", bg:"#0e7a3a",
     name:{ en:"Spotify Premium", ckb:"سپۆتیفای پریمیەم", ar:"سبوتيفاي بريميوم" },
     desc:{ en:"We buy it for your personal email.", ckb:"بۆسەر ئیمەیڵی تایبەت (شەخسی) بەخۆت ئەیکڕین.", ar:"نشتريه على بريدك الإلكتروني الشخصي." },
@@ -616,13 +624,13 @@ const PRODUCTS = [
     desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
     options:[ {label:{ en:"For your personal account", ckb:"بۆ ئەکاونتی تایبەتی خۆت", ar:"لحسابك الشخصي" }, price:23000} ] },
 
-  { imgFix:3, id:"pubg-uc", cat:"mobile", platform:"MOBILE", art:"pubg", icon:"coin", label:"PUBG UC", sold:3120,
+  { imgFix:3, id:"pubg-uc", cat:"mobile", platform:"MOBILE", art:"pubg", icon:"coin", label:"PUBG UC", sold:1500,
     image:"pubg-uc.jpg", bg:"#000000",
     name:{ en:"PUBG Mobile UC", ckb:"UCی پەبجی مۆبایل", ar:"شدات ببجي موبايل" },
     desc:{ en:"Sent straight to your player ID. No password needed.", ckb:"ڕاستەوخۆ دەنێردرێت بۆ ئایدی پەبجیەکەت. پێویستی بە وشەی نهێنی نییە.", ar:"تُشحن مباشرة على معرّف اللاعب. لا حاجة لكلمة المرور." },
     options:[ {label:"24 UC", price:600}, {label:"48 UC", price:1200}, {label:"96 UC", price:2400}, {label:"144 UC", price:3600}, {label:"248 UC", price:6200}, {label:"500 UC", price:12500}, {label:"852 UC", price:21300} ] },
 
-  { id:"freefire", cat:"mobile", platform:"MOBILE", art:"freefire", icon:"gem", label:"FREE FIRE", sold:2450,
+  { id:"freefire", cat:"mobile", platform:"MOBILE", art:"freefire", icon:"gem", label:"FREE FIRE", sold:1450,
     name:{ en:"Free Fire Diamonds", ckb:"ئەڵماسی فری فایەر", ar:"جواهر فري فاير" },
     desc:{ en:"Sent straight to your player ID.", ckb:"ڕاستەوخۆ دەنێردرێت بۆ ئایدی یاریزانەکەت.", ar:"تُشحن مباشرة على معرّف اللاعب." },
     options:[ {label:"100 💎", price:1500}, {label:"310 💎", price:3800}, {label:"520 💎", price:7000}, {label:"1060 💎", price:13000, old:14500} ] },
