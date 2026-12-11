@@ -109,7 +109,13 @@ const Catalog = (() => {
       const x = cat.products.find(q => q.id === "gemini"), s = ORIGINAL.products.find(q => q.id === "gemini");
       if(x && s){ x.name = copy(s.name); x.desc = copy(s.desc); x.options = copy(s.options); delete x.note; }
     }
-    if((cat.fixes || 0) < 12) cat.fixes = 12;
+    /* One-time (Dec 11): Gemini Pro and Plus in one product; the picture follows the chosen plan */
+    if((cat.fixes || 0) < 13){
+      cat.products = cat.products.filter(q => q.id !== "gemini-plus");
+      const x = cat.products.find(q => q.id === "gemini"), s = ORIGINAL.products.find(q => q.id === "gemini");
+      if(x && s){ x.name = copy(s.name); x.desc = copy(s.desc); x.options = copy(s.options); x.image = s.image; delete x.note; }
+    }
+    if((cat.fixes || 0) < 13) cat.fixes = 13;
     return cat;
   }
   function apply(cat, images = {}){
