@@ -1133,6 +1133,23 @@ body{background:#000}
 .thumbs .art-img img, .c-item .art-img img, .sr-item .art-img img, .best-item .art-img img{object-position:center}
 .thumbs .art-img img[src^="bundle-streaming"]{object-fit:contain}
 
+
+/* Section banner: its products slide slowly from one side to the other */
+.cat-hero:has(.ch-mq){flex-wrap:wrap;align-content:flex-end}
+.ch-mq{position:relative;flex:0 0 100%;width:100%;margin-top:16px;overflow:hidden;direction:ltr;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ch-mq-track{display:flex;gap:10px;width:max-content;animation:chMq var(--mqd,30s) linear infinite}
+.ch-mq:hover .ch-mq-track,.ch-mq:active .ch-mq-track{animation-play-state:paused}
+.mq-item{flex:none;width:76px;height:76px;padding:0;border:1px solid rgba(255,255,255,.14);border-radius:16px;overflow:hidden;background:#111;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.mq-item .art{width:100%;height:100%;aspect-ratio:auto;border-radius:0;margin:0}
+.mq-item .art-label{display:none}
+.mq-item .art > svg{width:30px;height:30px}
+.mq-item .art-img img{width:100%;height:100%;object-fit:cover;object-position:center}
+.cat-hero:has(.ch-mq) .ch-orb{top:30%}
+.mq-item img[src^="bundle-streaming"]{object-fit:contain!important}
+@keyframes chMq{to{transform:translateX(-50%)}}
+@media (max-width:720px){.mq-item{width:64px;height:64px;border-radius:14px}}
+@media (prefers-reduced-motion:reduce){.ch-mq-track{animation-duration:calc(var(--mqd,30s) * 3)}}
 </style>
 </head>
 <body>
@@ -1633,10 +1650,15 @@ const PRODUCTS = [
 
   { imgFix:3, id:"gemini", cat:"ai", platform:"AI", art:"gemini", icon:"sparkle", label:"GOOGLE AI PRO", sold:540,
     image:"gemini.jpg", bg:"#6f7fd8",
-    note:{ en:"New account", ckb:"ئەکاونتی نوێ", ar:"حساب جديد" },
     name:{ en:"Gemini Pro (Google AI Pro)", ckb:"جێمینای پرۆ (Google AI Pro)", ar:"جيميني برو (Google AI Pro)" },
-    desc:{ en:"A new account that works for 17 months.", ckb:"ئەکاونتێکی نوێیە کە بۆ ماوەی ١٧ مانگ کار دەکات.", ar:"حساب جديد يعمل لمدة ١٧ شهراً." },
-    options:[ {label:{ en:"17 Months", ckb:"١٧ مانگ", ar:"١٧ شهراً" }, price:20000} ] },
+    desc:{ en:"We buy it for your personal email.\n\n✨ Google AI Pro features:\n• Expanded access to the most capable Gemini Pro model and Deep Research\n• 4x higher usage limits in Gemini\n• Create and edit images and videos\n• Gemini inside Gmail, Docs and Drive\n• NotebookLM with higher limits\n• At least 2 TB of storage for Gmail, Drive and Photos\n• Share it with up to 5 family members", ckb:"بۆسەر ئیمەیڵی تایبەت (شەخسی) بەخۆت ئەیکڕین.\n\n✨ تایبەتمەندییەکانی Google AI Pro:\n• دەستگەیشتنی فراوان بە بەهێزترین مۆدێلی Gemini Pro و Deep Research\n• ٤ هێندە سنووری بەکارهێنانی زیاتر لە Gemini\n• دروستکردن و دەستکاریکردنی وێنە و ڤیدیۆ\n• Gemini لەناو Gmail و Docs و Drive\n• NotebookLM بە سنووری زیاتر\n• لانیکەم 2 TB شوێنی هەڵگرتن بۆ Gmail و Drive و Photos\n• دەتوانیت لەگەڵ ٥ کەسی خێزانەکەت هاوبەشی بکەیت", ar:"نشتريه على بريدك الإلكتروني الشخصي.\n\n✨ مميزات Google AI Pro:\n• وصول موسّع إلى أقوى نموذج Gemini Pro وميزة Deep Research\n• حدود استخدام أعلى بـ ٤ أضعاف في Gemini\n• إنشاء وتعديل الصور والفيديو\n• Gemini داخل Gmail وDocs وDrive\n• NotebookLM بحدود أعلى\n• مساحة تخزين لا تقل عن 2 TB لـ Gmail وDrive وPhotos\n• مشاركته مع حتى ٥ من أفراد العائلة" },
+    options:[ {label:M1, price:10000}, {label:M3, price:15000}, {label:M6, price:25000}, {label:M12, price:50000} ] },
+
+  { isNew:true, imgFix:1, id:"gemini-plus", cat:"ai", platform:"AI", art:"gemini", icon:"sparkle", label:"GOOGLE AI PLUS", sold:530,
+    image:"gemini-plus.jpg", bg:"#6f7fd8",
+    name:{ en:"Gemini Plus (Google AI Plus)", ckb:"جێمینای پلەس (Google AI Plus)", ar:"جيميني بلس (Google AI Plus)" },
+    desc:{ en:"We buy it for your personal email.\n\n✨ Google AI Plus features:\n• Access to the Gemini Pro model\n• 2x higher usage limits in Gemini\n• Create and edit images, plus video with lower limits\n• Gemini inside Gmail and Docs\n• NotebookLM\n• At least 200 GB of storage for Gmail, Drive and Photos\n• Share it with up to 5 family members\n\nCheaper than Pro, good for everyday use.", ckb:"بۆسەر ئیمەیڵی تایبەت (شەخسی) بەخۆت ئەیکڕین.\n\n✨ تایبەتمەندییەکانی Google AI Plus:\n• دەستگەیشتن بە مۆدێلی Gemini Pro\n• ٢ هێندە سنووری بەکارهێنانی زیاتر لە Gemini\n• دروستکردن و دەستکاریکردنی وێنە، و ڤیدیۆ بە سنووری کەمتر\n• Gemini لەناو Gmail و Docs\n• NotebookLM\n• لانیکەم 200 GB شوێنی هەڵگرتن بۆ Gmail و Drive و Photos\n• دەتوانیت لەگەڵ ٥ کەسی خێزانەکەت هاوبەشی بکەیت\n\nهەرزانترە لە Pro، گونجاوە بۆ بەکارهێنانی ڕۆژانە.", ar:"نشتريه على بريدك الإلكتروني الشخصي.\n\n✨ مميزات Google AI Plus:\n• الوصول إلى نموذج Gemini Pro\n• حدود استخدام أعلى بضعفين في Gemini\n• إنشاء وتعديل الصور، والفيديو بحدود أقل\n• Gemini داخل Gmail وDocs\n• NotebookLM\n• مساحة تخزين لا تقل عن 200 GB لـ Gmail وDrive وPhotos\n• مشاركته مع حتى ٥ من أفراد العائلة\n\nأرخص من Pro، ومناسب للاستخدام اليومي." },
+    options:[ {label:M6, price:20000}, {label:M12, price:35000} ] },
 
   { isNew:true, imgFix:1, id:"idm", cat:"ai", platform:"PC", art:"chatgpt", icon:"sparkle", label:"IDM", sold:120,
     image:"idm.jpg", bg:"#2878d0",
@@ -2468,7 +2490,12 @@ const Catalog = (() => {
         if(x && s){ x.desc = copy(s.desc); x.options = copy(s.options); }
       });
     }
-    if((cat.fixes || 0) < 11) cat.fixes = 11;
+    /* One-time (Dec 11): Gemini Pro on your personal email, new prices and features */
+    if((cat.fixes || 0) < 12){
+      const x = cat.products.find(q => q.id === "gemini"), s = ORIGINAL.products.find(q => q.id === "gemini");
+      if(x && s){ x.name = copy(s.name); x.desc = copy(s.desc); x.options = copy(s.options); delete x.note; }
+    }
+    if((cat.fixes || 0) < 12) cat.fixes = 12;
     return cat;
   }
   function apply(cat, images = {}){
@@ -3037,6 +3064,14 @@ function setTheme(cat){
 }
 
 /* Big animated banner at the top of "All products" for the chosen category */
+/* Products of the chosen section slide slowly across its banner; tap one to open it */
+function catMarquee(){
+  const items = withShop(catalogCat).filter(p => catalogCat === "all" || p.cat === catalogCat)
+    .sort((a,b) => (b.sold||0) - (a.sold||0)).slice(0, 16);
+  if(items.length < 2) return "";
+  const tiles = items.map(p => `<button class="mq-item" data-open="${p.id}" aria-label="${L(p.name).replace(/"/g,"&quot;")}">${artHTML(p)}</button>`).join("");
+  return `<div class="ch-mq"><div class="ch-mq-track" style="--mqd:${Math.max(18, items.length * 3.2)}s">${tiles}${tiles.replace(/<button /g,'<button tabindex="-1" aria-hidden="true" ')}</div></div>`;
+}
 function renderCatHero(){
   const el = $("#cat-hero"); if(!el) return;
   const c = CATEGORIES[catalogCat] || CATEGORIES.all;
@@ -3049,7 +3084,7 @@ function renderCatHero(){
       <span class="ch-count">${T("cat_count").replace("{n}", n)}</span>
       <h2>${catalogCat === "all" ? T("store_title") : L(c)}</h2>
       <p>${L(c.tag || {en:""})}</p>
-    </div>`;
+    </div>${catMarquee()}`;
   el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
 }
 function selectCat(k){

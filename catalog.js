@@ -104,7 +104,12 @@ const Catalog = (() => {
         if(x && s){ x.desc = copy(s.desc); x.options = copy(s.options); }
       });
     }
-    if((cat.fixes || 0) < 11) cat.fixes = 11;
+    /* One-time (Dec 11): Gemini Pro on your personal email, new prices and features */
+    if((cat.fixes || 0) < 12){
+      const x = cat.products.find(q => q.id === "gemini"), s = ORIGINAL.products.find(q => q.id === "gemini");
+      if(x && s){ x.name = copy(s.name); x.desc = copy(s.desc); x.options = copy(s.options); delete x.note; }
+    }
+    if((cat.fixes || 0) < 12) cat.fixes = 12;
     return cat;
   }
   function apply(cat, images = {}){
