@@ -115,7 +115,16 @@ const Catalog = (() => {
       const x = cat.products.find(q => q.id === "gemini"), s = ORIGINAL.products.find(q => q.id === "gemini");
       if(x && s){ x.name = copy(s.name); x.desc = copy(s.desc); x.options = copy(s.options); x.image = s.image; delete x.note; }
     }
-    if((cat.fixes || 0) < 13) cat.fixes = 13;
+    /* One-time (Dec 11): each ChatGPT, Claude and Canva type has its own picture */
+    if((cat.fixes || 0) < 14){
+      ["chatgpt-plus","claude-pro","canva"].forEach(id => {
+        const x = cat.products.find(q => q.id === id), s = ORIGINAL.products.find(q => q.id === id);
+        if(!x || !s) return;
+        const pic = {}; s.options.forEach(o => { if(o.image) pic[o.label.en] = o.image; });
+        (x.options || []).forEach(o => { const im = o.label && pic[o.label.en]; if(im) o.image = im; });
+      });
+    }
+    if((cat.fixes || 0) < 14) cat.fixes = 14;
     return cat;
   }
   function apply(cat, images = {}){
