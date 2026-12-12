@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="ckb" dir="rtl">
 <head>
+<script>
+/* Light mode for phones that can't draw heavy effects (low memory / few cores / Facebook & Instagram in-app browser / battery saver) */
+(function(){try{var n=navigator,m=n.deviceMemory,c=n.hardwareConcurrency,ua=n.userAgent||"",
+ lite=(m&&m<=4)||(c&&c<=4)||(n.connection&&n.connection.saveData)||/FBAN|FBAV|FB_IAB|Instagram|wv\)/.test(ua)||
+ (window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+ if(lite)document.documentElement.classList.add("lite");}catch(e){}})();
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Link preview (Messenger, Facebook, Telegram...) -->
@@ -1164,6 +1171,20 @@ body{background:#000}
   .modal .art::after{content:"";display:block;width:100%;flex:none;padding-top:100%}
   .modal .art-wide::after{padding-top:56.25%}
 }
+
+/* Sturdier product grid on every phone: equal columns, long names wrap instead of stretching a column */
+.catalog-grid{grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr))}
+@media (max-width:720px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{min-width:0}
+.card h3,.card .sub{overflow-wrap:anywhere}
+.card .note-pill{max-width:100%;width:auto;white-space:normal}
+/* Light mode: no moving borders, no blur, no floating lights, so weaker phones draw the page cleanly */
+html.lite .card:not([data-open="bundle-streaming"])::before{animation:none!important;background:none!important}
+html.lite .card[data-open="bundle-streaming"]::before,html.lite .spot-card .trio-ring{animation:none!important}
+html.lite *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.lite header{background:rgba(9,9,11,.97)}
+html.lite .aur,html.lite .ch-scene *,html.lite .page-glow,html.lite .sky *{animation:none!important}
+html.lite .card,html.lite .card:hover{transform:none!important;transition:none!important}
 </style>
 </head>
 <body>
