@@ -1189,6 +1189,11 @@ html.lite .aur,html.lite .ch-scene *,html.lite .page-glow,html.lite .sky *{anima
 html.lite .card,html.lite .card:hover{transform:none!important;transition:none!important}
 .card .art.art-fixed::after{display:none}
 .card .art.art-fixed{padding-top:0}
+/* Safari gives <button> elements "align-items:flex-start", which shrank the product picture to 0 width on iPhones.
+   Make the card stretch its contents like every other browser does. */
+.card{align-items:stretch !important}
+.card > .art,.card > .card-body,.card > .sspv{width:100%;align-self:stretch}
+.mq-item{align-items:stretch}
 </style>
 </head>
 <body>
