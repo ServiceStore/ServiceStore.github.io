@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="ckb" dir="rtl">
 <head>
+<script>(function(){var d=new Date(),m=d.getMonth(),day=d.getDate();if(m===11||(m===0&&day<=10))document.documentElement.classList.add("xmas");})();</script>
+
 <script>
 /* Light mode for phones that can't draw heavy effects (low memory / few cores / Facebook & Instagram in-app browser / battery saver) */
 (function(){try{var n=navigator,m=n.deviceMemory,c=n.hardwareConcurrency,ua=n.userAgent||"",
@@ -29,8 +31,8 @@
 <meta name="twitter:image" content="https://servicestors.com/share-v2.jpg">
 <title>Service Store</title>
 <!-- Home Screen icon (iPhone + Android) -->
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-santa.png">
+<link rel="icon" type="image/png" href="favicon-santa.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Service Store">
 <meta name="application-name" content="Service Store">
@@ -1198,13 +1200,21 @@ html.lite .card,html.lite .card:hover{transform:none!important;transition:none!i
 .soon-card .soon-ic{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:rgba(102,192,244,.12);color:#66c0f4}
 .soon-card .soon-ic svg{width:32px;height:32px}
 .soon-card b{font-size:.95rem;line-height:1.6;padding:0 10px}
+/* Christmas & New Year: Santa hat on the logo (shown 1 Dec – 10 Jan only, switches itself off) */
+.logo-wrap{position:relative;display:inline-block;line-height:0;flex-shrink:0}
+.santa{display:none;position:absolute;width:70%;left:-12%;top:-20%;transform:rotate(-28deg);pointer-events:none;z-index:2;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
+html.xmas .santa{display:block}
+.sp-logo .santa,.logo-ring .santa,.about-btn .santa,.about-logo-wrap .santa{height:auto!important;aspect-ratio:100/84;width:57%!important;left:-5%;top:-20%}
+.logo-ring .santa{width:50%!important;left:2%;top:-11%;z-index:3}
+.about-logo-wrap{display:block;width:96px;margin:0 auto 14px}.about-logo-wrap .about-logo{margin:0}
+
 </style>
 </head>
 <body>
 <!-- Opening animation: logo + "Welcome to Service Store" (once per visit) -->
 <div id="splash" aria-hidden="true">
   <div class="sp-glow"></div>
-  <div class="sp-logo"><span class="sp-ring"></span><span class="sp-ring r2"></span><img src="logo.jpg" alt=""></div>
+  <div class="sp-logo"><span class="sp-ring"></span><span class="sp-ring r2"></span><img src="logo.jpg" alt=""><svg class="santa" viewBox="0 0 100 84" aria-hidden="true"><defs><linearGradient id="shr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4a4a"/><stop offset=".55" stop-color="#e0142a"/><stop offset="1" stop-color="#9e0b1c"/></linearGradient><linearGradient id="shw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dde3"/></linearGradient></defs><path d="M12 60 C16 26 44 6 72 12 C86 15 94 27 92 40 L85 39 C83 30 76 25 68 27 C73 37 77 48 80 60 Z" fill="url(#shr)"/><path d="M24 50 C30 30 46 18 62 17" fill="none" stroke="#ff8a8a" stroke-width="3" stroke-linecap="round" opacity=".55"/><rect x="6" y="54" width="80" height="20" rx="10" fill="url(#shw)"/><circle cx="90" cy="43" r="9" fill="url(#shw)"/><circle cx="87" cy="40" r="3" fill="#fff" opacity=".9"/></svg></div>
   <p class="sp-hi" id="sp-hi">Welcome to</p>
   <h1 class="sp-name" dir="ltr">SERVICE <b>STORE</b></h1>
 </div>
@@ -1240,7 +1250,7 @@ html.lite .card,html.lite .card:hover{transform:none!important;transition:none!i
     <div class="head">
       <button class="menu-btn" id="menu-btn" aria-label="Menu" data-icon="menu"></button>
       <a href="#top" class="brand">
-        <img src="logo-ring.png" alt="Service Store">
+        <span class="logo-wrap"><img src="logo-ring.png" alt="Service Store"><svg class="santa" viewBox="0 0 100 84" aria-hidden="true"><defs><linearGradient id="shr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4a4a"/><stop offset=".55" stop-color="#e0142a"/><stop offset="1" stop-color="#9e0b1c"/></linearGradient><linearGradient id="shw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dde3"/></linearGradient></defs><path d="M12 60 C16 26 44 6 72 12 C86 15 94 27 92 40 L85 39 C83 30 76 25 68 27 C73 37 77 48 80 60 Z" fill="url(#shr)"/><path d="M24 50 C30 30 46 18 62 17" fill="none" stroke="#ff8a8a" stroke-width="3" stroke-linecap="round" opacity=".55"/><rect x="6" y="54" width="80" height="20" rx="10" fill="url(#shw)"/><circle cx="90" cy="43" r="9" fill="url(#shw)"/><circle cx="87" cy="40" r="3" fill="#fff" opacity=".9"/></svg></span>
         <div><b>SERVICE <span class="gm">STORE</span></b><small data-t="tagline"></small></div>
       </a>
 
@@ -1272,7 +1282,7 @@ html.lite .card,html.lite .card:hover{transform:none!important;transition:none!i
       <div class="hero-grid">
         <div class="spot" id="spot"></div>
         <aside class="logo-card">
-          <div class="logo-ring"><img src="logo.jpg" alt="Service Store"></div>
+          <div class="logo-ring"><img src="logo.jpg" alt="Service Store"><svg class="santa" viewBox="0 0 100 84" aria-hidden="true"><defs><linearGradient id="shr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4a4a"/><stop offset=".55" stop-color="#e0142a"/><stop offset="1" stop-color="#9e0b1c"/></linearGradient><linearGradient id="shw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dde3"/></linearGradient></defs><path d="M12 60 C16 26 44 6 72 12 C86 15 94 27 92 40 L85 39 C83 30 76 25 68 27 C73 37 77 48 80 60 Z" fill="url(#shr)"/><path d="M24 50 C30 30 46 18 62 17" fill="none" stroke="#ff8a8a" stroke-width="3" stroke-linecap="round" opacity=".55"/><rect x="6" y="54" width="80" height="20" rx="10" fill="url(#shw)"/><circle cx="90" cy="43" r="9" fill="url(#shw)"/><circle cx="87" cy="40" r="3" fill="#fff" opacity=".9"/></svg></div>
           <div>
             <h2 data-t="logo_title"></h2>
           </div>
@@ -1353,7 +1363,7 @@ html.lite .card,html.lite .card:hover{transform:none!important;transition:none!i
   <div class="container foot">
     <div>
       <a href="#top" class="brand" style="margin-bottom:12px">
-        <img src="logo-ring.png" alt="Service Store"><div><b data-t="store"></b></div>
+        <span class="logo-wrap"><img src="logo-ring.png" alt="Service Store"><svg class="santa" viewBox="0 0 100 84" aria-hidden="true"><defs><linearGradient id="shr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4a4a"/><stop offset=".55" stop-color="#e0142a"/><stop offset="1" stop-color="#9e0b1c"/></linearGradient><linearGradient id="shw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dde3"/></linearGradient></defs><path d="M12 60 C16 26 44 6 72 12 C86 15 94 27 92 40 L85 39 C83 30 76 25 68 27 C73 37 77 48 80 60 Z" fill="url(#shr)"/><path d="M24 50 C30 30 46 18 62 17" fill="none" stroke="#ff8a8a" stroke-width="3" stroke-linecap="round" opacity=".55"/><rect x="6" y="54" width="80" height="20" rx="10" fill="url(#shw)"/><circle cx="90" cy="43" r="9" fill="url(#shw)"/><circle cx="87" cy="40" r="3" fill="#fff" opacity=".9"/></svg></span><div><b data-t="store"></b></div>
       </a>
       <p data-t="about"></p>
       <a class="rv-summary" href="reviews.html" target="_blank" rel="noopener">
@@ -1383,14 +1393,14 @@ html.lite .card,html.lite .card:hover{transform:none!important;transition:none!i
 <aside class="menu" id="menu" aria-label="Menu">
   <div class="menu-head">
     <a href="#top" class="brand" data-close>
-      <img src="logo-ring.png" alt="Service Store">
+      <span class="logo-wrap"><img src="logo-ring.png" alt="Service Store"><svg class="santa" viewBox="0 0 100 84" aria-hidden="true"><defs><linearGradient id="shr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4a4a"/><stop offset=".55" stop-color="#e0142a"/><stop offset="1" stop-color="#9e0b1c"/></linearGradient><linearGradient id="shw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dde3"/></linearGradient></defs><path d="M12 60 C16 26 44 6 72 12 C86 15 94 27 92 40 L85 39 C83 30 76 25 68 27 C73 37 77 48 80 60 Z" fill="url(#shr)"/><path d="M24 50 C30 30 46 18 62 17" fill="none" stroke="#ff8a8a" stroke-width="3" stroke-linecap="round" opacity=".55"/><rect x="6" y="54" width="80" height="20" rx="10" fill="url(#shw)"/><circle cx="90" cy="43" r="9" fill="url(#shw)"/><circle cx="87" cy="40" r="3" fill="#fff" opacity=".9"/></svg></span>
       <div><b>SERVICE <span class="gm">STORE</span></b></div>
     </a>
     <button class="icon-btn" data-close data-icon="close" aria-label="Close"></button>
   </div>
   <div class="menu-body">
     <button class="about-btn" id="about-btn">
-      <img src="logo.jpg" alt="">
+      <span class="logo-wrap"><img src="logo.jpg" alt=""><svg class="santa" viewBox="0 0 100 84" aria-hidden="true"><defs><linearGradient id="shr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4a4a"/><stop offset=".55" stop-color="#e0142a"/><stop offset="1" stop-color="#9e0b1c"/></linearGradient><linearGradient id="shw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dde3"/></linearGradient></defs><path d="M12 60 C16 26 44 6 72 12 C86 15 94 27 92 40 L85 39 C83 30 76 25 68 27 C73 37 77 48 80 60 Z" fill="url(#shr)"/><path d="M24 50 C30 30 46 18 62 17" fill="none" stroke="#ff8a8a" stroke-width="3" stroke-linecap="round" opacity=".55"/><rect x="6" y="54" width="80" height="20" rx="10" fill="url(#shw)"/><circle cx="90" cy="43" r="9" fill="url(#shw)"/><circle cx="87" cy="40" r="3" fill="#fff" opacity=".9"/></svg></span>
       <span class="ab-text"><b data-t="about_us"></b><small data-t="about_sub"></small></span>
       <i class="ab-chev" data-icon="chevron"></i>
     </button>
@@ -1435,7 +1445,7 @@ html.lite .card,html.lite .card:hover{transform:none!important;transition:none!i
 <div class="modal about-modal" id="about-modal" role="dialog" aria-modal="true">
   <button class="icon-btn close" data-close data-icon="close" aria-label="Close"></button>
   <div class="about-inner">
-    <img src="logo.jpg" alt="Service Store" class="about-logo">
+    <span class="logo-wrap about-logo-wrap"><img src="logo.jpg" alt="Service Store" class="about-logo"><svg class="santa" viewBox="0 0 100 84" aria-hidden="true"><defs><linearGradient id="shr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4a4a"/><stop offset=".55" stop-color="#e0142a"/><stop offset="1" stop-color="#9e0b1c"/></linearGradient><linearGradient id="shw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dde3"/></linearGradient></defs><path d="M12 60 C16 26 44 6 72 12 C86 15 94 27 92 40 L85 39 C83 30 76 25 68 27 C73 37 77 48 80 60 Z" fill="url(#shr)"/><path d="M24 50 C30 30 46 18 62 17" fill="none" stroke="#ff8a8a" stroke-width="3" stroke-linecap="round" opacity=".55"/><rect x="6" y="54" width="80" height="20" rx="10" fill="url(#shw)"/><circle cx="90" cy="43" r="9" fill="url(#shw)"/><circle cx="87" cy="40" r="3" fill="#fff" opacity=".9"/></svg></span>
     <h3 data-t="about_us"></h3>
     <p data-t="about_text"></p>
     <ul class="about-list">
