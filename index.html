@@ -3629,6 +3629,17 @@ Catalog.load().then(changed => {
       var want=Math.round(w*ratio(a));
       if(a.getAttribute("data-fixh")) { if(Math.abs(a.offsetHeight-want)>2) a.style.setProperty("height",want+"px","important"); kick(a); continue; }
       if(a.offsetHeight < want*0.6){ a.style.setProperty("height",want+"px","important"); a.setAttribute("data-fixh","1"); a.className+=" art-fixed"; kick(a); }
+      /* the picture inside: if it is much smaller than its box, size it in pixels too */
+      var ah=a.offsetHeight, imgs=a.getElementsByTagName("img");
+      for(var j=0;j<imgs.length;j++){
+        var im=imgs[j]; if(im.className.indexOf("photo")>-1) continue;
+        if(im.getAttribute("data-fiximg") || im.offsetWidth < w*0.5 || im.offsetHeight < ah*0.5){
+          im.setAttribute("data-fiximg","1");
+          im.style.setProperty("position","absolute","important"); im.style.setProperty("top","0","important"); im.style.setProperty("left","0","important");
+          im.style.setProperty("width",w+"px","important"); im.style.setProperty("height",ah+"px","important");
+          im.style.setProperty("display","block","important"); im.style.setProperty("max-height","none","important"); im.style.setProperty("max-width","none","important"); im.style.setProperty("object-fit","cover","important"); im.style.setProperty("opacity","1","important"); im.style.setProperty("visibility","visible","important");
+        }
+      }
     }
   }
   /* Pictures that were waiting for their (collapsed) box to appear never start loading on some iPhones:
@@ -3659,7 +3670,32 @@ Catalog.load().then(changed => {
   if(window.MutationObserver) new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true});
   window.addEventListener("resize",later); window.addEventListener("orientationchange",later);
   window.addEventListener("load",later); document.addEventListener("DOMContentLoaded",later);
-  setTimeout(later,800); setTimeout(later,2500);
+  setTimeout(later,800); setTimeout(later,2500); setTimeout(later,5000);
+})();
+</script>
+<script>
+/* Check panel: open servicestors.com/?debug to see how this phone shows product pictures */
+(function(){
+  if(location.search.indexOf("debug")<0) return;
+  function show(){
+    var cards=document.querySelectorAll(".card .art"), out=[], k=0;
+    out.push(navigator.userAgent.replace(/^Mozilla\/5.0 /,""));
+    out.push("screen "+innerWidth+"x"+innerHeight+" dpr "+devicePixelRatio+" | lite "+document.documentElement.classList.contains("lite"));
+    out.push("cards "+cards.length+" | fixed boxes "+document.querySelectorAll(".art-fixed").length+" | fixed imgs "+document.querySelectorAll("[data-fiximg]").length+" | kicked "+document.querySelectorAll("[data-kicked]").length);
+    var supports=function(p){ try{return CSS.supports(p)}catch(e){return "?"} };
+    out.push("aspect-ratio "+supports("aspect-ratio:1/1")+" | gap "+supports("gap:1px")+" | inset "+supports("inset:0"));
+    for(var i=0;i<cards.length && k<4;i++){
+      var a=cards[i], r=a.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) continue; k++;
+      var im=a.getElementsByTagName("img")[0], cs=im?getComputedStyle(im):null, card=a.parentNode;
+      out.push("#"+k+" "+(card.getAttribute("data-open")||"")+" box "+Math.round(r.width)+"x"+Math.round(r.height)+
+        (im?(" | img "+im.offsetWidth+"x"+im.offsetHeight+" loaded "+(im.complete?"Y":"N")+" nat "+im.naturalWidth+" disp "+cs.display+" pos "+cs.position+" op "+cs.opacity+" vis "+cs.visibility+" src "+(im.getAttribute("src")||"").slice(0,40)):" | no img"));
+    }
+    var p=document.getElementById("dbg"); if(!p){ p=document.createElement("pre"); p.id="dbg";
+      p.style.cssText="position:fixed;left:6px;right:6px;bottom:6px;z-index:99999;background:#000e;color:#7CFC9A;font:11px/1.35 monospace;padding:8px;border:1px solid #2fd182;border-radius:8px;white-space:pre-wrap;direction:ltr;text-align:left;max-height:55vh;overflow:auto";
+      document.body.appendChild(p); }
+    p.textContent=out.join("\n");
+  }
+  setInterval(show,1500);
 })();
 </script>
 </body>
