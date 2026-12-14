@@ -14,12 +14,13 @@ let loadedImageIds = [];
 let dirty = false, editing = null, filter = "all";
 
 /* ---------- login ---------- */
+var outMsg = "";
 const live = Catalog.live;
 $("#mode").textContent = live ? "LIVE" : "DEMO";
 $("#mode").classList.toggle("live", live);
 
 function showLogin(text){
-  $("#login").hidden = false; $("#main").hidden = true; $("#savebar").hidden = true;
+  $("#login").hidden = false; $("#main").hidden = true; $("#savebar").hidden = true; $("#logout").hidden = true;
   $("#login-text").textContent = text;
   $("#login-demo").hidden = live; $("#login-live").hidden = !live;
 }
@@ -37,11 +38,14 @@ if(!live){
   let checkingPassword = false;
   ReviewStore.onAuth(user => {
     if(checkingPassword) return;                       // step 1 (password) never opens the manager by itself
-    if(!user) return showLogin("Log in with your owner email and password.");
+    if(!user) return showLogin(outMsg || "Log in with your owner email and password.");
     if((user.email || "").toLowerCase() !== String(SETTINGS.ownerEmail).toLowerCase()){
       showLogin("This account has no access."); $("#login-msg").innerHTML = 'Signed in as ' + esc(user.email) + '. <a href="#" id="so">Sign out</a>';
       $("#so").onclick = e => { e.preventDefault(); ReviewStore.signOut(); }; return;
     }
+    /* Safety: a login lasts at most 1 hour on any device. After that, password + Gmail again. */
+    const since = Date.parse((user.metadata && user.metadata.lastSignInTime) || "") || 0;
+    if(Date.now() - since > SESSION_MAX){ endSession("Your login expired (1 hour). Log in again with your password and Gmail."); return; }
     start();
   });
   ReviewStore.init();
@@ -77,10 +81,37 @@ if(!live){
   };
 }
 
-let started = false;
+/* ---------- session safety: log out button, 1-hour limit, 20 minutes idle ---------- */
+var SESSION_MAX = 60 * 60 * 1000, IDLE_MAX = 20 * 60 * 1000;
+var lastTouch = Date.now(), sessionTimer = null;
+async function endSession(msg){
+  outMsg = msg;
+  clearInterval(sessionTimer); sessionTimer = null;
+  try { sessionStorage.removeItem("adm"); } catch(e){}
+  try { if(live) await firebase.auth().signOut(); } catch(e){}
+  if(started){ location.replace(location.pathname + "?out=" + encodeURIComponent(msg)); return; }
+  showLogin(msg);
+}
+(function(){ const m = new URLSearchParams(location.search).get("out");
+  if(m){ outMsg = m; history.replaceState(null, "", location.pathname); if($("#login-text")) $("#login-text").textContent = m; } })();
+["pointerdown","keydown","scroll","touchstart"].forEach(ev => addEventListener(ev, () => { lastTouch = Date.now(); }, { passive:true }));
+function watchSession(){
+  $("#logout").hidden = false;
+  $("#logout").onclick = () => { if(!dirty || confirmLeave()) endSession("You logged out."); };
+  sessionTimer = setInterval(() => {
+    const u = live && firebase.auth().currentUser;
+    const since = u ? (Date.parse(u.metadata.lastSignInTime || "") || 0) : 0;
+    if(live && Date.now() - since > SESSION_MAX && !dirty) return endSession("Your login expired (1 hour). Log in again with your password and Gmail.");
+    if(Date.now() - lastTouch > IDLE_MAX && !dirty) return endSession("Logged out after 20 minutes without use. Log in again with your password and Gmail.");
+  }, 30 * 1000);
+}
+function confirmLeave(){ return window.confirm("You have unsaved changes. Log out anyway?"); }
+
+var started = false;
 async function start(){
   if(started) return; started = true;
   $("#login").hidden = true; $("#main").hidden = false; $("#savebar").hidden = false;
+  watchSession();
   try {
     const saved = await Catalog.fetchSaved();
     cat = saved ? Catalog.mergeNew(saved.cat) : Catalog.original();

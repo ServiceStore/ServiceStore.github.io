@@ -13,6 +13,7 @@ body{padding-bottom:110px}
 .top{display:flex;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);margin-bottom:18px}
 .top img{width:44px;height:44px;clip-path:circle(48%)}
 .top h1{font-size:1.15rem;flex:1}
+.logout{flex-shrink:0;font:inherit;font-size:.74rem;font-weight:800;padding:6px 10px;border-radius:999px;border:1px solid #5a2a2a;background:#2a1414;color:#ff9b9b;cursor:pointer;white-space:nowrap}
 .mode{font-size:.72rem;font-weight:800;padding:4px 10px;border-radius:999px;background:#3a2a00;color:#ffd77a}
 .mode.live{background:#0d3b22;color:var(--green-2)}
 .panel{background:var(--panel);border:1px solid var(--line-2);border-radius:18px;padding:18px;margin-bottom:14px}
@@ -71,6 +72,7 @@ input[dir=rtl],textarea[dir=rtl]{font-family:"Noto Kufi Arabic",sans-serif}
     <span class="logo-wrap"><img src="logo.jpg" alt=""><svg class="santa" viewBox="0 0 100 84" aria-hidden="true"><defs><linearGradient id="shr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4a4a"/><stop offset=".55" stop-color="#e0142a"/><stop offset="1" stop-color="#9e0b1c"/></linearGradient><linearGradient id="shw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dde3"/></linearGradient></defs><path d="M12 60 C16 26 44 6 72 12 C86 15 94 27 92 40 L85 39 C83 30 76 25 68 27 C73 37 77 48 80 60 Z" fill="url(#shr)"/><path d="M24 50 C30 30 46 18 62 17" fill="none" stroke="#ff8a8a" stroke-width="3" stroke-linecap="round" opacity=".55"/><rect x="6" y="54" width="80" height="20" rx="10" fill="url(#shw)"/><circle cx="90" cy="43" r="9" fill="url(#shw)"/><circle cx="87" cy="40" r="3" fill="#fff" opacity=".9"/></svg></span>
     <h1>Store Manager · بەڕێوەبردنی فرۆشگا</h1>
     <span class="mode" id="mode"></span>
+    <button class="logout" id="logout" hidden>Log out</button>
   </div>
 
   <!-- LOGIN -->
