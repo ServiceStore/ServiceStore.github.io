@@ -3627,10 +3627,34 @@ Catalog.load().then(changed => {
     for(var i=0;i<arts.length;i++){
       var a=arts[i], w=a.offsetWidth; if(!w) continue;
       var want=Math.round(w*ratio(a));
-      if(a.getAttribute("data-fixh")) { if(Math.abs(a.offsetHeight-want)>2) a.style.setProperty("height",want+"px","important"); continue; }
-      if(a.offsetHeight < want*0.6){ a.style.setProperty("height",want+"px","important"); a.setAttribute("data-fixh","1"); a.className+=" art-fixed"; }
+      if(a.getAttribute("data-fixh")) { if(Math.abs(a.offsetHeight-want)>2) a.style.setProperty("height",want+"px","important"); kick(a); continue; }
+      if(a.offsetHeight < want*0.6){ a.style.setProperty("height",want+"px","important"); a.setAttribute("data-fixh","1"); a.className+=" art-fixed"; kick(a); }
     }
   }
+  /* Pictures that were waiting for their (collapsed) box to appear never start loading on some iPhones:
+     switch them to load now and restart the download. */
+  function kick(a){
+    var imgs=a.getElementsByTagName("img");
+    for(var j=0;j<imgs.length;j++){
+      var im=imgs[j]; if(im.getAttribute("data-kicked")) continue;
+      im.setAttribute("data-kicked","1");
+      if(im.complete && im.naturalWidth) continue;
+      var s=im.getAttribute("src"); if(!s) continue;
+      im.setAttribute("loading","eager"); im.removeAttribute("src"); im.setAttribute("src",s);
+    }
+  }
+  /* Second net: a picture that is on the screen but still not loaded after 1.5 s gets its download restarted */
+  function stuck(){
+    var vh=window.innerHeight||800, now=Date.now(), imgs=document.querySelectorAll(".card .art img");
+    for(var i=0;i<imgs.length;i++){
+      var im=imgs[i]; if(im.getAttribute("data-kicked") || (im.complete && im.naturalWidth)) continue;
+      var r=im.getBoundingClientRect(); if(!r.width || r.bottom < -200 || r.top > vh+200 || r.right < -50 || r.left > (window.innerWidth||400)+50) { im.removeAttribute("data-seen"); continue; }
+      var seen=+im.getAttribute("data-seen")||0;
+      if(!seen){ im.setAttribute("data-seen",now); continue; }
+      if(now-seen>1500){ var s=im.getAttribute("src"); if(!s) continue; im.setAttribute("data-kicked","1"); im.setAttribute("loading","eager"); im.removeAttribute("src"); im.setAttribute("src",s); }
+    }
+  }
+  setInterval(stuck,800);
   function later(){ if(!busy){ busy=true; (window.requestAnimationFrame||setTimeout)(fix,60); } }
   if(window.MutationObserver) new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true});
   window.addEventListener("resize",later); window.addEventListener("orientationchange",later);
