@@ -1514,8 +1514,8 @@ const SETTINGS = {
 const CATEGORIES = {
   all:         { icon:"grid",       color: "#2fd182", en: "Store",       ckb: "فرۆشگا",     ar: "المتجر",
                  tag:{ en:"Everything in one place", ckb:"هەموو شتێک لە یەک شوێن", ar:"كل شيء في مكان واحد" } },
-  fortnite:    { icon:"crown",      color: "#9d4dff", en: "Fortnite",    ckb: "فۆرتنایت",   ar: "فورتنايت",
-                 tag:{ en:"V-Bucks gifts and Fortnite Crew", ckb:"دیاری V-Bucks و فۆرتنایت کرو", ar:"هدايا في-باكس وفورتنايت كرو" } },
+  fortnite:    { icon:"crown",      color: "#9d4dff", en: "Game Currency & DLC", ckb: "پارە و DLCی یارییەکان", ar: "عملات الألعاب وDLC",
+                 tag:{ en:"V-Bucks, PUBG UC, Fortnite Crew and more", ckb:"V-Bucks، UCی پەبجی، فۆرتنایت کرو و زیاتر", ar:"في-باكس وشدات ببجي وفورتنايت كرو والمزيد" } },
   gamepass:    { icon:"controller", color: "#52b043", en: "Game Pass (Xbox & PC)", ckb: "گەیم پاس (ئێکس بۆکس و PC)", ar: "جيم باس (إكس بوكس وPC)",
                  tag:{ en:"Ultimate, Premium, Essential and PC", ckb:"ئەڵتیمەیت، پریمیەم، ئێسێنشاڵ و PC", ar:"ألتيميت، بريميوم، إسينشال وPC" } },
   xbox:        { icon:"controller", color: "#107c10", en: "Xbox Games",  ckb: "یارییەکانی ئێکس بۆکس", ar: "ألعاب إكس بوكس",
@@ -1526,14 +1526,18 @@ const CATEGORIES = {
                  tag:{ en:"ChatGPT, Claude, Gemini, Spotify and more", ckb:"ChatGPT، Claude، جێمینای، سپۆتیفای و زیاتر", ar:"ChatGPT وClaude وجيميني وسبوتيفاي والمزيد" } },
   vpn:         { icon:"shield",     color: "#3b82f6", en: "VPN Subscriptions", ckb: "بەشداریکردنی VPN", ar: "اشتراكات VPN", isNew:true,
                  tag:{ en:"Surfshark, ExpressVPN and NordVPN", ckb:"سێرفشارک، ئێکسپرێس VPN و نۆرد VPN", ar:"سيرفشارك وإكسبريس VPN ونورد VPN" } },
-  pc:          { icon:"monitor",    color: "#66c0f4", en: "PC",          ckb: "کۆمپیوتەر",  ar: "كمبيوتر",
-                 tag:{ en:"PC games", ckb:"یارییەکانی کۆمپیوتەر", ar:"ألعاب الكمبيوتر" } },   // hidden until it has products
+  pc:          { icon:"monitor",    color: "#66c0f4", en: "PC Games",    ckb: "یارییەکانی PC",  ar: "ألعاب PC",
+                 tag:{ en:"Steam games on a new account that becomes yours", ckb:"یارییەکانی Steam لەسەر ئەکاونتێکی نوێ کە دەبێتە هی خۆت", ar:"ألعاب Steam على حساب جديد يصبح ملكك" } },   // hidden until it has products
   mobile:      { icon:"phone",      color: "#f2a900", en: "Mobile",      ckb: "مۆبایل",     ar: "موبايل",
                  tag:{ en:"PUBG, Free Fire and more", ckb:"پەبجی، فری فایەر و زیاتر", ar:"ببجي وفري فاير والمزيد" } },
   gift:        { icon:"gift",       color: "#a66bff", en: "Gift cards",  ckb: "کارتی دیاری", ar: "بطاقات الهدايا",
                  tag:{ en:"iTunes and Xbox gift cards", ckb:"کارتی دیاری iTunes و ئێکس بۆکس", ar:"بطاقات هدايا iTunes وإكس بوكس" } },
 };
 
+/* Delivery text for Steam PC games (new account, the customer changes password + email to their own) */
+const STEAM_DESC = { en:"We give you a new Steam account with the game. Change the password and the email to your own, and it works without any problem.",
+                     ckb:"ئەکاونتێکی نوێی Steam ـت پێدەدەین کە یارییەکەی تێدایە. وشەی نهێنی و ئیمەیڵەکەی بگۆڕە بۆ هی خۆت، و بەبێ هیچ کێشەیەک کار دەکات.",
+                     ar:"نعطيك حساب Steam جديداً فيه اللعبة. غيّر كلمة المرور والبريد الإلكتروني إلى بياناتك، وسيعمل دون أي مشكلة." };
 /* Re-usable option labels */
 const GIFT = { en: "Gift via friendship (2 days)", ckb: "دیاری لە ڕێگەی هاوڕێیەتی (٢ ڕۆژ)", ar: "هدية عبر الصداقة (يومان)" };
 const M1  = { en: "1 Month",   ckb: "١ مانگ",  ar: "شهر واحد" };
@@ -2086,7 +2090,7 @@ const PRODUCTS = [
     desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
     options:[ {label:{ en:"For your personal account", ckb:"بۆ ئەکاونتی تایبەتی خۆت", ar:"لحسابك الشخصي" }, price:23000} ] },
 
-  { imgFix:3, id:"pubg-uc", cat:"mobile", platform:"MOBILE", art:"pubg", icon:"coin", label:"PUBG UC", sold:1500,
+  { imgFix:3, id:"pubg-uc", cat:"fortnite", platform:"MOBILE", art:"pubg", icon:"coin", label:"PUBG UC", sold:1500,
     image:"pubg-uc.jpg", bg:"#000000",
     name:{ en:"PUBG Mobile UC", ckb:"UCی پەبجی مۆبایل", ar:"شدات ببجي موبايل" },
     desc:{ en:"Sent straight to your player ID. No password needed.", ckb:"ڕاستەوخۆ دەنێردرێت بۆ ئایدی پەبجیەکەت. پێویستی بە وشەی نهێنی نییە.", ar:"تُشحن مباشرة على معرّف اللاعب. لا حاجة لكلمة المرور." },
@@ -2537,6 +2541,15 @@ const Catalog = (() => {
       if(x && s) x.name = copy(s.name);
     }
     if((cat.fixes || 0) < 15) cat.fixes = 15;
+    /* One-time (Dec 14): Fortnite section becomes "Game Currency & DLC", PUBG UC moves there; PC section renamed */
+    if((cat.fixes || 0) < 16){
+      ["fortnite","pc"].forEach(k => {
+        const x = cat.categories.find(q => q.key === k), s = ORIGINAL.categories.find(q => q.key === k);
+        if(x && s){ x.en = s.en; x.ckb = s.ckb; x.ar = s.ar; x.tag = copy(s.tag); }
+      });
+      const uc = cat.products.find(q => q.id === "pubg-uc"); if(uc) uc.cat = "fortnite";
+    }
+    if((cat.fixes || 0) < 16) cat.fixes = 16;
     return cat;
   }
   function apply(cat, images = {}){

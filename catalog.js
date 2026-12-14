@@ -130,6 +130,15 @@ const Catalog = (() => {
       if(x && s) x.name = copy(s.name);
     }
     if((cat.fixes || 0) < 15) cat.fixes = 15;
+    /* One-time (Dec 14): Fortnite section becomes "Game Currency & DLC", PUBG UC moves there; PC section renamed */
+    if((cat.fixes || 0) < 16){
+      ["fortnite","pc"].forEach(k => {
+        const x = cat.categories.find(q => q.key === k), s = ORIGINAL.categories.find(q => q.key === k);
+        if(x && s){ x.en = s.en; x.ckb = s.ckb; x.ar = s.ar; x.tag = copy(s.tag); }
+      });
+      const uc = cat.products.find(q => q.id === "pubg-uc"); if(uc) uc.cat = "fortnite";
+    }
+    if((cat.fixes || 0) < 16) cat.fixes = 16;
     return cat;
   }
   function apply(cat, images = {}){
