@@ -643,6 +643,17 @@ const PRODUCTS = [
     desc:{ en:"Sent to your user ID and zone ID.", ckb:"دەنێردرێت بۆ ئایدی و زۆن ئایدیەکەت.", ar:"تُشحن على المعرّف ورقم السيرفر." },
     options:[ {label:"86 💎", price:2500}, {label:"172 💎", price:5000}, {label:"257 💎", price:7500} ] },
 
+  /* ---- Laptop & PC games (Steam accounts) ---- */
+  { isNew:true, id:"ets2", cat:"pc", platform:"STEAM", art:"steam", icon:"monitor", label:"EURO TRUCK SIMULATOR 2", sold:120,
+    image:"euro-truck-simulator-2.jpg", bg:"#0b0b0f",
+    name:{ en:"Euro Truck Simulator 2", ckb:"ئیرۆ تراک سیمولەیتەر 2", ar:"Euro Truck Simulator 2" },
+    desc:STEAM_DESC,
+    options:[ {label:{ en:"New Steam account with the game", ckb:"ئەکاونتی نوێی Steam لەگەڵ یارییەکە", ar:"حساب Steam جديد مع اللعبة" }, price:7000} ] },
+  { isNew:true, id:"beamng", cat:"pc", platform:"STEAM", art:"steam", icon:"monitor", label:"BEAMNG.DRIVE", sold:110,
+    image:"beamng-drive.jpg", bg:"#0b0b0f",
+    name:{ en:"BeamNG.drive", ckb:"بیم ئێن جی درایڤ", ar:"BeamNG.drive" },
+    desc:STEAM_DESC,
+    options:[ {label:{ en:"New Steam account with the game", ckb:"ئەکاونتی نوێی Steam لەگەڵ یارییەکە", ar:"حساب Steam جديد مع اللعبة" }, price:13000} ] },
   { imgFix:3, id:"xbox-card", cat:"gift", platform:"XBOX", art:"xbox", icon:"gift", label:"XBOX CARD", sold:380,
     image:"xbox-card.jpg", bg:"#107c10",
     name:{ en:"Xbox Gift Card", ckb:"کارتی دیاری ئێکس بۆکس", ar:"بطاقة هدايا إكس بوكس" },

@@ -1132,6 +1132,13 @@ body{background:#000}
 /* Logo with a white ring (header, menu, footer) */
 .brand img{clip-path:none;border-radius:50%;box-shadow:0 0 14px rgba(34,197,94,.35)}
 
+/* Laptop & PC games: a blue light runs around each card (Steam blue), on phones too */
+@keyframes pcSpin{to{--ang:360deg}}
+.card[data-cat="pc"]::before{top:0;right:0;bottom:0;left:0;padding:2.5px;z-index:3;
+  background:conic-gradient(from var(--ang,0deg), transparent 0deg, transparent 200deg, #0b5cff 260deg, #1a9fff 310deg, #8fd8ff 350deg, transparent 360deg);
+  animation:pcSpin 3s linear infinite !important;opacity:1 !important}
+.card[data-cat="pc"]{border-color:rgba(26,159,255,.25);box-shadow:0 0 22px rgba(26,159,255,.18)}
+@media (prefers-reduced-motion:reduce){ .card[data-cat="pc"]::before{animation:none !important;background:linear-gradient(#1a9fff,#1a9fff)} }
 /* 3-in-1 offer: its own three-colour light (Netflix red, Prime blue, Disney+ teal), moving on phones too */
 @keyframes trioSpin{to{--ang:360deg}}
 .card[data-open="bundle-streaming"]::before,
@@ -2123,6 +2130,17 @@ const PRODUCTS = [
     desc:{ en:"Sent to your user ID and zone ID.", ckb:"دەنێردرێت بۆ ئایدی و زۆن ئایدیەکەت.", ar:"تُشحن على المعرّف ورقم السيرفر." },
     options:[ {label:"86 💎", price:2500}, {label:"172 💎", price:5000}, {label:"257 💎", price:7500} ] },
 
+  /* ---- Laptop & PC games (Steam accounts) ---- */
+  { isNew:true, id:"ets2", cat:"pc", platform:"STEAM", art:"steam", icon:"monitor", label:"EURO TRUCK SIMULATOR 2", sold:120,
+    image:"euro-truck-simulator-2.jpg", bg:"#0b0b0f",
+    name:{ en:"Euro Truck Simulator 2", ckb:"ئیرۆ تراک سیمولەیتەر 2", ar:"Euro Truck Simulator 2" },
+    desc:STEAM_DESC,
+    options:[ {label:{ en:"New Steam account with the game", ckb:"ئەکاونتی نوێی Steam لەگەڵ یارییەکە", ar:"حساب Steam جديد مع اللعبة" }, price:7000} ] },
+  { isNew:true, id:"beamng", cat:"pc", platform:"STEAM", art:"steam", icon:"monitor", label:"BEAMNG.DRIVE", sold:110,
+    image:"beamng-drive.jpg", bg:"#0b0b0f",
+    name:{ en:"BeamNG.drive", ckb:"بیم ئێن جی درایڤ", ar:"BeamNG.drive" },
+    desc:STEAM_DESC,
+    options:[ {label:{ en:"New Steam account with the game", ckb:"ئەکاونتی نوێی Steam لەگەڵ یارییەکە", ar:"حساب Steam جديد مع اللعبة" }, price:13000} ] },
   { imgFix:3, id:"xbox-card", cat:"gift", platform:"XBOX", art:"xbox", icon:"gift", label:"XBOX CARD", sold:380,
     image:"xbox-card.jpg", bg:"#107c10",
     name:{ en:"Xbox Gift Card", ckb:"کارتی دیاری ئێکس بۆکس", ar:"بطاقة هدايا إكس بوكس" },
@@ -2997,7 +3015,7 @@ const FX = {
   "pubg-uc":["embers","#f2b300"], "xbox-card":["pulse","#21c21c"], apple:["confetti","#c56cff"],
 };
 const FX_CAT = { fortnite:["coins","#a366ff"], movies:["sparkle","#ff4d5e"], gamepass:["pulse","#21c21c"], xbox:["embers","#ff7a1a"],
-  ai:["sparkle","#2fd182"], vpn:["scan","#3b82f6"], mobile:["embers","#f2b300"], gift:["confetti","#2fd182"], pc:["pulse","#2fd182"] };
+  ai:["sparkle","#2fd182"], vpn:["scan","#3b82f6"], mobile:["embers","#f2b300"], gift:["confetti","#2fd182"], pc:["pulse","#1a9fff"] };
 function fxOf(p){ return FX[p.id] || FX_CAT[p.cat] || ["sparkle","#2fd182"]; }
 function fxHTML(p){
   const [type] = fxOf(p), r = (a,b) => (a + Math.random() * (b - a)).toFixed(2);
