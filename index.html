@@ -3566,6 +3566,25 @@ setLanguage(store.get("lang") || SETTINGS.defaultLanguage);
 setTheme(catalogCat);
 startSlider();
 tick(); setInterval(tick, 1000);
+/* Visitor counter: one "visit" per browser per day (Baghdad time) + every page view, with the visitor's country from Cloudflare */
+(async function trackVisit(){
+  try {
+    if(!ReviewStore.live || navigator.webdriver) return;
+    if(/bot|crawl|spider|slurp|facebookexternalhit|facebot|preview|lighthouse|headless/i.test(navigator.userAgent)) return;
+    const day = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Baghdad"}).format(new Date()).replace(/-/g,"");
+    let first = false;
+    try { const k = "seen_" + day; first = !localStorage.getItem(k); localStorage.setItem(k, "1"); } catch(e){}
+    let cc = "";
+    if(first){
+      try { const r = await fetch("/cdn-cgi/trace", {cache:"no-store"}); const m = (await r.text()).match(/^loc=([A-Z]{2})$/m); if(m) cc = m[1]; } catch(e){}
+    }
+    await ReviewStore.init();
+    const inc = firebase.firestore.FieldValue.increment(1);
+    const data = { views: inc };
+    if(first){ data.unique = inc; if(cc) data.c = { [cc]: inc }; }
+    await firebase.firestore().collection("stats").doc("d" + day).set(data, { merge: true });
+  } catch(e){ /* never disturb the shopper */ }
+})();
 ReviewStore.init().then(() => ReviewStore.list()).then(l => { rvList = l; renderReviewSummary(); })
   .catch(err => console.error("Reviews:", err));
 FnShop.start();

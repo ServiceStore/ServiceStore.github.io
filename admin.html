@@ -49,6 +49,18 @@ input[dir=rtl],textarea[dir=rtl]{font-family:"Noto Kufi Arabic",sans-serif}
 .save-bar .status{flex:1;font-size:.85rem;color:var(--muted)}
 .hint{font-size:.8rem;color:var(--muted);margin-top:4px}
 .msg{margin-top:10px;font-size:.9rem;color:#ffb3bb;min-height:1em}
+.vgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+@media(min-width:700px){.vgrid{grid-template-columns:repeat(4,1fr)}}
+.vbox{background:var(--panel);border:1px solid var(--line-2);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.vbox span{font-size:.75rem;color:var(--muted)} .vbox b{font-size:1.9rem;color:var(--green-2);line-height:1.1} .vbox small{font-size:.75rem;color:var(--muted)}
+.vh{font-size:.95rem;margin:0 0 12px}
+.vbars{display:flex;align-items:flex-end;gap:3px;height:160px;direction:ltr}
+.vbar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:0}
+.vbar i{display:block;width:100%;background:linear-gradient(180deg,#2fd182,#15803d);border-radius:4px 4px 0 0;min-height:2px}
+.vbar em{font-style:normal;font-size:.55rem;color:var(--muted)} .vbar.today i{background:linear-gradient(180deg,#ffd76a,#d4a017)}
+.vc{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:.88rem} .vc .nm{width:150px;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vc .tr{flex:1;height:10px;background:var(--bg-2);border-radius:6px;overflow:hidden} .vc .tr i{display:block;height:100%;background:#2fd182}
+.vc .n{width:46px;text-align:right;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -78,10 +90,22 @@ input[dir=rtl],textarea[dir=rtl]{font-family:"Noto Kufi Arabic",sans-serif}
 
   <!-- MAIN -->
   <div id="main" hidden>
-    <div class="tabs"><button data-tab="products" class="on">Products · بەرهەمەکان</button><button data-tab="sections">Sections · بەشەکان</button></div>
+    <div class="tabs"><button data-tab="products" class="on">Products · بەرهەمەکان</button><button data-tab="sections">Sections · بەشەکان</button><button data-tab="visitors">Visitors · سەردانکەران</button></div>
     <div id="tab-products">
       <div class="bar"><select id="filter"></select><button class="btn small" id="add-product">+ Add product</button></div>
       <div id="plist"></div>
+    </div>
+    <div id="tab-visitors" hidden>
+      <div class="vgrid">
+        <div class="vbox"><span>Today · ئەمڕۆ</span><b id="v-today">–</b><small id="v-today-v"></small></div>
+        <div class="vbox"><span>Yesterday · دوێنێ</span><b id="v-yest">–</b><small id="v-yest-v"></small></div>
+        <div class="vbox"><span>Last 7 days · ٧ ڕۆژ</span><b id="v-7">–</b><small id="v-7-v"></small></div>
+        <div class="vbox"><span>Last 30 days · ٣٠ ڕۆژ</span><b id="v-30">–</b><small id="v-30-v"></small></div>
+      </div>
+      <div class="panel"><h3 class="vh">People per day · کەس لە ڕۆژێکدا (30 days)</h3><div class="vbars" id="v-bars"></div></div>
+      <div class="panel"><h3 class="vh">Countries · وڵاتەکان (30 days)</h3><div id="v-countries"></div></div>
+      <p class="hint" id="v-note">"People" = different visitors that day (each phone or computer counted once a day). "Views" = every time the site was opened. Days follow Baghdad time.</p>
+      <button class="btn small ghost" id="v-refresh">Refresh</button>
     </div>
     <div id="tab-sections" hidden>
       <div class="bar"><button class="btn small" id="add-section">+ Add section</button></div>

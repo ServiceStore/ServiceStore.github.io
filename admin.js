@@ -140,7 +140,46 @@ $("#filter").onchange = e => { filter = e.target.value; renderLists(); };
 $$(".tabs button").forEach(b => b.onclick = () => {
   $$(".tabs button").forEach(x => x.classList.toggle("on", x === b));
   $("#tab-products").hidden = b.dataset.tab !== "products"; $("#tab-sections").hidden = b.dataset.tab !== "sections";
+  $("#tab-visitors").hidden = b.dataset.tab !== "visitors";
+  if(b.dataset.tab === "visitors") loadVisitors();
 });
+
+/* ---------- visitors (stats/dYYYYMMDD in Firestore, written by the shop page) ---------- */
+function bagDay(offset){
+  const d = new Date(Date.now() - offset * 86400000);
+  return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Baghdad"}).format(d).replace(/-/g,"");
+}
+const fmtN = n => Number(n || 0).toLocaleString("en-US");
+async function loadVisitors(){
+  if(!ReviewStore.live){ $("#v-note").textContent = "Visitor numbers are only available on your real website (servicestors.com/admin.html)."; return; }
+  $("#v-bars").innerHTML = '<span class="hint">Loading…</span>';
+  try {
+    await ReviewStore.init();
+    const db = firebase.firestore();
+    const days = Array.from({length:30}, (_, i) => bagDay(29 - i));
+    const snaps = await Promise.all(days.map(d => db.collection("stats").doc("d" + d).get()));
+    const rows = snaps.map((s, i) => ({ day: days[i], ...(s.exists ? s.data() : {}) }));
+    const sum = (arr, k) => arr.reduce((t, r) => t + (r[k] || 0), 0);
+    const today = rows[29], yest = rows[28];
+    $("#v-today").textContent = fmtN(today.unique); $("#v-today-v").textContent = fmtN(today.views) + " views";
+    $("#v-yest").textContent = fmtN(yest.unique);   $("#v-yest-v").textContent = fmtN(yest.views) + " views";
+    $("#v-7").textContent = fmtN(sum(rows.slice(-7), "unique")); $("#v-7-v").textContent = fmtN(sum(rows.slice(-7), "views")) + " views";
+    $("#v-30").textContent = fmtN(sum(rows, "unique")); $("#v-30-v").textContent = fmtN(sum(rows, "views")) + " views";
+    const max = Math.max(1, ...rows.map(r => r.unique || 0));
+    $("#v-bars").innerHTML = rows.map((r, i) => `<div class="vbar${i === 29 ? " today" : ""}" title="${r.day.slice(6)}/${r.day.slice(4,6)}: ${fmtN(r.unique)} people, ${fmtN(r.views)} views">
+      <em>${r.unique ? fmtN(r.unique) : ""}</em><i style="height:${Math.round((r.unique || 0) / max * 100)}%"></i><em>${i % 3 === 2 || i === 29 ? r.day.slice(6) : ""}</em></div>`).join("");
+    const cc = {}; rows.forEach(r => Object.entries(r.c || {}).forEach(([k, v]) => cc[k] = (cc[k] || 0) + v));
+    const list = Object.entries(cc).sort((a, b) => b[1] - a[1]).slice(0, 15);
+    const total = list.reduce((t, x) => t + x[1], 0) || 1;
+    let names; try { names = new Intl.DisplayNames(["en"], {type:"region"}); } catch(e){}
+    const flag = c => c.replace(/./g, ch => String.fromCodePoint(127397 + ch.charCodeAt(0)));
+    $("#v-countries").innerHTML = list.length ? list.map(([c, n]) => `<div class="vc"><span class="nm">${flag(c)} ${esc(names ? names.of(c) : c)}</span><span class="tr"><i style="width:${Math.round(n / total * 100)}%"></i></span><span class="n">${fmtN(n)}</span></div>`).join("")
+      : '<span class="hint">No country data yet. It appears after new visitors open the site.</span>';
+  } catch(e){
+    $("#v-bars").innerHTML = '<span class="hint">Could not load visitors: ' + esc(e.message || e) + ' (check the Firestore rules for "stats").</span>';
+  }
+}
+$("#v-refresh").onclick = loadVisitors;
 
 /* ---------- product editor ---------- */
 function openProduct(p){
