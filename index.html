@@ -1187,6 +1187,8 @@ html.lite *{backdrop-filter:none!important;-webkit-backdrop-filter:none!importan
 html.lite header{background:rgba(9,9,11,.97)}
 html.lite .aur,html.lite .ch-scene *,html.lite .page-glow,html.lite .sky *{animation:none!important}
 html.lite .card,html.lite .card:hover{transform:none!important;transition:none!important}
+.card .art.art-fixed::after{display:none}
+.card .art.art-fixed{padding-top:0}
 </style>
 </head>
 <body>
@@ -2889,8 +2891,8 @@ const spotOpt = {};       // selected option per spotlight product
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
-const T = key => TEXT[lang][key] ?? key;
-const L = v => (typeof v === "object" && v !== null) ? (v[lang] ?? v.en) : v;
+const T = key => (TEXT[lang][key] != null ? TEXT[lang][key] : key);
+const L = v => (typeof v === "object" && v !== null) ? (v[lang] != null ? v[lang] : v.en) : v;
 /* Price formatting with currency conversion (rates in data.js) */
 function fmt(iqd){
   if(currency === "IQD") return { num: iqd.toLocaleString("en-US"), unit: T("currency") };
@@ -2929,10 +2931,10 @@ window.artFail = img => {
 };
 function artHTML(p, extra = ""){
   if(p.image && (p.wide || /steamstatic\.com|s-microsoft\.com/.test(p.image))) return `<div class="art art-img art-wide ${extra}" style="--art:${p.bg || "#0b0b0f"}">
-    <img class="fgimg" src="${p.image}" alt="" loading="lazy" referrerpolicy="no-referrer" data-alts="${[p.alt, ...steamAlts(p.alt || p.image)].filter(Boolean).join("|")}" onerror="artFail(this)">
+    <img class="fgimg" src="${p.image}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-alts="${[p.alt, ...steamAlts(p.alt || p.image)].filter(Boolean).join("|")}" onerror="artFail(this)">
     <span class="art-label">${p.label}</span><span class="art-shine"></span></div>`;
   if(p.image) return `<div class="art art-img ${extra}" style="--art:${p.bg}">
-    <img src="${p.image}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="art-shine"></span></div>`;
+    <img src="${p.image}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="art-shine"></span></div>`;
   return `<div class="art ${extra}" style="--art:${ART[p.art] || ART.steam}">
     ${ic(p.icon)}<span class="art-label">${p.label}</span>
     ${p.photo ? `<img class="photo" src="${p.photo}" alt="" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()">` : ""}<span class="art-shine"></span></div>`;
@@ -3150,7 +3152,7 @@ const heroItems = () => SETTINGS.heroProducts.map(byId).filter(Boolean);
 function renderSpot(){
   const items = heroItems(); if(!items.length){ $("#spot").innerHTML = ""; return; }
   const p = items[slideIndex];
-  const oi = spotOpt[p.id] ?? 0, o = p.options[oi];
+  const oi = spotOpt[p.id] != null ? spotOpt[p.id] : 0, o = p.options[oi];
   $("#spot").innerHTML = `
     <div class="spot-head">
       <h2>${ic("flame")}${T("spotlight")}</h2>
@@ -3509,7 +3511,7 @@ document.addEventListener("click", e => {
   if(d.sopt){ spotOpt[heroItems()[slideIndex].id] = +d.sopt; renderSpot(); return startSlider(); }
   if(t.id === "spot-add" || t.id === "spot-buy"){
     const p = heroItems()[slideIndex];
-    addToCart(p.id, spotOpt[p.id] ?? 0, 1);
+    addToCart(p.id, spotOpt[p.id] != null ? spotOpt[p.id] : 0, 1);
     return t.id === "spot-buy" ? show("#drawer") : toast(T("added"));
   }
   if(d.cur){ currency = d.cur; store.set("cur", currency); return renderAll(); }
@@ -3606,6 +3608,34 @@ Catalog.load().then(changed => {
   const scan = () => document.querySelectorAll(".card[data-open]").forEach(el => io.observe(el));
   new MutationObserver(scan).observe(document.body, { childList:true, subtree:true });
   scan();
+})();
+</script>
+<script>
+/* Safety net for older or unusual phone browsers: if a product picture's box has collapsed
+   (picture invisible), give it a fixed height in pixels from its width. Runs only where needed. */
+(function(){
+  var busy=false;
+  function ratio(a){
+    if(a.className.indexOf("art-wide")>-1) return 0.5625;
+    var c=a.parentNode; while(c && !(c.classList && c.classList.contains("card"))) c=c.parentNode;
+    if(c && c.getAttribute("data-cat")==="xbox") return 0.5625;
+    return a.className.indexOf("art-img")>-1 ? 1 : 0.75;
+  }
+  function fix(){
+    busy=false;
+    var arts=document.querySelectorAll(".card .art");
+    for(var i=0;i<arts.length;i++){
+      var a=arts[i], w=a.offsetWidth; if(!w) continue;
+      var want=Math.round(w*ratio(a));
+      if(a.getAttribute("data-fixh")) { if(Math.abs(a.offsetHeight-want)>2) a.style.setProperty("height",want+"px","important"); continue; }
+      if(a.offsetHeight < want*0.6){ a.style.setProperty("height",want+"px","important"); a.setAttribute("data-fixh","1"); a.className+=" art-fixed"; }
+    }
+  }
+  function later(){ if(!busy){ busy=true; (window.requestAnimationFrame||setTimeout)(fix,60); } }
+  if(window.MutationObserver) new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true});
+  window.addEventListener("resize",later); window.addEventListener("orientationchange",later);
+  window.addEventListener("load",later); document.addEventListener("DOMContentLoaded",later);
+  setTimeout(later,800); setTimeout(later,2500);
 })();
 </script>
 </body>
