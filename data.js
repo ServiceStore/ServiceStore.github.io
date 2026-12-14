@@ -51,7 +51,7 @@ const SETTINGS = {
 const CATEGORIES = {
   all:         { icon:"grid",       color: "#2fd182", en: "Store",       ckb: "فرۆشگا",     ar: "المتجر",
                  tag:{ en:"Everything in one place", ckb:"هەموو شتێک لە یەک شوێن", ar:"كل شيء في مكان واحد" } },
-  fortnite:    { icon:"crown",      color: "#9d4dff", en: "Game Currency & DLC", ckb: "پارە و DLCی یارییەکان", ar: "عملات الألعاب وDLC",
+  fortnite:    { icon:"coins",      color: "#9d4dff", en: "Game Currency & DLC", ckb: "پارە و DLCی یارییەکان", ar: "عملات الألعاب وDLC",
                  tag:{ en:"V-Bucks, PUBG UC, Fortnite Crew and more", ckb:"V-Bucks، UCی پەبجی، فۆرتنایت کرو و زیاتر", ar:"في-باكس وشدات ببجي وفورتنايت كرو والمزيد" } },
   gamepass:    { icon:"controller", color: "#52b043", en: "Game Pass (Xbox & PC)", ckb: "گەیم پاس (ئێکس بۆکس و PC)", ar: "جيم باس (إكس بوكس وPC)",
                  tag:{ en:"Ultimate, Premium, Essential and PC", ckb:"ئەڵتیمەیت، پریمیەم، ئێسێنشاڵ و PC", ar:"ألتيميت، بريميوم، إسينشال وPC" } },
@@ -63,11 +63,11 @@ const CATEGORIES = {
                  tag:{ en:"ChatGPT, Claude, Gemini, Spotify and more", ckb:"ChatGPT، Claude، جێمینای، سپۆتیفای و زیاتر", ar:"ChatGPT وClaude وجيميني وسبوتيفاي والمزيد" } },
   vpn:         { icon:"shield",     color: "#3b82f6", en: "VPN Subscriptions", ckb: "بەشداریکردنی VPN", ar: "اشتراكات VPN", isNew:true,
                  tag:{ en:"Surfshark, ExpressVPN and NordVPN", ckb:"سێرفشارک، ئێکسپرێس VPN و نۆرد VPN", ar:"سيرفشارك وإكسبريس VPN ونورد VPN" } },
-  pc:          { icon:"monitor",    color: "#66c0f4", en: "PC Games",    ckb: "یارییەکانی PC",  ar: "ألعاب PC",
+  pc:          { icon:"monitor",    color: "#66c0f4", en: "Laptop & PC Games", ckb: "یارییەکانی لاپتۆپ و کۆمپیوتەر", ar: "ألعاب اللابتوب والكمبيوتر",
                  tag:{ en:"Steam games on a new account that becomes yours", ckb:"یارییەکانی Steam لەسەر ئەکاونتێکی نوێ کە دەبێتە هی خۆت", ar:"ألعاب Steam على حساب جديد يصبح ملكك" } },   // hidden until it has products
   mobile:      { icon:"phone",      color: "#f2a900", en: "Mobile",      ckb: "مۆبایل",     ar: "موبايل",
                  tag:{ en:"PUBG, Free Fire and more", ckb:"پەبجی، فری فایەر و زیاتر", ar:"ببجي وفري فاير والمزيد" } },
-  gift:        { icon:"gift",       color: "#a66bff", en: "Gift cards",  ckb: "کارتی دیاری", ar: "بطاقات الهدايا",
+  gift:        { icon:"gift",       color: "#a66bff", en: "Gift Cards",  ckb: "گیفت کارت", ar: "بطاقات الهدايا",
                  tag:{ en:"iTunes and Xbox gift cards", ckb:"کارتی دیاری iTunes و ئێکس بۆکس", ar:"بطاقات هدايا iTunes وإكس بوكس" } },
 };
 

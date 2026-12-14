@@ -1194,6 +1194,10 @@ html.lite .card,html.lite .card:hover{transform:none!important;transition:none!i
 .card{align-items:stretch !important}
 .card > .art,.card > .card-body,.card > .sspv{width:100%;align-self:stretch}
 .mq-item{align-items:stretch}
+.soon-card{min-height:260px;align-items:center !important;justify-content:center;text-align:center;gap:14px;cursor:default;border-style:dashed}
+.soon-card .soon-ic{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:rgba(102,192,244,.12);color:#66c0f4}
+.soon-card .soon-ic svg{width:32px;height:32px}
+.soon-card b{font-size:.95rem;line-height:1.6;padding:0 10px}
 </style>
 </head>
 <body>
@@ -1514,7 +1518,7 @@ const SETTINGS = {
 const CATEGORIES = {
   all:         { icon:"grid",       color: "#2fd182", en: "Store",       ckb: "فرۆشگا",     ar: "المتجر",
                  tag:{ en:"Everything in one place", ckb:"هەموو شتێک لە یەک شوێن", ar:"كل شيء في مكان واحد" } },
-  fortnite:    { icon:"crown",      color: "#9d4dff", en: "Game Currency & DLC", ckb: "پارە و DLCی یارییەکان", ar: "عملات الألعاب وDLC",
+  fortnite:    { icon:"coins",      color: "#9d4dff", en: "Game Currency & DLC", ckb: "پارە و DLCی یارییەکان", ar: "عملات الألعاب وDLC",
                  tag:{ en:"V-Bucks, PUBG UC, Fortnite Crew and more", ckb:"V-Bucks، UCی پەبجی، فۆرتنایت کرو و زیاتر", ar:"في-باكس وشدات ببجي وفورتنايت كرو والمزيد" } },
   gamepass:    { icon:"controller", color: "#52b043", en: "Game Pass (Xbox & PC)", ckb: "گەیم پاس (ئێکس بۆکس و PC)", ar: "جيم باس (إكس بوكس وPC)",
                  tag:{ en:"Ultimate, Premium, Essential and PC", ckb:"ئەڵتیمەیت، پریمیەم، ئێسێنشاڵ و PC", ar:"ألتيميت، بريميوم، إسينشال وPC" } },
@@ -1526,11 +1530,11 @@ const CATEGORIES = {
                  tag:{ en:"ChatGPT, Claude, Gemini, Spotify and more", ckb:"ChatGPT، Claude، جێمینای، سپۆتیفای و زیاتر", ar:"ChatGPT وClaude وجيميني وسبوتيفاي والمزيد" } },
   vpn:         { icon:"shield",     color: "#3b82f6", en: "VPN Subscriptions", ckb: "بەشداریکردنی VPN", ar: "اشتراكات VPN", isNew:true,
                  tag:{ en:"Surfshark, ExpressVPN and NordVPN", ckb:"سێرفشارک، ئێکسپرێس VPN و نۆرد VPN", ar:"سيرفشارك وإكسبريس VPN ونورد VPN" } },
-  pc:          { icon:"monitor",    color: "#66c0f4", en: "PC Games",    ckb: "یارییەکانی PC",  ar: "ألعاب PC",
+  pc:          { icon:"monitor",    color: "#66c0f4", en: "Laptop & PC Games", ckb: "یارییەکانی لاپتۆپ و کۆمپیوتەر", ar: "ألعاب اللابتوب والكمبيوتر",
                  tag:{ en:"Steam games on a new account that becomes yours", ckb:"یارییەکانی Steam لەسەر ئەکاونتێکی نوێ کە دەبێتە هی خۆت", ar:"ألعاب Steam على حساب جديد يصبح ملكك" } },   // hidden until it has products
   mobile:      { icon:"phone",      color: "#f2a900", en: "Mobile",      ckb: "مۆبایل",     ar: "موبايل",
                  tag:{ en:"PUBG, Free Fire and more", ckb:"پەبجی، فری فایەر و زیاتر", ar:"ببجي وفري فاير والمزيد" } },
-  gift:        { icon:"gift",       color: "#a66bff", en: "Gift cards",  ckb: "کارتی دیاری", ar: "بطاقات الهدايا",
+  gift:        { icon:"gift",       color: "#a66bff", en: "Gift Cards",  ckb: "گیفت کارت", ar: "بطاقات الهدايا",
                  tag:{ en:"iTunes and Xbox gift cards", ckb:"کارتی دیاری iTunes و ئێکس بۆکس", ar:"بطاقات هدايا iTunes وإكس بوكس" } },
 };
 
@@ -2550,6 +2554,14 @@ const Catalog = (() => {
       const uc = cat.products.find(q => q.id === "pubg-uc"); if(uc) uc.cat = "fortnite";
     }
     if((cat.fixes || 0) < 16) cat.fixes = 16;
+    /* One-time (Dec 14): coins icon for "Game Currency & DLC", "Gift Cards" name, "Laptop & PC Games" name */
+    if((cat.fixes || 0) < 17){
+      ["fortnite","pc","gift"].forEach(k => {
+        const x = cat.categories.find(q => q.key === k), s = ORIGINAL.categories.find(q => q.key === k);
+        if(x && s){ x.en = s.en; x.ckb = s.ckb; x.ar = s.ar; x.icon = s.icon; x.tag = copy(s.tag); }
+      });
+    }
+    if((cat.fixes || 0) < 17) cat.fixes = 17;
     return cat;
   }
   function apply(cat, images = {}){
@@ -2824,6 +2836,7 @@ const ICONS = {
   star:'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9z"/>',
   controller:'<path d="M7 8h10a4 4 0 0 1 3.9 4.8l-1 4.4a2.2 2.2 0 0 1-3.8 1L14.5 16h-5l-1.6 2.2a2.2 2.2 0 0 1-3.8-1l-1-4.4A4 4 0 0 1 7 8z"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="17" cy="13.5" r=".6"/>',
   gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12"/><path d="M12 8S10.5 3.5 8 4.5 9 8 12 8zm0 0s1.5-4.5 4-3.5S15 8 12 8z"/>',
+  coins:'<ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v4c0 1.7 2.7 3 6 3s6-1.3 6-3V7"/><path d="M3 11v4c0 1.7 2.7 3 6 3 1 0 2-.1 2.8-.4"/><ellipse cx="16.5" cy="15" rx="4.5" ry="2.3"/><path d="M12 15v3c0 1.3 2 2.3 4.5 2.3S21 19.3 21 18v-3"/>',
   coin:'<circle cx="12" cy="12" r="8"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/>',
   gem:'<path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 18 3-18"/>',
   telegram:'<path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/>',
@@ -3155,7 +3168,10 @@ function selectCat(k){
 }
 
 /* Categories that have products (an empty category is hidden until you add products to it) */
-const visibleCats = () => Object.entries(CATEGORIES).filter(([k]) => k === "all" || PRODUCTS.some(p => p.cat === k));
+const SHOW_EMPTY = ["pc"];   // sections shown even before they have products ("coming soon")
+const SOON = { en:"Steam games are coming here very soon", ckb:"بەم زووانە یارییەکانی Steam لێرە زیاد دەکرێن", ar:"ستُضاف ألعاب Steam هنا قريباً جداً" };
+const soonHTML = k => `<div class="card soon-card"><span class="soon-ic">${ic((CATEGORIES[k]||{}).icon || "monitor")}</span><b>${L(SOON)}</b></div>`;
+const visibleCats = () => Object.entries(CATEGORIES).filter(([k]) => k === "all" || SHOW_EMPTY.includes(k) || PRODUCTS.some(p => p.cat === k));
 
 /* ---------- Header: categories ---------- */
 function renderCats(){
@@ -3259,7 +3275,7 @@ const ROW_MAX = 12;
 function renderCatRows(){
   $("#cat-rows").innerHTML = visibleCats().map(([k]) => k).filter(k => k !== "all").map(k => {
     const items = PRODUCTS.filter(p => p.cat === k);
-    if(!items.length) return "";
+    if(!items.length && !SHOW_EMPTY.includes(k)) return "";
     return `<section class="reveal in" data-zone="${k}">
       <div class="container">
         <div class="sec-head">
@@ -3270,7 +3286,7 @@ function renderCatRows(){
             <button class="arrow" data-scroll="${k}" data-dir="1" aria-label="Next"><span style="display:grid;transform:${isRTL()?"scaleX(-1)":"none"}">${ic("chevron")}</span></button>
           </div>
         </div>
-        <div class="row" id="row-${k}">${items.slice(0, ROW_MAX).map(cardHTML).join("")}${items.length > ROW_MAX
+        <div class="row" id="row-${k}">${items.length ? "" : soonHTML(k)}${items.slice(0, ROW_MAX).map(cardHTML).join("")}${items.length > ROW_MAX
           ? `<a href="#store" class="card more-card" data-see="${k}"><b dir="ltr">+${items.length - ROW_MAX}</b><span>${T("see_all")}</span></a>` : ""}</div>
       </div>
     </section>`;
@@ -3285,7 +3301,7 @@ function renderCatalog(){
   if(sortMode === "popular") list.sort((a,b) => b.sold - a.sold);
   if(sortMode === "low")     list.sort((a,b) => minPrice(a) - minPrice(b));
   if(sortMode === "high")    list.sort((a,b) => minPrice(b) - minPrice(a));
-  $("#catalog").innerHTML = list.length ? list.map(cardHTML).join("") : `<div class="empty">${T("no_results")}</div>`;
+  $("#catalog").innerHTML = list.length ? list.map(cardHTML).join("") : (SHOW_EMPTY.includes(catalogCat) ? soonHTML(catalogCat) : `<div class="empty">${T("no_results")}</div>`);
 }
 
 function renderFooter(){

@@ -5,7 +5,7 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 const LANGS = [["ckb","Kurdish","rtl"],["en","English","ltr"],["ar","Arabic","rtl"]];
-const ICON_NAMES = ["controller","gift","coin","gem","crown","film","play","sparkle","monitor","phone","music","shirt","bolt","star","doc","ghost","grid"];
+const ICON_NAMES = ["controller","gift","coin","coins","gem","crown","film","play","sparkle","monitor","phone","music","shirt","bolt","star","doc","ghost","grid"];
 const T = v => (v && typeof v === "object") ? (v.ckb || v.en || v.ar || "") : (v || "");
 
 let cat = null;          // working copy { categories:[{key,...}], products:[...], hero:[...] }

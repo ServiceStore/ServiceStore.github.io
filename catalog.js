@@ -139,6 +139,14 @@ const Catalog = (() => {
       const uc = cat.products.find(q => q.id === "pubg-uc"); if(uc) uc.cat = "fortnite";
     }
     if((cat.fixes || 0) < 16) cat.fixes = 16;
+    /* One-time (Dec 14): coins icon for "Game Currency & DLC", "Gift Cards" name, "Laptop & PC Games" name */
+    if((cat.fixes || 0) < 17){
+      ["fortnite","pc","gift"].forEach(k => {
+        const x = cat.categories.find(q => q.key === k), s = ORIGINAL.categories.find(q => q.key === k);
+        if(x && s){ x.en = s.en; x.ckb = s.ckb; x.ar = s.ar; x.icon = s.icon; x.tag = copy(s.tag); }
+      });
+    }
+    if((cat.fixes || 0) < 17) cat.fixes = 17;
     return cat;
   }
   function apply(cat, images = {}){
