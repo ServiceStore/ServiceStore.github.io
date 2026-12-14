@@ -3666,7 +3666,29 @@ Catalog.load().then(changed => {
     }
   }
   setInterval(stuck,800);
-  function later(){ if(!busy){ busy=true; (window.requestAnimationFrame||setTimeout)(fix,60); } }
+  /* Third net: something outside the site (e.g. a Safari ad-blocker extension) hides the picture box completely.
+     Then show the same picture again in a new, neutral element that such blockers don't target. */
+  function rescue(){
+    var cards=document.querySelectorAll(".card[data-open]");
+    for(var i=0;i<cards.length;i++){
+      var c=cards[i], a=c.querySelector(".art"); if(!a || !c.offsetWidth) continue;
+      var pv=c.querySelector(".sspv");
+      if(a.offsetWidth){ if(pv) pv.parentNode.removeChild(pv); continue; }
+      var cs=getComputedStyle(c), w=c.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight); if(w<20) continue;
+      var r=ratio(a), hgt=Math.round(w*r);
+      if(!pv){
+        pv=document.createElement("span"); pv.className="sspv";
+        var im=a.querySelector("img"), src=im ? (im.currentSrc||im.src) : "";
+        var bg=a.style.getPropertyValue("--art") || "#111";
+        pv.style.cssText="display:block;position:relative;overflow:hidden;border-radius:14px;margin:0 0 6px;flex:none;background-color:"+bg+
+          (src ? ";background-image:url('"+src.replace(/'/g,"%27")+"');background-size:cover;background-position:center;background-repeat:no-repeat" : "");
+        if(!src){ pv.innerHTML=a.innerHTML; pv.style.display="flex"; pv.style.alignItems="center"; pv.style.justifyContent="center"; pv.style.color="#fff"; }
+        a.parentNode.insertBefore(pv,a);
+      }
+      pv.style.height=hgt+"px";
+    }
+  }
+  function later(){ if(!busy){ busy=true; (window.requestAnimationFrame||setTimeout)(function(){ fix(); rescue(); },60); } }
   if(window.MutationObserver) new MutationObserver(later).observe(document.documentElement,{childList:true,subtree:true});
   window.addEventListener("resize",later); window.addEventListener("orientationchange",later);
   window.addEventListener("load",later); document.addEventListener("DOMContentLoaded",later);
@@ -3681,6 +3703,7 @@ Catalog.load().then(changed => {
     var cards=document.querySelectorAll(".card .art"), out=[], k=0;
     out.push(navigator.userAgent.replace(/^Mozilla\/5.0 /,""));
     out.push("screen "+innerWidth+"x"+innerHeight+" dpr "+devicePixelRatio+" | lite "+document.documentElement.classList.contains("lite"));
+    out.push("rescued "+document.querySelectorAll(".sspv").length+" | art display "+(cards[0]?getComputedStyle(cards[0]).display:"-"));
     out.push("cards "+cards.length+" | fixed boxes "+document.querySelectorAll(".art-fixed").length+" | fixed imgs "+document.querySelectorAll("[data-fiximg]").length+" | kicked "+document.querySelectorAll("[data-kicked]").length);
     var supports=function(p){ try{return CSS.supports(p)}catch(e){return "?"} };
     out.push("aspect-ratio "+supports("aspect-ratio:1/1")+" | gap "+supports("gap:1px")+" | inset "+supports("inset:0"));
