@@ -4,8 +4,10 @@
 <script>
 /* Light mode for phones that can't draw heavy effects (low memory / few cores / Facebook & Instagram in-app browser / battery saver) */
 (function(){try{var n=navigator,m=n.deviceMemory,c=n.hardwareConcurrency,ua=n.userAgent||"",
- lite=(m&&m<=4)||(c&&c<=4)||(n.connection&&n.connection.saveData)||/FBAN|FBAV|FB_IAB|Instagram|wv\)/.test(ua)||
- (window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+ ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&"ontouchend" in document), android=/Android/.test(ua),
+ reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,
+ save=n.connection&&n.connection.saveData,
+ lite=reduce||save||(android&&((m&&m<=4)||(c&&c<=4)||/FB_IAB|FB4A|FBAV|Instagram|; wv\)/.test(ua)))||(!ios&&!android&&m&&m<=2);
  if(lite)document.documentElement.classList.add("lite");}catch(e){}})();
 </script>
 <meta charset="UTF-8">
