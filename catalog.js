@@ -147,6 +147,15 @@ const Catalog = (() => {
       });
     }
     if((cat.fixes || 0) < 17) cat.fixes = 17;
+    /* One-time (Dec 16): remove "share with up to 5 family members" from Gemini */
+    if((cat.fixes || 0) < 18){
+      const BAD = ["\\n• Share it with up to 5 family members", "\\n• دەتوانیت لەگەڵ ٥ کەسی خێزانەکەت هاوبەشی بکەیت", "\\n• مشاركته مع حتى ٥ من أفراد العائلة"]
+        .map(b => b.replace("\\n", "\n"));
+      const clean = d => { if(d && typeof d === "object") Object.keys(d).forEach(k => { if(typeof d[k] === "string") BAD.forEach(b => { d[k] = d[k].split(b).join(""); }); }); };
+      const x = cat.products.find(q => q.id === "gemini");
+      if(x){ clean(x.desc); (x.options || []).forEach(o => clean(o.desc)); }
+    }
+    if((cat.fixes || 0) < 18) cat.fixes = 18;
     return cat;
   }
   function apply(cat, images = {}){
