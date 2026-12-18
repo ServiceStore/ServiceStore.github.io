@@ -301,6 +301,7 @@ html[dir="rtl"] .flip{transform:scaleX(-1)}
   transition:transform .25s, border-color .25s, box-shadow .25s;cursor:pointer;text-align:start;
 }
 .card:hover{transform:translateY(-6px);border-color:rgba(47,209,130,.5);box-shadow:0 18px 40px rgba(0,0,0,.4), 0 0 0 1px rgba(47,209,130,.15)}
+.card{content-visibility:auto;contain-intrinsic-size:auto 300px}
 .card .art{aspect-ratio:4/3;border-radius:12px}
 .card:hover .art-shine{transform:translateX(120%)}
 .card-body{padding:12px 6px 4px;display:flex;flex-direction:column;gap:4px;flex:1}
@@ -4748,7 +4749,10 @@ window.artFail = img => {
   if(alts.length){ const next = alts.shift(); img.dataset.alts = alts.join("|"); img.src = next; return; }
   box.classList.add("art-failed");
 };
+/* phones: ask the store for small pictures (480x270) so many cards do not exhaust memory */
+function smallImg(u){ return typeof u === "string" ? u.replace(/([?&])w=960&h=540/, "$1w=480&h=270") : u; }
 function artHTML(p, extra = ""){
+  if(p && p.image && /w=960&h=540/.test(p.image)){ p = Object.assign({}, p, { image: smallImg(p.image), alt: smallImg(p.alt) }); }
   if(p.image && (p.wide || /steamstatic\.com|s-microsoft\.com/.test(p.image))) return `<div class="art art-img art-wide ${extra}" style="--art:${p.bg || "#0b0b0f"}">
     <img class="fgimg" src="${p.image}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-alts="${[p.alt, ...steamAlts(p.alt || p.image)].filter(Boolean).join("|")}" onerror="artFail(this)">
     <span class="art-label">${p.label}</span><span class="art-shine"></span></div>`;
@@ -5103,28 +5107,37 @@ function renderCatalog(){
   if(sortMode === "low")     list.sort((a,b) => dealOver(a) - dealOver(b) || minPrice(a) - minPrice(b));
   if(sortMode === "high")    list.sort((a,b) => dealOver(a) - dealOver(b) || minPrice(b) - minPrice(a));
   const ckey = catalogCat + "|" + dealFilter + "|" + sortMode + "|" + list.length;
-  if(ckey !== catalogKey){ catalogKey = ckey; catalogShown = CAT_PAGE; }
+  if(ckey !== catalogKey){ catalogKey = ckey; catalogPage = 0; }
   catalogList = list;
-  $("#catalog").innerHTML = list.length ? list.slice(0, catalogShown).map(cardHTML).join("") : (SHOW_EMPTY.includes(catalogCat) ? soonHTML(catalogCat) : `<div class="empty">${T("no_results")}</div>`);
-  setupCatalogMore();
+  const pages = Math.max(1, Math.ceil(list.length / CAT_PAGE));
+  if(catalogPage >= pages) catalogPage = pages - 1;
+  $("#catalog").innerHTML = list.length ? list.slice(catalogPage * CAT_PAGE, (catalogPage + 1) * CAT_PAGE).map(cardHTML).join("") : (SHOW_EMPTY.includes(catalogCat) ? soonHTML(catalogCat) : `<div class="empty">${T("no_results")}</div>`);
+  renderPager(pages);
 }
-/* Load games in small pages so phones do not run out of memory */
-var CAT_PAGE = 36, catalogShown = 36, catalogKey = "", catalogList = [], catalogIO = null;
-function setupCatalogMore(){
+/* Games are shown 20 per page with numbered buttons (keeps phones from running out of memory) */
+var CAT_PAGE = 20, catalogPage = 0, catalogKey = "", catalogList = [];
+function renderPager(pages){
   let m = document.getElementById("catalog-more");
-  if(!m){ m = document.createElement("div"); m.id = "catalog-more"; m.style.cssText = "height:60px;display:flex;align-items:center;justify-content:center;opacity:.6;font-size:13px"; $("#catalog").insertAdjacentElement("afterend", m); }
-  if(catalogIO){ catalogIO.disconnect(); catalogIO = null; }
-  const left = catalogList.length - catalogShown;
-  m.textContent = left > 0 ? "…" : "";
-  if(left <= 0 || !("IntersectionObserver" in window)){ if(left > 0){ catalogShown = catalogList.length; renderCatalogMore(); } return; }
-  catalogIO = new IntersectionObserver(es => { if(es.some(e => e.isIntersecting)) renderCatalogMore(); }, { rootMargin: "600px" });
-  catalogIO.observe(m);
-}
-function renderCatalogMore(){
-  const g = $("#catalog"), from = g.children.length, to = Math.min(catalogList.length, catalogShown + CAT_PAGE);
-  if(catalogShown < catalogList.length) catalogShown = to;
-  g.insertAdjacentHTML("beforeend", catalogList.slice(from, catalogShown).map(cardHTML).join(""));
-  setupCatalogMore();
+  if(!m){
+    m = document.createElement("div"); m.id = "catalog-more";
+    m.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:26px 0 10px;direction:ltr";
+    $("#catalog").insertAdjacentElement("afterend", m);
+    m.addEventListener("click", e => {
+      const b = e.target.closest("[data-pg]"); if(!b) return;
+      catalogPage = +b.dataset.pg; renderCatalog();
+      const top = $("#catalog").getBoundingClientRect().top + window.scrollY - 150;
+      window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
+    });
+  }
+  if(pages <= 1){ m.innerHTML = ""; return; }
+  const cur = catalogPage, set = new Set([0, pages - 1, cur - 1, cur, cur + 1]);
+  const nums = [...set].filter(n => n >= 0 && n < pages).sort((x, y) => x - y);
+  const st = on => `min-width:42px;height:42px;padding:0 12px;border-radius:12px;font-weight:700;font-size:15px;cursor:pointer;border:1px solid rgba(255,255,255,.15);background:${on ? "#2fd182" : "rgba(255,255,255,.06)"};color:${on ? "#06130c" : "inherit"}`;
+  let h = cur > 0 ? `<button data-pg="${cur - 1}" style="${st(false)}">‹</button>` : "";
+  let last = -1;
+  nums.forEach(n => { if(last >= 0 && n - last > 1) h += `<span style="opacity:.5">…</span>`; h += `<button data-pg="${n}" style="${st(n === cur)}">${n + 1}</button>`; last = n; });
+  if(cur < pages - 1) h += `<button data-pg="${cur + 1}" style="${st(false)}">›</button>`;
+  m.innerHTML = h;
 }
 
 function renderFooter(){
