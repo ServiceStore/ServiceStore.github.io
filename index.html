@@ -1089,6 +1089,11 @@ a.btn{text-decoration:none}
   background:rgba(255,184,107,.12);border:1px solid rgba(255,184,107,.35);color:#ffb86b;font-size:.72rem;font-weight:700;line-height:1.3}
 .deal-end svg{width:13px;height:13px;flex:none}
 .modal .deal-end{font-size:.85rem;margin:6px 0}
+/* Xbox Store deal is over: no price, "No discount now" */
+.deal-end.over{background:rgba(255,99,99,.12);border-color:rgba(255,99,99,.4);color:#ff7b7b}
+.no-deal{color:#ff7b7b;font-weight:800;font-size:.8rem;line-height:1.2}
+.m-total .no-deal{font-size:1rem}
+.btn[disabled],.cart-sq[disabled]{opacity:.45;pointer-events:none}
 
 /* ---------- Opening animation ---------- */
 html.splash-on{overflow:hidden}
@@ -1863,7 +1868,7 @@ const PRODUCTS = [
     name:{ en:"Crown Wars – Sacred Edition", ckb:"کراون وۆرز – ساکرێد ئێدیشن", ar:"Crown Wars – Sacred Edition" },
     desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
     options:[ {label:{ en:"For your personal account", ckb:"بۆ ئەکاونتی تایبەتی خۆت", ar:"لحسابك الشخصي" }, price:11000} ] },
-  { isNew:true, imgFix:6, id:"dead-island-2", cat:"xbox", dealEnd:"2026-12-16T10:00:00Z", platform:"XBOX", art:"xbox", icon:"controller", label:"DEAD ISLAND 2", sold:293,
+  { isNew:true, imgFix:6, id:"dead-island-2", cat:"xbox", dealEnd:"2027-01-06T10:00:00Z", platform:"XBOX", art:"xbox", icon:"controller", label:"DEAD ISLAND 2", sold:293,
     image:"https://store-images.s-microsoft.com/image/apps.42593.66080721822734920.910bec42-dd7c-4bcf-9acb-d97e1b5501f0.a52f287b-c94e-4de7-9c3b-113f7a9362d4?q=90&w=960&h=540", wide:true, bg:"#0b0b0f",
     name:{ en:"Dead Island 2", ckb:"دێد ئایلاند 2", ar:"Dead Island 2" },
     desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
@@ -1888,7 +1893,7 @@ const PRODUCTS = [
     name:{ en:"Dragon Ball Xenoverse 2 Deluxe Edition", ckb:"دراگۆن بۆڵ زینۆڤێرس 2 دیلەکس", ar:"Dragon Ball Xenoverse 2 Deluxe Edition" },
     desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
     options:[ {label:{ en:"For your personal account", ckb:"بۆ ئەکاونتی تایبەتی خۆت", ar:"لحسابك الشخصي" }, price:6000} ] },
-  { isNew:true, imgFix:6, id:"forza-horizon-5", cat:"xbox", dealEnd:"2026-12-16T10:00:00Z", platform:"XBOX", art:"xbox", icon:"controller", label:"FORZA HORIZON 5 STANDARD EDITION", sold:288,
+  { isNew:true, imgFix:6, id:"forza-horizon-5", cat:"xbox", dealEnd:"2027-01-06T10:00:00Z", platform:"XBOX", art:"xbox", icon:"controller", label:"FORZA HORIZON 5 STANDARD EDITION", sold:288,
     image:"https://store-images.s-microsoft.com/image/apps.33953.13718773309227929.bebdcc0e-1ed5-4778-8732-f4ef65a2f445.9428b75f-2c08-4e70-9f95-281741b15341?q=90&w=960&h=540", alt:"https://store-images.s-microsoft.com/image/apps.49800.13718773309227929.bebdcc0e-1ed5-4778-8732-f4ef65a2f445.9ac09d39-064d-466c-81ca-2f1b6f0b95c5?q=90&w=600&h=900", wide:true, bg:"#0b0b0f",
     name:{ en:"Forza Horizon 5 Standard Edition", ckb:"فۆرزا هۆرایزن 5", ar:"Forza Horizon 5 Standard Edition" },
     desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
@@ -1898,12 +1903,12 @@ const PRODUCTS = [
     name:{ en:"Forza Motorsport Standard Edition", ckb:"فۆرزا مۆتەرسپۆرت", ar:"Forza Motorsport Standard Edition" },
     desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
     options:[ {label:{ en:"For your personal account", ckb:"بۆ ئەکاونتی تایبەتی خۆت", ar:"لحسابك الشخصي" }, price:15000} ] },
-  { isNew:true, imgFix:6, priceFix:1, id:"jojo-asbr", cat:"xbox", dealEnd:"2026-12-16T10:00:00Z", platform:"XBOX", art:"xbox", icon:"controller", label:"JOJO'S BIZARRE ADVENTURE: ALL-STAR BATTLE R", sold:286,
+  { isNew:true, imgFix:6, priceFix:1, id:"jojo-asbr", cat:"xbox", dealEnd:"2027-01-06T10:00:00Z", platform:"XBOX", art:"xbox", icon:"controller", label:"JOJO'S BIZARRE ADVENTURE: ALL-STAR BATTLE R", sold:286,
     image:"https://store-images.s-microsoft.com/image/apps.46696.14593718710691656.80a2a131-a8cc-43cc-b6da-b0d5958123e1.7024810e-369c-41e0-a5c9-38c8e8dc781e?q=90&w=960&h=540", alt:"https://store-images.s-microsoft.com/image/apps.58329.14593718710691656.80a2a131-a8cc-43cc-b6da-b0d5958123e1.1ff0b563-a05b-4352-b4ba-db98c7c95cd2?q=90&w=600&h=900", wide:true, bg:"#0b0b0f",
     name:{ en:"JoJo's Bizarre Adventure: All-Star Battle R", ckb:"JoJo's Bizarre Adventure: All-Star Battle R", ar:"JoJo's Bizarre Adventure: All-Star Battle R" },
     desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
     options:[ {label:{ en:"For your personal account", ckb:"بۆ ئەکاونتی تایبەتی خۆت", ar:"لحسابك الشخصي" }, price:8000} ] },
-  { isNew:true, imgFix:6, priceFix:1, id:"little-nightmares", cat:"xbox", dealEnd:"2026-12-16T10:00:00Z", platform:"XBOX", art:"xbox", icon:"controller", label:"LITTLE NIGHTMARES ENHANCED EDITION", sold:285,
+  { isNew:true, imgFix:6, priceFix:1, id:"little-nightmares", cat:"xbox", dealEnd:"2026-12-31T10:00:00Z", platform:"XBOX", art:"xbox", icon:"controller", label:"LITTLE NIGHTMARES ENHANCED EDITION", sold:285,
     image:"https://store-images.s-microsoft.com/image/apps.10182.13618644328730837.23923776-fca2-4648-ba91-379bbdb97ba6.11f4aa0e-c639-490b-b0de-eb154636dbc7?q=90&w=960&h=540", alt:"https://store-images.s-microsoft.com/image/apps.31931.13618644328730837.23923776-fca2-4648-ba91-379bbdb97ba6.ac5304a5-84a1-47b6-a41b-cc08bb3b9fda?q=90&w=600&h=900", wide:true, bg:"#0b0b0f",
     name:{ en:"Little Nightmares Enhanced Edition", ckb:"Little Nightmares Enhanced Edition", ar:"Little Nightmares Enhanced Edition" },
     desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
@@ -1913,12 +1918,12 @@ const PRODUCTS = [
     name:{ en:"Little Nightmares II Enhanced Edition", ckb:"لیتڵ نایتمێرز 2 ئینهانسد", ar:"Little Nightmares II Enhanced Edition" },
     desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
     options:[ {label:{ en:"For your personal account", ckb:"بۆ ئەکاونتی تایبەتی خۆت", ar:"لحسابك الشخصي" }, price:8000} ] },
-  { isNew:true, imgFix:6, priceFix:1, id:"mandragora", cat:"xbox", dealEnd:"2026-12-06T10:00:00Z", platform:"XBOX", art:"xbox", icon:"controller", label:"MANDRAGORA: WHISPERS OF THE WITCH TREE", sold:283,
+  { isNew:true, imgFix:6, priceFix:1, id:"mandragora", cat:"xbox", dealEnd:"2027-01-06T10:00:00Z", platform:"XBOX", art:"xbox", icon:"controller", label:"MANDRAGORA: WHISPERS OF THE WITCH TREE", sold:283,
     image:"https://store-images.s-microsoft.com/image/apps.26475.14148736722037780.fa5625bc-fa28-4fba-9b00-11d41e8e4051.cc0fd70d-c463-450b-b96b-7c91fcad7a36?q=90&w=960&h=540", alt:"https://store-images.s-microsoft.com/image/apps.39373.14148736722037780.fa5625bc-fa28-4fba-9b00-11d41e8e4051.ea7d410e-88c4-4733-a898-99a2dfaad65f?q=90&w=600&h=900", wide:true, bg:"#0b0b0f",
     name:{ en:"Mandragora: Whispers of the Witch Tree", ckb:"ماندراگۆرا", ar:"Mandragora: Whispers of the Witch Tree" },
     desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
     options:[ {label:{ en:"For your personal account", ckb:"بۆ ئەکاونتی تایبەتی خۆت", ar:"لحسابك الشخصي" }, price:12000} ] },
-  { isNew:true, imgFix:6, priceFix:1, id:"metro-exodus", cat:"xbox", dealEnd:"2026-12-16T10:00:00Z", platform:"XBOX", art:"xbox", icon:"controller", label:"METRO EXODUS GOLD EDITION", sold:282,
+  { isNew:true, imgFix:6, priceFix:1, id:"metro-exodus", cat:"xbox", dealEnd:"2027-01-06T10:00:00Z", platform:"XBOX", art:"xbox", icon:"controller", label:"METRO EXODUS GOLD EDITION", sold:282,
     image:"https://store-images.s-microsoft.com/image/apps.857.65642028844779555.c518e652-fc85-4d6e-99a2-3e9ae1656a91.cf450892-9317-48fe-8d3b-f6083c6c5d9a?q=90&w=960&h=540", alt:"https://store-images.s-microsoft.com/image/apps.17469.65642028844779555.c518e652-fc85-4d6e-99a2-3e9ae1656a91.6cace333-df13-4178-a46d-5938de4654a2?q=90&w=600&h=900", wide:true, bg:"#0b0b0f",
     name:{ en:"METRO Exodus Gold Edition", ckb:"مێترۆ ئێکسۆدەس گۆڵد", ar:"METRO Exodus Gold Edition" },
     desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
@@ -1948,7 +1953,7 @@ const PRODUCTS = [
     name:{ en:"Soulcalibur VI Deluxe Edition", ckb:"سۆڵ کالیبەر 6 دیلەکس", ar:"Soulcalibur VI Deluxe Edition" },
     desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
     options:[ {label:{ en:"For your personal account", ckb:"بۆ ئەکاونتی تایبەتی خۆت", ar:"لحسابك الشخصي" }, price:6000} ] },
-  { isNew:true, imgFix:4, id:"wwe-2k26", cat:"xbox", dealEnd:"2026-12-09T10:00:00Z", platform:"XBOX", art:"xbox", icon:"controller", label:"WWE 2K26 ATTITUDE ERA EDITION", sold:276,
+  { isNew:true, imgFix:4, id:"wwe-2k26", cat:"xbox", dealEnd:"2027-01-07T10:00:00Z", platform:"XBOX", art:"xbox", icon:"controller", label:"WWE 2K26 ATTITUDE ERA EDITION", sold:276,
     image:"https://store-images.s-microsoft.com/image/apps.60716.13585581150823215.b0b41064-8b08-45bc-ac30-bdbd57911021.3aa50c7f-dccd-411a-a197-986f37c71b88?q=90&w=960&h=540", alt:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3717070/header.jpg", wide:true, bg:"#0b0b0f",
     name:{ en:"WWE 2K26 Attitude Era Edition", ckb:"WWE 2K26 ئاتیتیود ئێرا", ar:"WWE 2K26 Attitude Era Edition" },
     desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
@@ -1968,7 +1973,7 @@ const PRODUCTS = [
     name:{ en:"The Escapists 1 + 2", ckb:"دی ئێسکەیپیستس 1 + 2", ar:"The Escapists 1 + 2" },
     desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
     options:[ {label:{ en:"For your personal account", ckb:"بۆ ئەکاونتی تایبەتی خۆت", ar:"لحسابك الشخصي" }, price:4000} ] },
-  { isNew:true, imgFix:6, priceFix:1, id:"the-quarry", cat:"xbox", dealEnd:"2026-12-07T10:00:00Z", platform:"XBOX", art:"xbox", icon:"controller", label:"THE QUARRY", sold:272,
+  { isNew:true, imgFix:6, priceFix:1, id:"the-quarry", cat:"xbox", dealEnd:"2027-01-06T10:00:00Z", platform:"XBOX", art:"xbox", icon:"controller", label:"THE QUARRY", sold:272,
     image:"https://store-images.s-microsoft.com/image/apps.3094.14200905021825545.b1e068c4-2f65-4da4-8b3b-cef5522057b3.e7e32461-bc49-4bf1-baca-d92d2a8f017b?q=90&w=960&h=540", alt:"https://store-images.s-microsoft.com/image/apps.12851.14200905021825545.b1e068c4-2f65-4da4-8b3b-cef5522057b3.2d482663-c7df-473e-8e80-910624e426f3?q=90&w=600&h=900", wide:true, bg:"#0b0b0f",
     name:{ en:"The Quarry", ckb:"The Quarry", ar:"The Quarry" },
     desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
@@ -1993,12 +1998,12 @@ const PRODUCTS = [
     name:{ en:"The Dark Pictures Anthology: Man of Medan", ckb:"دارک پیکچەرز: مان ئۆف مێدان", ar:"The Dark Pictures Anthology: Man of Medan" },
     desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
     options:[ {label:{ en:"For your personal account", ckb:"بۆ ئەکاونتی تایبەتی خۆت", ar:"لحسابك الشخصي" }, price:5000} ] },
-  { isNew:true, imgFix:6, id:"undisputed", cat:"xbox", dealEnd:"2026-12-16T10:00:00Z", platform:"XBOX", art:"xbox", icon:"controller", label:"UNDISPUTED", sold:267,
+  { isNew:true, imgFix:6, id:"undisputed", cat:"xbox", dealEnd:"2027-01-06T10:00:00Z", platform:"XBOX", art:"xbox", icon:"controller", label:"UNDISPUTED", sold:267,
     image:"https://store-images.s-microsoft.com/image/apps.38219.13774773418684979.3ca149e7-9fe2-4ffa-b124-64f40dd38fcf.09497654-f569-4984-970a-00c555d1cb12?q=90&w=960&h=540", alt:"https://store-images.s-microsoft.com/image/apps.48520.13774773418684979.3ca149e7-9fe2-4ffa-b124-64f40dd38fcf.20b38f54-7360-46da-a79c-3d355fda4e84?q=90&w=600&h=900", wide:true, bg:"#0b0b0f",
     name:{ en:"Undisputed", ckb:"ئەندیسپیوتد", ar:"Undisputed" },
     desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
     options:[ {label:{ en:"For your personal account", ckb:"بۆ ئەکاونتی تایبەتی خۆت", ar:"لحسابك الشخصي" }, price:22000} ] },
-  { isNew:true, id:"witcher-3", cat:"xbox", dealEnd:"2026-12-10T10:00:00Z", platform:"XBOX", art:"xbox", icon:"controller", label:"THE WITCHER 3: WILD HUNT — REMASTERED", sold:266,
+  { isNew:true, id:"witcher-3", cat:"xbox", dealEnd:"2027-01-06T10:00:00Z", platform:"XBOX", art:"xbox", icon:"controller", label:"THE WITCHER 3: WILD HUNT — REMASTERED", sold:266,
     image:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/header.jpg", wide:true, bg:"#0b0b0f",
     name:{ en:"The Witcher 3: Wild Hunt — Remastered", ckb:"ویچەر 3: وایڵد هەنت", ar:"The Witcher 3: Wild Hunt — Remastered" },
     desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
@@ -2043,7 +2048,7 @@ const PRODUCTS = [
     name:{ en:"RoboCop: Rogue City - Unfinished Business", ckb:"ڕۆبۆکۆپ: ئەنفینیشد بیزنس", ar:"RoboCop: Rogue City - Unfinished Business" },
     desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
     options:[ {label:{ en:"For your personal account", ckb:"بۆ ئەکاونتی تایبەتی خۆت", ar:"لحسابك الشخصي" }, price:7000} ] },
-  { isNew:true, imgFix:6, priceFix:1, id:"pacific-drive", cat:"xbox", dealEnd:"2026-12-07T10:00:00Z", platform:"XBOX", art:"xbox", icon:"controller", label:"PACIFIC DRIVE", sold:257,
+  { isNew:true, imgFix:6, priceFix:1, id:"pacific-drive", cat:"xbox", dealEnd:"2027-01-06T10:00:00Z", platform:"XBOX", art:"xbox", icon:"controller", label:"PACIFIC DRIVE", sold:257,
     image:"https://store-images.s-microsoft.com/image/apps.32152.14342694787118182.96ac9113-88e6-4c27-822e-b852c773b5cc.55f5e57e-9a6a-4f91-ac0a-e609202b02ea?q=90&w=960&h=540", alt:"https://store-images.s-microsoft.com/image/apps.9028.14342694787118182.96ac9113-88e6-4c27-822e-b852c773b5cc.479a98da-1b02-4315-86a1-a5df93ed489a?q=90&w=600&h=900", wide:true, bg:"#0b0b0f",
     name:{ en:"Pacific Drive", ckb:"Pacific Drive", ar:"Pacific Drive" },
     desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
@@ -2058,7 +2063,7 @@ const PRODUCTS = [
     name:{ en:"METRO Last Light Redux", ckb:"مێترۆ لاست لایت ڕیداکس", ar:"METRO Last Light Redux" },
     desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
     options:[ {label:{ en:"For your personal account", ckb:"بۆ ئەکاونتی تایبەتی خۆت", ar:"لحسابك الشخصي" }, price:3000} ] },
-  { isNew:true, imgFix:6, priceFix:1, id:"metro-redux", cat:"xbox", dealEnd:"2026-12-10T10:00:00Z", platform:"XBOX", art:"xbox", icon:"controller", label:"METRO REDUX BUNDLE", sold:254,
+  { isNew:true, imgFix:6, priceFix:1, id:"metro-redux", cat:"xbox", dealEnd:"2027-01-06T10:00:00Z", platform:"XBOX", art:"xbox", icon:"controller", label:"METRO REDUX BUNDLE", sold:254,
     image:"https://store-images.s-microsoft.com/image/apps.53185.14417938310878451.3879c6ea-dd06-4567-8a9d-49550964062c.9f4016a8-60ee-44fa-b142-9d817f549ef8?q=90&w=960&h=540", alt:"https://store-images.s-microsoft.com/image/apps.21044.14417938310878451.3879c6ea-dd06-4567-8a9d-49550964062c.7a9096be-09f5-434d-86c8-8f1d97e70eee?q=90&w=600&h=900", wide:true, bg:"#0b0b0f",
     name:{ en:"Metro Redux Bundle", ckb:"Metro Redux Bundle", ar:"Metro Redux Bundle" },
     desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
@@ -2068,7 +2073,7 @@ const PRODUCTS = [
     name:{ en:"Kingdom Come: Deliverance II - Royal Edition", ckb:"کینگدەم کەم: دیلیڤەرەنس 2 ڕۆیاڵ", ar:"Kingdom Come: Deliverance II - Royal Edition" },
     desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
     options:[ {label:{ en:"For your personal account", ckb:"بۆ ئەکاونتی تایبەتی خۆت", ar:"لحسابك الشخصي" }, price:13000} ] },
-  { isNew:true, imgFix:6, priceFix:1, id:"hell-let-loose", cat:"xbox", dealEnd:"2026-12-16T10:00:00Z", platform:"XBOX", art:"xbox", icon:"controller", label:"HELL LET LOOSE - ULTIMATE EDITION", sold:252,
+  { isNew:true, imgFix:6, priceFix:1, id:"hell-let-loose", cat:"xbox", dealEnd:"2027-01-06T10:00:00Z", platform:"XBOX", art:"xbox", icon:"controller", label:"HELL LET LOOSE - ULTIMATE EDITION", sold:252,
     image:"https://store-images.s-microsoft.com/image/apps.7307.13889028495789151.170a3b36-52d6-498a-bfa7-523a770bc3cf.40ee195d-80d0-4812-9be4-8c9055aa9416?q=90&w=960&h=540", alt:"https://store-images.s-microsoft.com/image/apps.41864.13889028495789151.170a3b36-52d6-498a-bfa7-523a770bc3cf.7e17a598-f0fc-49a8-99d0-2d9dc69d7fc8?q=90&w=600&h=900", wide:true, bg:"#0b0b0f",
     name:{ en:"Hell Let Loose - Ultimate Edition", ckb:"Hell Let Loose - Ultimate Edition", ar:"Hell Let Loose - Ultimate Edition" },
     desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
@@ -2083,7 +2088,7 @@ const PRODUCTS = [
     name:{ en:"Hitman 2", ckb:"هیتمان 2", ar:"Hitman 2" },
     desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
     options:[ {label:{ en:"For your personal account", ckb:"بۆ ئەکاونتی تایبەتی خۆت", ar:"لحسابك الشخصي" }, price:5000} ] },
-  { isNew:true, imgFix:6, id:"homefront-rev", cat:"xbox", dealEnd:"2026-12-16T10:00:00Z", platform:"XBOX", art:"xbox", icon:"controller", label:"HOMEFRONT: THE REVOLUTION", sold:249,
+  { isNew:true, imgFix:6, id:"homefront-rev", cat:"xbox", dealEnd:"2027-01-06T10:00:00Z", platform:"XBOX", art:"xbox", icon:"controller", label:"HOMEFRONT: THE REVOLUTION", sold:249,
     image:"https://store-images.s-microsoft.com/image/apps.10517.69732997117712144.0795226a-3fb5-4525-b2fd-0097e167cba8.f53824d4-882e-4de0-a6d9-bd5119e55655?q=90&w=960&h=540", alt:"https://store-images.s-microsoft.com/image/apps.26792.69732997117712144.0795226a-3fb5-4525-b2fd-0097e167cba8.ecfab783-d031-45e9-a928-29e8888821b2?q=90&w=600&h=900", wide:true, bg:"#0b0b0f",
     name:{ en:"Homefront: The Revolution", ckb:"هۆمفرۆنت: دی ڕێڤۆلووشن", ar:"Homefront: The Revolution" },
     desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
@@ -2103,12 +2108,12 @@ const PRODUCTS = [
     name:{ en:"GTA Online", ckb:"جی تی ئەی ئۆنلاین", ar:"GTA Online" },
     desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
     options:[ {label:{ en:"For your personal account", ckb:"بۆ ئەکاونتی تایبەتی خۆت", ar:"لحسابك الشخصي" }, price:13000} ] },
-  { isNew:true, imgFix:6, id:"gta-v", cat:"xbox", dealEnd:"2026-12-17T10:00:00Z", platform:"XBOX", art:"xbox", icon:"controller", label:"GRAND THEFT AUTO V", sold:245,
+  { isNew:true, imgFix:6, id:"gta-v", cat:"xbox", dealEnd:"2027-01-06T10:00:00Z", platform:"XBOX", art:"xbox", icon:"controller", label:"GRAND THEFT AUTO V", sold:245,
     image:"https://store-images.s-microsoft.com/image/apps.3117.14492969036550054.5a1d40f5-fe0d-427a-bd14-9a9ed15a423c.f601beb2-973f-47de-ad1a-ccec296ee4d1?q=90&w=960&h=540", alt:"https://store-images.s-microsoft.com/image/apps.25111.14171925115759792.46ff70c5-7760-41a8-9ced-d2de5ae78f17.a595ad6c-5ee2-4d5f-96ed-96c2c62c46e0?q=90&w=600&h=900", wide:true, bg:"#0b0b0f",
     name:{ en:"Grand Theft Auto V", ckb:"جی تی ئەی 5", ar:"Grand Theft Auto V" },
     desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
     options:[ {label:{ en:"For your personal account", ckb:"بۆ ئەکاونتی تایبەتی خۆت", ar:"لحسابك الشخصي" }, price:25000} ] },
-  { isNew:true, id:"cyberpunk-2077", cat:"xbox", dealEnd:"2026-12-17T10:00:00Z", platform:"XBOX", art:"xbox", icon:"controller", label:"CYBERPUNK 2077", sold:244,
+  { isNew:true, id:"cyberpunk-2077", cat:"xbox", dealEnd:"2027-01-06T10:00:00Z", platform:"XBOX", art:"xbox", icon:"controller", label:"CYBERPUNK 2077", sold:244,
     image:"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/header.jpg", wide:true, bg:"#0b0b0f",
     name:{ en:"Cyberpunk 2077", ckb:"سایبەرپەنک 2077", ar:"Cyberpunk 2077" },
     desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
@@ -3889,7 +3894,7 @@ const TEXT = {
     logo_title:"Your trusted gaming store", customers:"Happy customers", avg_delivery:"Avg. delivery",
     t1:"Guaranteed", t1d:"Every service comes with a guarantee", t2:"Payment methods", t2d:"FastPay · FIB · Zain Cash · Qi Card · AsiaPay", t3:"Korek & Asia accepted", t3d:"Small extra charge on the price", flash:"Flash deals", ends:"Ends in",
     best:"Best sellers", sold:"sold",
-    see_all:"See all", deal_ends:"Deal ends in {n} days", store_title:"All products",
+    see_all:"See all", deal_ends:"Deal ends in {n} days", deal_over:"No discount now", store_title:"All products",
     sort_popular:"Most popular", sort_low:"Price: low to high", sort_high:"Price: high to low",
     faq:"Questions",
     q1:"Do the services come with a guarantee?", a1:"Yes, every service comes with a guarantee.", q2:"What payment methods do you accept?", a2:"FastPay, FIB, Zain Cash, Qi Card (Rafidain), AsiaPay.", q3:"Do you accept Korek and Asia balance if I have no other payment method?", a3:"Yes, we accept them, but paying with Korek or Asia adds a small extra charge to the price of every service.", follow_t:"Stay in the loop", follow_d:"Follow us for new deals, flash sales and giveaways.",
@@ -3940,7 +3945,7 @@ const TEXT = {
     logo_title:"فرۆشگای متمانەپێکراوی یارییەکانت", customers:"کڕیاری دڵخۆش", avg_delivery:"تێکڕای گەیاندن",
     t1:"گەرەنتی و زەمان", t1d:"هەموو خزمەتگوزارییەکان گەرەنتییان لەگەڵدایە", t2:"ڕێگاکانی پارەدان", t2d:"FastPay · FIB · Zain Cash · Qi Card · AsiaPay", t3:"کۆرەک و ئاسیا وەردەگرین", t3d:"بە زیادەیەکی کەم لە نرخ", flash:"داشکاندنی کاتی", ends:"کۆتایی دێت لە",
     best:"پڕفرۆشترینەکان", sold:"فرۆشراو",
-    see_all:"هەمووی ببینە", deal_ends:"داشکاندن: {n} ڕۆژی ماوە", store_title:"هەموو بەرهەمەکان",
+    see_all:"هەمووی ببینە", deal_ends:"داشکاندن: {n} ڕۆژی ماوە", deal_over:"ئێستا داشکاندنی نییە", store_title:"هەموو بەرهەمەکان",
     sort_popular:"بەناوبانگترین", sort_low:"نرخ: کەم بۆ زۆر", sort_high:"نرخ: زۆر بۆ کەم",
     faq:"پرسیارەکان",
     q1:"ئایا خزمەتگوزارییەکان زەمانیان هەیە؟", a1:"بەڵێ، هەموو خزمەتگوزارییەکان گەرەنتی و زەمانیان لەگەڵدایە.", q2:"ڕێگاکانی پارەدان چین؟", a2:"FastPay, FIB, Zain Cash, Qi Card (Rafidain), AsiaPay.", q3:"ئایا کۆرەک و ئاسیا وەردەگرن گەر ڕێگاکانی تری پارەناردنم نەبێت؟", a3:"بەڵێ وەریدەگرین، بەڵام بە کۆرەک و ئاسیا نرخی هەموو خزمەتگوزارییەکان هەندێک زیاد دەکات.", follow_t:"ئاگادار بە", follow_d:"فۆڵۆمان بکە بۆ داشکاندنی نوێ، ئۆفەری تایبەت و خەڵات.",
@@ -3991,7 +3996,7 @@ const TEXT = {
     logo_title:"متجر ألعابك الموثوق", customers:"عملاء سعداء", avg_delivery:"متوسط التسليم",
     t1:"ضمان", t1d:"جميع الخدمات مع ضمان", t2:"طرق الدفع", t2d:"FastPay · FIB · Zain Cash · Qi Card · AsiaPay", t3:"نقبل كورك وآسيا", t3d:"مع زيادة بسيطة في السعر", flash:"عروض لفترة محدودة", ends:"ينتهي خلال",
     best:"الأكثر مبيعاً", sold:"مُباع",
-    see_all:"عرض الكل", deal_ends:"العرض ينتهي خلال {n} أيام", store_title:"جميع المنتجات",
+    see_all:"عرض الكل", deal_ends:"العرض ينتهي خلال {n} أيام", deal_over:"لا يوجد خصم حالياً", store_title:"جميع المنتجات",
     sort_popular:"الأكثر شعبية", sort_low:"السعر: من الأقل", sort_high:"السعر: من الأعلى",
     faq:"الأسئلة الشائعة",
     q1:"هل الخدمات عليها ضمان؟", a1:"نعم، جميع الخدمات مع ضمان.", q2:"ما طرق الدفع؟", a2:"FastPay, FIB, Zain Cash, Qi Card (Rafidain), AsiaPay.", q3:"هل تقبلون رصيد كورك وآسيا إذا لم تتوفر لدي طرق دفع أخرى؟", a3:"نعم نقبلها، لكن الدفع بكورك أو آسيا يزيد سعر جميع الخدمات قليلاً.", follow_t:"ابقَ على اطلاع", follow_d:"تابعنا للعروض الجديدة والتخفيضات والمسابقات.",
@@ -4745,7 +4750,14 @@ function dealLeft(p){
   if(!(ms > 0)) return "";
   return T("deal_ends").replace("{n}", Math.ceil(ms / 86400000));   // counted like the Xbox Store ("ends in 12 days")
 }
-function dealHTML(p){ const t = dealLeft(p); return t ? `<span class="deal-end">${ic("clock")}<span>${t}</span></span>` : ""; }
+function dealHTML(p){
+  if(dealOver(p)) return `<span class="deal-end over">${ic("clock")}<span>${T("deal_over")}</span></span>`;
+  const t = dealLeft(p); return t ? `<span class="deal-end">${ic("clock")}<span>${t}</span></span>` : "";
+}
+/* Deal date passed (checked against the Xbox Store): the price is taken away and "No discount now" is shown */
+function dealOver(p){ return !!(p && p.dealEnd && !(new Date(p.dealEnd) - Date.now() > 0)); }
+function noDeal(){ return `<span class="no-deal">${T("deal_over")}</span>`; }
+function priceOr(p, n){ return dealOver(p) ? noDeal() : `<b>${money(n)}</b>`; }
 
 function cardHTML(p){
   const deal = bestDeal(p);
@@ -4761,8 +4773,8 @@ function cardHTML(p){
         ? `<span class="sub"><bdi class="vb">${p.vbucks} V-Bucks</bdi></span><span class="sub leaves" data-left="${p.outDate}"></span>`
         : `<span class="sub">${p.options.map(o => `<bdi>${L(o.label)}</bdi>`).slice(0,3).join(" · ")}</span>`}
       <div class="card-foot">
-        <div class="price"><b>${money(minPrice(p))}</b></div>
-        <span class="add-btn" aria-hidden="true">${ic("plus")}</span>
+        <div class="price">${priceOr(p, minPrice(p))}</div>
+        ${dealOver(p) ? "" : `<span class="add-btn" aria-hidden="true">${ic("plus")}</span>`}
       </div>
     </div>
   </button>`;
@@ -4949,10 +4961,10 @@ function renderSpot(){
         <div class="spot-opts">${p.options.map((op,i) =>
           `<button data-sopt="${i}" class="${i===oi?"active":""}"><bdi>${L(op.label)}</bdi></button>`).join("")}</div>
         <div class="spot-foot">
-          <div class="price"><small>${T("price")}</small><b>${money(o.price)}</b></div>
+          <div class="price"><small>${T("price")}</small>${priceOr(p, o.price)}</div>
           <div class="spot-btns">
-            <button class="cart-sq" id="spot-add" aria-label="${T("add_cart")}">${ic("cart")}</button>
-            <button class="btn" id="spot-buy">${ic("bolt")}${T("buy_now")}</button>
+            <button class="cart-sq" id="spot-add" aria-label="${T("add_cart")}"${dealOver(p) ? " disabled" : ""}>${ic("cart")}</button>
+            <button class="btn" id="spot-buy"${dealOver(p) ? " disabled" : ""}>${ic("bolt")}${T("buy_now")}</button>
           </div>
         </div>
       </div>
@@ -5009,7 +5021,7 @@ function renderBest(){
       <span class="rank">${i+1}</span>
       ${artHTML(p)}
       <div class="best-info"><b>${L(p.name)}</b><span>${p.platform}</span></div>
-      <div class="price"><b>${money(minPrice(p))}</b></div>
+      <div class="price">${priceOr(p, minPrice(p))}</div>
     </button>`).join("");
 }
 
@@ -5042,8 +5054,8 @@ function renderCatalog(){
     `<button data-chip="${k}" class="${k===catalogCat?"active":""}">${L(k === "all" ? ALL : c)}</button>`).join("");
   let list = withShop(catalogCat).filter(p => catalogCat === "all" || p.cat === catalogCat);
   if(sortMode === "popular") list.sort((a,b) => b.sold - a.sold);
-  if(sortMode === "low")     list.sort((a,b) => minPrice(a) - minPrice(b));
-  if(sortMode === "high")    list.sort((a,b) => minPrice(b) - minPrice(a));
+  if(sortMode === "low")     list.sort((a,b) => dealOver(a) - dealOver(b) || minPrice(a) - minPrice(b));
+  if(sortMode === "high")    list.sort((a,b) => dealOver(a) - dealOver(b) || minPrice(b) - minPrice(a));
   $("#catalog").innerHTML = list.length ? list.map(cardHTML).join("") : (SHOW_EMPTY.includes(catalogCat) ? soonHTML(catalogCat) : `<div class="empty">${T("no_results")}</div>`);
 }
 
@@ -5089,7 +5101,7 @@ function runSearch(q, box = $("#search-results")){
     [p.name.en, p.name.ckb, p.name.ar, p.label, p.platform, CATEGORIES[p.cat].en].join(" ").toLowerCase().includes(q)
   ).slice(0,6);
   box.innerHTML = hits.length
-    ? hits.map(p => `<button class="sr-item" data-open="${p.id}">${artHTML(p)}<div><b>${L(p.name)}</b><span>${moneyPlain(minPrice(p))}</span></div></button>`).join("")
+    ? hits.map(p => `<button class="sr-item" data-open="${p.id}">${artHTML(p)}<div><b>${L(p.name)}</b><span>${dealOver(p) ? T("deal_over") : moneyPlain(minPrice(p))}</span></div></button>`).join("")
     : `<div class="sr-empty">${T("no_results")}</div>`;
   box.classList.add("open");
 }
@@ -5118,18 +5130,18 @@ function renderModal(){
       <span class="label">${T("choose")}</span>
       <div class="options">
         ${p.options.map((op,i) => `<button class="opt ${i===modalState.opt?"active":""}" data-opt="${i}">
-          <b><bdi>${L(op.label)}</bdi></b><span>${fmt(op.price).num}</span>${op.old ? `<s>${fmt(op.old).num}</s>` : ""}
+          <b><bdi>${L(op.label)}</bdi></b>${dealOver(p) ? "" : `<span>${fmt(op.price).num}</span>${op.old ? `<s>${fmt(op.old).num}</s>` : ""}`}
         </button>`).join("")}
       </div>
       <div class="qty-row">
         <div><span class="label">${T("qty")}</span>
           <div class="stepper"><button data-mq="-1" aria-label="-">${ic("minus")}</button><span>${modalState.qty}</span><button data-mq="1" aria-label="+">${ic("plus")}</button></div>
         </div>
-        <div style="text-align:end"><span class="label">${T("total")}</span><div class="m-total">${money(o.price * modalState.qty)}</div></div>
+        <div style="text-align:end"><span class="label">${T("total")}</span><div class="m-total">${dealOver(p) ? noDeal() : money(o.price * modalState.qty)}</div></div>
       </div>
       <div class="m-actions">
-        <button class="btn ghost" id="m-add">${ic("cart")}${T("add_cart")}</button>
-        <button class="btn" id="m-buy">${ic("bolt")}${T("buy_now")}</button>
+        <button class="btn ghost" id="m-add"${dealOver(p) ? " disabled" : ""}>${ic("cart")}${T("add_cart")}</button>
+        <button class="btn" id="m-buy"${dealOver(p) ? " disabled" : ""}>${ic("bolt")}${T("buy_now")}</button>
       </div>
     </div>`;
 }
@@ -5145,7 +5157,7 @@ function saveCart(){ store.set("cart", cart); }
 function cartTotal(){ return cart.reduce((s,c) => s + byId(c.id).options[c.opt].price * c.qty, 0); }
 
 function renderCart(){
-  cart = cart.filter(c => byId(c.id) && byId(c.id).options[c.opt] && !(byId(c.id).outDate < Date.now()));
+  cart = cart.filter(c => byId(c.id) && byId(c.id).options[c.opt] && !(byId(c.id).outDate < Date.now()) && !dealOver(byId(c.id)));
   const count = cart.reduce((s,c) => s + c.qty, 0);
   $("#cart-count").textContent = count || "";
   if(!cart.length){
@@ -5288,6 +5300,7 @@ document.addEventListener("click", e => {
   if(d.sopt){ spotOpt[heroItems()[slideIndex].id] = +d.sopt; renderSpot(); return startSlider(); }
   if(t.id === "spot-add" || t.id === "spot-buy"){
     const p = heroItems()[slideIndex];
+    if(dealOver(p)) return toast(T("deal_over"));
     addToCart(p.id, spotOpt[p.id] != null ? spotOpt[p.id] : 0, 1);
     return t.id === "spot-buy" ? show("#drawer") : toast(T("added"));
   }
@@ -5309,6 +5322,7 @@ document.addEventListener("click", e => {
 
   if(d.opt !== undefined){ modalState.opt = +d.opt; return renderModal(); }
   if(d.mq){ modalState.qty = Math.max(1, Math.min(20, modalState.qty + +d.mq)); return renderModal(); }
+  if((t.id === "m-add" || t.id === "m-buy") && dealOver(byId(modalState.id))) return toast(T("deal_over"));
   if(t.id === "m-add"){ addToCart(modalState.id, modalState.opt, modalState.qty); hideAll(); return toast(T("added")); }
   if(t.id === "m-buy"){ addToCart(modalState.id, modalState.opt, modalState.qty); $("#modal").classList.remove("open"); return show("#drawer"); }
 
