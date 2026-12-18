@@ -4244,6 +4244,14 @@ const Catalog = (() => {
       if(x.desc && OLD_TXT.includes(String(x.desc.en || x.desc.ckb).trim())) x.desc = copy(NEW_D.desc);
       (x.options || []).forEach(o => { if(o.label && OLD_LBL.includes(o.label.en || o.label.ckb)) o.label = copy(NEW_L); });
     });
+    /* Games added by flyer 63 are always added, even if the saved catalog skipped them */
+    ["gta-6", "gta-6-ultimate", "sniper-elite-2", "bully-gta4", "sniper-elite-4"].forEach(id => {
+      const p = ORIGINAL.products.find(x => x.id === id);
+      if(p && !cat.products.some(q => q.id === id)){
+        let at = -1; cat.products.forEach((q, i) => { if(q.cat === "xbox") at = i; });
+        cat.products.splice(at < 0 ? cat.products.length : at + 1, 0, copy(p));
+      }
+    });
     /* Prices set by the owner (Dec 18): always applied, even over a saved catalog */
     const FORCE_PRICE = { bf6: 26000, fc27: 40000 };
     cat.products.forEach(x => { if(/^(bf\d+|fc\d+)$/.test(x.id)) x.dealEnd = "2027-01-06T10:00:00Z"; });
