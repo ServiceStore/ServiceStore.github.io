@@ -5097,7 +5097,29 @@ function renderCatalog(){
   if(sortMode === "popular") list.sort((a,b) => b.sold - a.sold);
   if(sortMode === "low")     list.sort((a,b) => dealOver(a) - dealOver(b) || minPrice(a) - minPrice(b));
   if(sortMode === "high")    list.sort((a,b) => dealOver(a) - dealOver(b) || minPrice(b) - minPrice(a));
-  $("#catalog").innerHTML = list.length ? list.map(cardHTML).join("") : (SHOW_EMPTY.includes(catalogCat) ? soonHTML(catalogCat) : `<div class="empty">${T("no_results")}</div>`);
+  const ckey = catalogCat + "|" + dealFilter + "|" + sortMode + "|" + list.length;
+  if(ckey !== catalogKey){ catalogKey = ckey; catalogShown = CAT_PAGE; }
+  catalogList = list;
+  $("#catalog").innerHTML = list.length ? list.slice(0, catalogShown).map(cardHTML).join("") : (SHOW_EMPTY.includes(catalogCat) ? soonHTML(catalogCat) : `<div class="empty">${T("no_results")}</div>`);
+  setupCatalogMore();
+}
+/* Load games in small pages so phones do not run out of memory */
+var CAT_PAGE = 36, catalogShown = 36, catalogKey = "", catalogList = [], catalogIO = null;
+function setupCatalogMore(){
+  let m = document.getElementById("catalog-more");
+  if(!m){ m = document.createElement("div"); m.id = "catalog-more"; m.style.cssText = "height:60px;display:flex;align-items:center;justify-content:center;opacity:.6;font-size:13px"; $("#catalog").insertAdjacentElement("afterend", m); }
+  if(catalogIO){ catalogIO.disconnect(); catalogIO = null; }
+  const left = catalogList.length - catalogShown;
+  m.textContent = left > 0 ? "…" : "";
+  if(left <= 0 || !("IntersectionObserver" in window)){ if(left > 0){ catalogShown = catalogList.length; renderCatalogMore(); } return; }
+  catalogIO = new IntersectionObserver(es => { if(es.some(e => e.isIntersecting)) renderCatalogMore(); }, { rootMargin: "600px" });
+  catalogIO.observe(m);
+}
+function renderCatalogMore(){
+  const g = $("#catalog"), from = g.children.length, to = Math.min(catalogList.length, catalogShown + CAT_PAGE);
+  if(catalogShown < catalogList.length) catalogShown = to;
+  g.insertAdjacentHTML("beforeend", catalogList.slice(from, catalogShown).map(cardHTML).join(""));
+  setupCatalogMore();
 }
 
 function renderFooter(){
