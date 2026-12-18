@@ -2727,16 +2727,6 @@ const PRODUCTS = [
     desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
     options:[ { label:{ en:"For your personal account", ckb:"بۆ ئەکاونتی تایبەتی خۆت", ar:"لحسابك الشخصي" }, price:6000 } ] },
   /* ----- Xbox games added 18 Dec 2026 (list 3) ----- */
-  { isNew:true, imgFix:6, id:"ea-fc-27", dealEnd:"2027-01-06T10:00:00Z", cat:"xbox", platform:"XBOX", art:"xbox", icon:"controller", label:"EA SPORTS FC 27", sold:261,
-    image:"https://store-images.s-microsoft.com/image/apps.49396.13743839398469485.db2131e0-e679-48e9-9a6a-8a24fa7716b1.876359ab-f18f-4b94-8c99-e496d1161887?q=90&w=960&h=540", wide:true, bg:"#0b0b0f",
-    name:{ en:"EA SPORTS FC 27", ckb:"EA SPORTS FC 27", ar:"EA SPORTS FC 27" },
-    desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
-    options:[ { label:{ en:"For your personal account", ckb:"بۆ ئەکاونتی تایبەتی خۆت", ar:"لحسابك الشخصي" }, price:40000 } ] },
-  { isNew:true, imgFix:6, id:"battlefield-6", dealEnd:"2027-01-06T10:00:00Z", cat:"xbox", platform:"XBOX", art:"xbox", icon:"controller", label:"BATTLEFIELD 6", sold:260,
-    image:"https://store-images.s-microsoft.com/image/apps.19705.14559138935406168.e7f01a08-ebf9-41d8-88ba-39fb1a148711.b82a3392-b045-405c-9153-6ce42c05865a?q=90&w=960&h=540", wide:true, bg:"#0b0b0f",
-    name:{ en:"Battlefield 6", ckb:"Battlefield 6", ar:"Battlefield 6" },
-    desc:{ en:"Bought on your own personal Xbox account.", ckb:"ئەم یارییە بۆ ئەکاونتی تایبەتی خۆت دەکڕدرێت.", ar:"تُشترى هذه اللعبة على حسابك الشخصي في إكس بوكس." },
-    options:[ { label:{ en:"For your personal account", ckb:"بۆ ئەکاونتی تایبەتی خۆت", ar:"لحسابك الشخصي" }, price:26000 } ] },
   { isNew:true, imgFix:6, id:"elden-ring", dealEnd:"2027-01-06T10:00:00Z", cat:"xbox", platform:"XBOX", art:"xbox", icon:"controller", label:"ELDEN RING", sold:259,
     image:"https://store-images.s-microsoft.com/image/apps.30323.14537704372270848.6ecb6038-5426-409a-8660-158d1eb64fb0.08703491-f5dc-4b00-bca6-486b7b293c17?q=90&w=960&h=540", wide:true, bg:"#0b0b0f",
     name:{ en:"ELDEN RING", ckb:"ELDEN RING", ar:"ELDEN RING" },
@@ -4227,6 +4217,9 @@ const Catalog = (() => {
       if(x.desc && OLD_TXT.includes(String(x.desc.en || x.desc.ckb).trim())) x.desc = copy(NEW_D.desc);
       (x.options || []).forEach(o => { if(o.label && OLD_LBL.includes(o.label.en || o.label.ckb)) o.label = copy(NEW_L); });
     });
+    /* Prices set by the owner (Dec 18): always applied, even over a saved catalog */
+    const FORCE_PRICE = { bf6: 26000, fc27: 40000 };
+    cat.products.forEach(x => { if(FORCE_PRICE[x.id]) (x.options || []).forEach(o => { o.price = FORCE_PRICE[x.id]; delete o.old; }); });
     /* Xbox Store deal end dates always come from data.js */
     ORIGINAL.products.forEach(p => {
       const q = cat.products.find(x => x.id === p.id);
@@ -4795,7 +4788,7 @@ function dealLeft(p){
   return T("deal_ends").replace("{n}", Math.ceil(ms / 86400000));   // counted like the Xbox Store ("ends in 12 days")
 }
 function dealHTML(p){
-  if(dealOver(p)) return `<span class="deal-end over">${ic("clock")}<span>${T("deal_over")}</span></span>`;
+  if(dealOver(p)) return "";
   const t = dealLeft(p); return t ? `<span class="deal-end">${ic("clock")}<span>${t}</span></span>` : "";
 }
 /* Deal date passed (checked against the Xbox Store): the price is taken away and "No discount now" is shown */

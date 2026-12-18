@@ -52,6 +52,9 @@ const Catalog = (() => {
       if(x.desc && OLD_TXT.includes(String(x.desc.en || x.desc.ckb).trim())) x.desc = copy(NEW_D.desc);
       (x.options || []).forEach(o => { if(o.label && OLD_LBL.includes(o.label.en || o.label.ckb)) o.label = copy(NEW_L); });
     });
+    /* Prices set by the owner (Dec 18): always applied, even over a saved catalog */
+    const FORCE_PRICE = { bf6: 26000, fc27: 40000 };
+    cat.products.forEach(x => { if(FORCE_PRICE[x.id]) (x.options || []).forEach(o => { o.price = FORCE_PRICE[x.id]; delete o.old; }); });
     /* Xbox Store deal end dates always come from data.js */
     ORIGINAL.products.forEach(p => {
       const q = cat.products.find(x => x.id === p.id);
