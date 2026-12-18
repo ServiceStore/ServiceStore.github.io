@@ -39,7 +39,8 @@ const ReviewStore = (() => {
 
     // Coming back from the email sign-in link
     if(auth.isSignInWithEmailLink(location.href)){
-      const email = local.get("emailForSignIn");
+      /* Opened in another browser than the one used to log in? The admin page can still use the owner email */
+      const email = local.get("emailForSignIn") || ((typeof SETTINGS !== "undefined" && /admin/.test(location.pathname)) ? SETTINGS.ownerEmail : null);
       if(email){
         try { await auth.signInWithEmailLink(email, location.href); local.del("emailForSignIn"); }
         catch(e){ console.error(e); }
