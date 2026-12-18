@@ -1106,7 +1106,8 @@ a.btn{text-decoration:none}
 .modal .deal-end{font-size:.85rem;margin:6px 0}
 /* Xbox Store deal is over: no price, "No discount now" */
 .deal-end.over{background:rgba(255,99,99,.12);border-color:rgba(255,99,99,.4);color:#ff7b7b}
-.no-deal{color:#ff7b7b;font-weight:800;font-size:.8rem;line-height:1.2}
+.no-deal{color:#ff7b7b;font-weight:800;font-size:.8rem;line-height:1.2;display:flex;flex-direction:column;gap:2px}
+.no-deal small{color:#c9d1cc;font-weight:600;font-size:.68rem;line-height:1.25}
 .m-total .no-deal{font-size:1rem}
 .btn[disabled],.cart-sq[disabled]{opacity:.45;pointer-events:none}
 
@@ -3905,7 +3906,7 @@ const TEXT = {
     logo_title:"Your trusted gaming store", customers:"Happy customers", avg_delivery:"Avg. delivery",
     t1:"Guaranteed", t1d:"Every service comes with a guarantee", t2:"Payment methods", t2d:"FastPay · FIB · Zain Cash · Qi Card · AsiaPay", t3:"Korek & Asia accepted", t3d:"Small extra charge on the price", flash:"Flash deals", ends:"Ends in",
     best:"Best sellers", sold:"sold",
-    see_all:"See all", deal_ends:"Deal ends in {n} days", deal_over:"No discount now", store_title:"All products",
+    see_all:"See all", deal_ends:"Deal ends in {n} days", deal_over:"No discount now", deal_contact:"Contact us for the current price", store_title:"All products",
     sort_popular:"Most popular", sort_low:"Price: low to high", sort_high:"Price: high to low", df_all:"All games", df_on:"On discount now", df_off:"No discount now",
     faq:"Questions",
     q1:"Do the services come with a guarantee?", a1:"Yes, every service comes with a guarantee.", q2:"What payment methods do you accept?", a2:"FastPay, FIB, Zain Cash, Qi Card (Rafidain), AsiaPay.", q3:"Do you accept Korek and Asia balance if I have no other payment method?", a3:"Yes, we accept them, but paying with Korek or Asia adds a small extra charge to the price of every service.", follow_t:"Stay in the loop", follow_d:"Follow us for new deals, flash sales and giveaways.",
@@ -3956,7 +3957,7 @@ const TEXT = {
     logo_title:"فرۆشگای متمانەپێکراوی یارییەکانت", customers:"کڕیاری دڵخۆش", avg_delivery:"تێکڕای گەیاندن",
     t1:"گەرەنتی و زەمان", t1d:"هەموو خزمەتگوزارییەکان گەرەنتییان لەگەڵدایە", t2:"ڕێگاکانی پارەدان", t2d:"FastPay · FIB · Zain Cash · Qi Card · AsiaPay", t3:"کۆرەک و ئاسیا وەردەگرین", t3d:"بە زیادەیەکی کەم لە نرخ", flash:"داشکاندنی کاتی", ends:"کۆتایی دێت لە",
     best:"پڕفرۆشترینەکان", sold:"فرۆشراو",
-    see_all:"هەمووی ببینە", deal_ends:"داشکاندن: {n} ڕۆژی ماوە", deal_over:"ئێستا داشکاندنی نییە", store_title:"هەموو بەرهەمەکان",
+    see_all:"هەمووی ببینە", deal_ends:"داشکاندن: {n} ڕۆژی ماوە", deal_over:"ئێستا داشکاندنی نییە", deal_contact:"بۆ نرخی ئێستا پەیوەندیمان پێوە بکە", store_title:"هەموو بەرهەمەکان",
     sort_popular:"بەناوبانگترین", sort_low:"نرخ: کەم بۆ زۆر", sort_high:"نرخ: زۆر بۆ کەم", df_all:"هەموو یارییەکان", df_on:"ئێستا داشکاندنی هەیە", df_off:"ئێستا داشکاندنی نییە",
     faq:"پرسیارەکان",
     q1:"ئایا خزمەتگوزارییەکان زەمانیان هەیە؟", a1:"بەڵێ، هەموو خزمەتگوزارییەکان گەرەنتی و زەمانیان لەگەڵدایە.", q2:"ڕێگاکانی پارەدان چین؟", a2:"FastPay, FIB, Zain Cash, Qi Card (Rafidain), AsiaPay.", q3:"ئایا کۆرەک و ئاسیا وەردەگرن گەر ڕێگاکانی تری پارەناردنم نەبێت؟", a3:"بەڵێ وەریدەگرین، بەڵام بە کۆرەک و ئاسیا نرخی هەموو خزمەتگوزارییەکان هەندێک زیاد دەکات.", follow_t:"ئاگادار بە", follow_d:"فۆڵۆمان بکە بۆ داشکاندنی نوێ، ئۆفەری تایبەت و خەڵات.",
@@ -4007,7 +4008,7 @@ const TEXT = {
     logo_title:"متجر ألعابك الموثوق", customers:"عملاء سعداء", avg_delivery:"متوسط التسليم",
     t1:"ضمان", t1d:"جميع الخدمات مع ضمان", t2:"طرق الدفع", t2d:"FastPay · FIB · Zain Cash · Qi Card · AsiaPay", t3:"نقبل كورك وآسيا", t3d:"مع زيادة بسيطة في السعر", flash:"عروض لفترة محدودة", ends:"ينتهي خلال",
     best:"الأكثر مبيعاً", sold:"مُباع",
-    see_all:"عرض الكل", deal_ends:"العرض ينتهي خلال {n} أيام", deal_over:"لا يوجد خصم حالياً", store_title:"جميع المنتجات",
+    see_all:"عرض الكل", deal_ends:"العرض ينتهي خلال {n} أيام", deal_over:"لا يوجد خصم حالياً", deal_contact:"تواصل معنا لمعرفة السعر الحالي", store_title:"جميع المنتجات",
     sort_popular:"الأكثر شعبية", sort_low:"السعر: من الأقل", sort_high:"السعر: من الأعلى", df_all:"كل الألعاب", df_on:"عليها خصم الآن", df_off:"لا يوجد خصم حالياً",
     faq:"الأسئلة الشائعة",
     q1:"هل الخدمات عليها ضمان؟", a1:"نعم، جميع الخدمات مع ضمان.", q2:"ما طرق الدفع؟", a2:"FastPay, FIB, Zain Cash, Qi Card (Rafidain), AsiaPay.", q3:"هل تقبلون رصيد كورك وآسيا إذا لم تتوفر لدي طرق دفع أخرى؟", a3:"نعم نقبلها، لكن الدفع بكورك أو آسيا يزيد سعر جميع الخدمات قليلاً.", follow_t:"ابقَ على اطلاع", follow_d:"تابعنا للعروض الجديدة والتخفيضات والمسابقات.",
@@ -4219,6 +4220,7 @@ const Catalog = (() => {
     });
     /* Prices set by the owner (Dec 18): always applied, even over a saved catalog */
     const FORCE_PRICE = { bf6: 26000, fc27: 40000 };
+    cat.products.forEach(x => { if(/^(bf\d+|fc\d+)$/.test(x.id)) x.dealEnd = "2027-01-06T10:00:00Z"; });
     cat.products.forEach(x => { if(FORCE_PRICE[x.id]) (x.options || []).forEach(o => { o.price = FORCE_PRICE[x.id]; delete o.old; }); });
     /* Xbox Store deal end dates always come from data.js */
     ORIGINAL.products.forEach(p => {
@@ -4793,7 +4795,7 @@ function dealHTML(p){
 }
 /* Deal date passed (checked against the Xbox Store): the price is taken away and "No discount now" is shown */
 function dealOver(p){ return !!(p && p.dealEnd && !(new Date(p.dealEnd) - Date.now() > 0)); }
-function noDeal(){ return `<span class="no-deal">${T("deal_over")}</span>`; }
+function noDeal(){ return `<span class="no-deal">${T("deal_over")}<small>${T("deal_contact")}</small></span>`; }
 function priceOr(p, n){ return dealOver(p) ? noDeal() : `<b>${money(n)}</b>`; }
 
 function cardHTML(p){

@@ -54,6 +54,7 @@ const Catalog = (() => {
     });
     /* Prices set by the owner (Dec 18): always applied, even over a saved catalog */
     const FORCE_PRICE = { bf6: 26000, fc27: 40000 };
+    cat.products.forEach(x => { if(/^(bf\d+|fc\d+)$/.test(x.id)) x.dealEnd = "2027-01-06T10:00:00Z"; });
     cat.products.forEach(x => { if(FORCE_PRICE[x.id]) (x.options || []).forEach(o => { o.price = FORCE_PRICE[x.id]; delete o.old; }); });
     /* Xbox Store deal end dates always come from data.js */
     ORIGINAL.products.forEach(p => {
