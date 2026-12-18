@@ -42,7 +42,7 @@ const ReviewStore = (() => {
       /* Opened in another browser than the one used to log in? The admin page can still use the owner email */
       const email = local.get("emailForSignIn") || ((typeof SETTINGS !== "undefined" && /admin/.test(location.pathname)) ? SETTINGS.ownerEmail : null);
       if(email){
-        try { await auth.signInWithEmailLink(email, location.href); local.del("emailForSignIn"); }
+        try { await auth.signInWithEmailLink(email, location.href); local.del("emailForSignIn"); try { if(/admin/.test(location.pathname)) localStorage.setItem("adm_login_at", String(Date.now())); } catch(e2){} }
         catch(e){ console.error(e); }
       }
       history.replaceState(null, "", location.pathname);

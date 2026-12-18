@@ -44,7 +44,7 @@ if(!live){
       $("#so").onclick = e => { e.preventDefault(); ReviewStore.signOut(); }; return;
     }
     /* Safety: a login lasts at most 1 hour on any device. After that, password + Gmail again. */
-    const since = Date.parse((user.metadata && user.metadata.lastSignInTime) || "") || 0;
+    const since = loginSince(user);
     if(Date.now() - since > SESSION_MAX){ endSession("Your login expired (1 hour). Log in again with your password and Gmail."); return; }
     start();
   });
@@ -81,6 +81,12 @@ if(!live){
   };
 }
 
+/* When this login started: the moment the Gmail link was opened on this phone (its own clock), else Firebase's time */
+function loginSince(u){
+  let at = 0; try { at = parseInt(localStorage.getItem("adm_login_at") || "0", 10) || 0; } catch(e){}
+  const fb = Date.parse((u && u.metadata && u.metadata.lastSignInTime) || "") || 0;
+  return at && at <= Date.now() + 60000 ? Math.max(at, 0) : fb;
+}
 /* ---------- session safety: log out button, 1-hour limit, 20 minutes idle ---------- */
 var SESSION_MAX = 60 * 60 * 1000, IDLE_MAX = 20 * 60 * 1000;
 var lastTouch = Date.now(), sessionTimer = null;
@@ -100,7 +106,7 @@ function watchSession(){
   $("#logout").onclick = () => { if(!dirty || confirmLeave()) endSession("You logged out."); };
   sessionTimer = setInterval(() => {
     const u = live && firebase.auth().currentUser;
-    const since = u ? (Date.parse(u.metadata.lastSignInTime || "") || 0) : 0;
+    const since = u ? loginSince(u) : 0;
     if(live && Date.now() - since > SESSION_MAX && !dirty) return endSession("Your login expired (1 hour). Log in again with your password and Gmail.");
     if(Date.now() - lastTouch > IDLE_MAX && !dirty) return endSession("Logged out after 20 minutes without use. Log in again with your password and Gmail.");
   }, 30 * 1000);
