@@ -40,6 +40,8 @@
 <meta name="apple-mobile-web-app-title" content="Service Store">
 <meta name="application-name" content="Service Store">
 <meta name="theme-color" content="#0b0f0d">
+<!-- first slider picture: start downloading it right away (biggest picture on the first screen) -->
+<link rel="preload" as="image" href="bundle-streaming-wide.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- fonts load in the background so the page never waits for them -->
@@ -862,7 +864,9 @@ html[dir="rtl"] .cat-hero{background:
     radial-gradient(400px 240px at 90% 110%, rgba(var(--tcr),0.35), transparent 70%),
     linear-gradient(225deg, transparent, rgba(var(--tcr),.18)), #0d0d10}
 .cat-hero.pop{animation:heroPop .6s cubic-bezier(.2,.8,.2,1)}
+.cat-hero.pop2{animation:heroPop2 .6s cubic-bezier(.2,.8,.2,1)}
 @keyframes heroPop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes heroPop2{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 .ch-scene{position:absolute;top:0;right:0;bottom:0;left:0;z-index:-1}
 .ch-scene .fl{filter:blur(var(--b)) drop-shadow(0 0 14px var(--tc))}
 .cat-hero::after{
@@ -1117,15 +1121,15 @@ html.splash-on{overflow:hidden}
 #splash.out{opacity:0;visibility:hidden}
 #splash .sp-glow{position:absolute;width:420px;height:420px;border-radius:50%;top:calc(50% - 300px);
   background:radial-gradient(circle, rgba(34,197,94,.35), transparent 65%);filter:blur(10px);animation:spGlow 2.6s ease-in-out infinite}
-#splash .sp-logo{position:relative;width:150px;height:150px;margin-bottom:22px;animation:spPop 1s cubic-bezier(.2,1.4,.4,1) both}
+#splash .sp-logo{position:relative;width:150px;height:150px;margin-bottom:22px;animation:spPop .6s cubic-bezier(.2,1.4,.4,1) both}
 #splash .sp-logo img{position:relative;width:100%;height:100%;border-radius:50%;object-fit:cover;background:#fff;
   box-shadow:0 0 0 5px #fff, 0 0 40px rgba(34,197,94,.55), 0 18px 40px rgba(0,0,0,.6)}
-#splash .sp-logo img{animation:spSpin 1s cubic-bezier(.2,.9,.3,1) both}
-#splash .sp-ring{position:absolute;top:-14px;right:-14px;bottom:-14px;left:-14px;border-radius:50%;border:2px solid rgba(34,197,94,.7);animation:spRing 1.8s ease-out .5s infinite}
-#splash .sp-ring.r2{animation-delay:1.1s}
+#splash .sp-logo img{animation:spSpin .6s cubic-bezier(.2,.9,.3,1) both}
+#splash .sp-ring{position:absolute;top:-14px;right:-14px;bottom:-14px;left:-14px;border-radius:50%;border:2px solid rgba(34,197,94,.7);animation:spRing 1.4s ease-out .3s infinite}
+#splash .sp-ring.r2{animation-delay:.8s}
 #splash .sp-hi{margin:0;width:100%;text-align:center;color:#cfe9dc;font-size:1.15rem;font-weight:600;letter-spacing:.3px;font-family:"Noto Kufi Arabic","Rubik",system-ui,sans-serif;
-  opacity:0;animation:spUp .7s ease .75s both}
-#splash .sp-name{margin:0;width:100%;text-align:center;white-space:nowrap;font:800 clamp(1.5rem,8vw,2rem)/1.1 "Rubik",system-ui,sans-serif;letter-spacing:2px;color:#fff;opacity:0;animation:spUp .7s ease 1s both}
+  opacity:0;animation:spUp .5s ease .4s both}
+#splash .sp-name{margin:0;width:100%;text-align:center;white-space:nowrap;font:800 clamp(1.5rem,8vw,2rem)/1.1 "Rubik",system-ui,sans-serif;letter-spacing:2px;color:#fff;opacity:0;animation:spUp .5s ease .55s both}
 #splash .sp-name b{color:#22c55e;text-shadow:0 0 18px rgba(34,197,94,.6)}
 @keyframes spPop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
 @keyframes spSpin{0%{transform:rotate(-180deg)}100%{transform:rotate(0)}}
@@ -1257,8 +1261,8 @@ html.xmas .santa{display:block}
   document.getElementById("sp-hi").textContent = hi;
   if(l !== "en") document.getElementById("sp-hi").dir = "rtl";
   document.documentElement.classList.add("splash-on");
-  setTimeout(function(){ sp.classList.add("out"); document.documentElement.classList.remove("splash-on"); }, 2600);
-  setTimeout(function(){ sp.remove(); }, 3300);
+  setTimeout(function(){ sp.classList.add("out"); document.documentElement.classList.remove("splash-on"); }, 1700);
+  setTimeout(function(){ sp.remove(); }, 2400);
   sp.addEventListener("click", function(){ sp.classList.add("out"); document.documentElement.classList.remove("splash-on"); setTimeout(function(){ sp.remove(); }, 600); });
 })();
 </script>
@@ -4082,7 +4086,13 @@ const ReviewStore = (() => {
   }
 
   let initPromise = null;
-  function init(){ return initPromise || (initPromise = _init()); }
+  /* Firebase (reviews, sign-in, saved catalog, visitor counter) starts after the page has loaded,
+     so it never slows down the first screen */
+  const afterLoad = new Promise(res => {
+    const go = () => (window.requestIdleCallback ? requestIdleCallback(() => res(), { timeout: 1500 }) : setTimeout(res, 300));
+    if(document.readyState === "complete") go(); else window.addEventListener("load", go, { once: true });
+  });
+  function init(){ return initPromise || (initPromise = afterLoad.then(_init)); }
   async function _init(){
     if(!live){ user = local.get("demo_user"); emit(); return; }
     const base = "https://cdn.jsdelivr.net/npm/firebase@10.12.2/";
@@ -4400,9 +4410,26 @@ const Catalog = (() => {
     }
   }
 
+  /* Returning visitors: show the Store Manager catalog saved on this phone last time, right away */
+  let shownSig = null;
+  const sigOf = s => JSON.stringify(s.cat) + "|" + JSON.stringify(s.images || {});
+  function useCached(){
+    if(!live) return false;
+    try {
+      const c = LS.get("live_catalog");
+      if(!c || !c.cat) return false;
+      if(JSON.stringify(c.cat).includes('"db:') && !Object.keys(c.images || {}).length) return false;
+      const sig = sigOf(c);
+      apply(c.cat, c.images || {});
+      shownSig = sig;
+      return true;
+    } catch(e){ return false; }
+  }
+
   async function load(){
     const saved = await fetchSaved();
     if(!saved) return false;
+    if(shownSig && sigOf(saved) === shownSig) return false;   // nothing changed: no second redraw
     apply(saved.cat, saved.images);
     return true;
   }
@@ -4430,7 +4457,7 @@ const Catalog = (() => {
     await db.collection("catalog").doc("main").delete();
   }
 
-  return { live, load, fetchSaved, save, reset, mergeNew, original: () => copy(ORIGINAL) };
+  return { live, load, useCached, fetchSaved, save, reset, mergeNew, original: () => copy(ORIGINAL) };
 })();
 
 </script>
@@ -4980,14 +5007,15 @@ function renderCatHero(){
   const n = withShop(catalogCat).filter(p => catalogCat === "all" || p.cat === catalogCat).length;
   el.style.setProperty("--tc", c.color); el.style.setProperty("--tcr", rgbOf(c.color).join());
   el.innerHTML = `
-    <div class="ch-scene"><div class="aur a1"></div><div class="aur a2"></div>${makeSparkles(innerWidth < 720 ? 14 : 40)}</div>
+    <div class="ch-scene"><div class="aur a1"></div><div class="aur a2"></div>${makeSparkles(matchMedia("(max-width: 719.98px)").matches ? 14 : 40)}</div>
     <div class="ch-orb"><span class="ch-ring"></span><span class="ch-ring r2"></span>${ic(c.icon)}</div>
     <div class="ch-text">
       <span class="ch-count">${T("cat_count").replace("{n}", n)}</span>
       <h2>${catalogCat === "all" ? T("store_title") : L(c)}</h2>
       <p>${L(c.tag || {en:""})}</p>
     </div>${catMarquee()}`;
-  el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
+  /* restart the pop animation by switching between two identical copies (no page re-measuring = faster start) */
+  const pop2 = el.classList.contains("pop"); el.classList.remove("pop", "pop2"); el.classList.add(pop2 ? "pop2" : "pop");
 }
 function selectCat(k){
   catalogCat = k; renderCats(); renderCatalog(); renderMenu(); renderCatHero();
@@ -5468,6 +5496,7 @@ $$("[data-icon]").forEach(el => {
   else el.innerHTML = ic(el.dataset.icon) + el.innerHTML;
 });
 cart = store.get("cart") || [];
+Catalog.useCached();
 if(SETTINGS.currencies[store.get("cur")]) currency = store.get("cur");
 setLanguage(store.get("lang") || SETTINGS.defaultLanguage);
 setTheme(catalogCat);
