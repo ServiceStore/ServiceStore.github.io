@@ -1112,6 +1112,10 @@ a.btn{text-decoration:none}
 .no-deal{color:#ff7b7b;font-weight:800;font-size:.8rem;line-height:1.2;display:flex;flex-direction:column;gap:2px}
 .no-deal small{color:#c9d1cc;font-weight:600;font-size:.68rem;line-height:1.25}
 .m-total .no-deal{font-size:1rem}
+.no-deal.ask{color:#ffc24b}
+.ask-box{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.ask-box .no-deal{font-size:1.05rem;align-items:center;text-align:center;gap:4px}
+.ask-box .no-deal small{font-size:.9rem}
 .btn[disabled],.cart-sq[disabled]{opacity:.45;pointer-events:none}
 
 /* ---------- Opening animation ---------- */
@@ -3892,7 +3896,7 @@ const PRODUCTS = [
     options:[ {label:"$1", price:2500}, {label:"$5", price:10000}, {label:"$10", price:17000}, {label:"$25", price:40000}, {label:"$50", price:78000}, {label:"$100", price:146000} ] },
 
   /* ----- AI & more ----- */
-  { imgFix:3, id:"apple", cat:"gift", platform:"iTUNES", art:"apple", icon:"gift", label:"iTUNES", sold:520,
+  { imgFix:3, askPrice:true, id:"apple", cat:"gift", platform:"iTUNES", art:"apple", icon:"gift", label:"iTUNES", sold:520,
     image:"itunes.jpg", bg:"#7a4fd8",
     name:{ en:"iTunes Gift Card", ckb:"کارتی دیاری iTunes", ar:"بطاقة هدايا iTunes" },
     desc:{ en:"For apps, games, music and subscriptions on iPhone, iPad and Mac.", ckb:"بۆ ئەپ، یاری و مۆسیقا لەسەر ئایفۆن، ئایپاد و ماک.", ar:"للتطبيقات والألعاب والموسيقى والاشتراكات على آيفون وآيباد وماك." },
@@ -3935,7 +3939,7 @@ const TEXT = {
     logo_title:"Your trusted gaming store", customers:"Happy customers", avg_delivery:"Avg. delivery",
     t1:"Guaranteed", t1d:"Every service comes with a guarantee", t2:"Payment methods", t2d:"FastPay · FIB · Zain Cash · Qi Card · AsiaPay", t3:"Korek & Asia accepted", t3d:"Small extra charge on the price", flash:"Flash deals", ends:"Ends in",
     best:"Best sellers", sold:"sold",
-    see_all:"See all", deal_ends:"Deal ends in {n} days", deal_over:"No discount now", deal_contact:"Contact us for the current price", store_title:"All products",
+    see_all:"See all", deal_ends:"Deal ends in {n} days", deal_over:"No discount now", deal_contact:"Contact us for the current price", ask_price:"Price changes all the time", ask_contact:"Message us for today's price", ask_btn:"Message us for the price", store_title:"All products",
     sort_popular:"Most popular", sort_low:"Price: low to high", sort_high:"Price: high to low", df_all:"All games", df_on:"On discount now", df_off:"No discount now",
     faq:"Questions",
     q1:"Do the services come with a guarantee?", a1:"Yes, every service comes with a guarantee.", q2:"What payment methods do you accept?", a2:"FastPay, FIB, Zain Cash, Qi Card (Rafidain), AsiaPay.", q3:"Do you accept Korek and Asia balance if I have no other payment method?", a3:"Yes, we accept them, but paying with Korek or Asia adds a small extra charge to the price of every service.", follow_t:"Stay in the loop", follow_d:"Follow us for new deals, flash sales and giveaways.",
@@ -3986,7 +3990,7 @@ const TEXT = {
     logo_title:"فرۆشگای متمانەپێکراوی یارییەکانت", customers:"کڕیاری دڵخۆش", avg_delivery:"تێکڕای گەیاندن",
     t1:"گەرەنتی و زەمان", t1d:"هەموو خزمەتگوزارییەکان گەرەنتییان لەگەڵدایە", t2:"ڕێگاکانی پارەدان", t2d:"FastPay · FIB · Zain Cash · Qi Card · AsiaPay", t3:"کۆرەک و ئاسیا وەردەگرین", t3d:"بە زیادەیەکی کەم لە نرخ", flash:"داشکاندنی کاتی", ends:"کۆتایی دێت لە",
     best:"پڕفرۆشترینەکان", sold:"فرۆشراو",
-    see_all:"هەمووی ببینە", deal_ends:"داشکاندن: {n} ڕۆژی ماوە", deal_over:"ئێستا داشکاندنی نییە", deal_contact:"بۆ نرخی ئێستا پەیوەندیمان پێوە بکە", store_title:"هەموو بەرهەمەکان",
+    see_all:"هەمووی ببینە", deal_ends:"داشکاندن: {n} ڕۆژی ماوە", deal_over:"ئێستا داشکاندنی نییە", deal_contact:"بۆ نرخی ئێستا پەیوەندیمان پێوە بکە", ask_price:"نرخ بەردەوام دەگۆڕێت", ask_contact:"نامەمان بۆ بنێرە بۆ زانینی نرخی ئێستا", ask_btn:"نامە بنێرە بۆ زانینی نرخ", store_title:"هەموو بەرهەمەکان",
     sort_popular:"بەناوبانگترین", sort_low:"نرخ: کەم بۆ زۆر", sort_high:"نرخ: زۆر بۆ کەم", df_all:"هەموو یارییەکان", df_on:"ئێستا داشکاندنی هەیە", df_off:"ئێستا داشکاندنی نییە",
     faq:"پرسیارەکان",
     q1:"ئایا خزمەتگوزارییەکان زەمانیان هەیە؟", a1:"بەڵێ، هەموو خزمەتگوزارییەکان گەرەنتی و زەمانیان لەگەڵدایە.", q2:"ڕێگاکانی پارەدان چین؟", a2:"FastPay, FIB, Zain Cash, Qi Card (Rafidain), AsiaPay.", q3:"ئایا کۆرەک و ئاسیا وەردەگرن گەر ڕێگاکانی تری پارەناردنم نەبێت؟", a3:"بەڵێ وەریدەگرین، بەڵام بە کۆرەک و ئاسیا نرخی هەموو خزمەتگوزارییەکان هەندێک زیاد دەکات.", follow_t:"ئاگادار بە", follow_d:"فۆڵۆمان بکە بۆ داشکاندنی نوێ، ئۆفەری تایبەت و خەڵات.",
@@ -4037,7 +4041,7 @@ const TEXT = {
     logo_title:"متجر ألعابك الموثوق", customers:"عملاء سعداء", avg_delivery:"متوسط التسليم",
     t1:"ضمان", t1d:"جميع الخدمات مع ضمان", t2:"طرق الدفع", t2d:"FastPay · FIB · Zain Cash · Qi Card · AsiaPay", t3:"نقبل كورك وآسيا", t3d:"مع زيادة بسيطة في السعر", flash:"عروض لفترة محدودة", ends:"ينتهي خلال",
     best:"الأكثر مبيعاً", sold:"مُباع",
-    see_all:"عرض الكل", deal_ends:"العرض ينتهي خلال {n} أيام", deal_over:"لا يوجد خصم حالياً", deal_contact:"تواصل معنا لمعرفة السعر الحالي", store_title:"جميع المنتجات",
+    see_all:"عرض الكل", deal_ends:"العرض ينتهي خلال {n} أيام", deal_over:"لا يوجد خصم حالياً", deal_contact:"تواصل معنا لمعرفة السعر الحالي", ask_price:"السعر يتغير باستمرار", ask_contact:"راسلنا لمعرفة السعر الحالي", ask_btn:"راسلنا لمعرفة السعر", store_title:"جميع المنتجات",
     sort_popular:"الأكثر شعبية", sort_low:"السعر: من الأقل", sort_high:"السعر: من الأعلى", df_all:"كل الألعاب", df_on:"عليها خصم الآن", df_off:"لا يوجد خصم حالياً",
     faq:"الأسئلة الشائعة",
     q1:"هل الخدمات عليها ضمان؟", a1:"نعم، جميع الخدمات مع ضمان.", q2:"ما طرق الدفع؟", a2:"FastPay, FIB, Zain Cash, Qi Card (Rafidain), AsiaPay.", q3:"هل تقبلون رصيد كورك وآسيا إذا لم تتوفر لدي طرق دفع أخرى؟", a3:"نعم نقبلها، لكن الدفع بكورك أو آسيا يزيد سعر جميع الخدمات قليلاً.", follow_t:"ابقَ على اطلاع", follow_d:"تابعنا للعروض الجديدة والتخفيضات والمسابقات.",
@@ -4369,6 +4373,12 @@ const Catalog = (() => {
       if(x){ clean(x.desc); (x.options || []).forEach(o => clean(o.desc)); }
     }
     if((cat.fixes || 0) < 18) cat.fixes = 18;
+    /* One-time (Dec 21): Apple / iTunes gift card: no price shown, "message us for today's price" */
+    if((cat.fixes || 0) < 19){
+      const x = cat.products.find(q => q.id === "apple");
+      if(x) x.askPrice = true;
+    }
+    if((cat.fixes || 0) < 19) cat.fixes = 19;
     return cat;
   }
   function apply(cat, images = {}){
@@ -4855,8 +4865,12 @@ function dealHTML(p){
 }
 /* Deal date passed (checked against the Xbox Store): the price is taken away and "No discount now" is shown */
 function dealOver(p){ return !!(p && p.dealEnd && !(new Date(p.dealEnd) - Date.now() > 0)); }
-function noDeal(){ return `<span class="no-deal">${T("deal_over")}<small>${T("deal_contact")}</small></span>`; }
-function priceOr(p, n){ return dealOver(p) ? noDeal() : `<b>${money(n)}</b>`; }
+/* askPrice: price changes all the time (e.g. Apple gift card): no price, "message us for today's price" */
+function askPrice(p){ return !!(p && p.askPrice); }
+function noPrice(p){ return dealOver(p) || askPrice(p); }
+function noDeal(p){ return askPrice(p) ? `<span class="no-deal ask">${T("ask_price")}<small>${T("ask_contact")}</small></span>`
+                                       : `<span class="no-deal">${T("deal_over")}<small>${T("deal_contact")}</small></span>`; }
+function priceOr(p, n){ return noPrice(p) ? noDeal(p) : `<b>${money(n)}</b>`; }
 
 function cardHTML(p){
   const deal = bestDeal(p);
@@ -4873,7 +4887,7 @@ function cardHTML(p){
         : `<span class="sub">${p.options.map(o => `<bdi>${L(o.label)}</bdi>`).slice(0,3).join(" · ")}</span>`}
       <div class="card-foot">
         <div class="price">${priceOr(p, minPrice(p))}</div>
-        ${dealOver(p) ? "" : `<span class="add-btn" aria-hidden="true">${ic("plus")}</span>`}
+        ${noPrice(p) ? "" : `<span class="add-btn" aria-hidden="true">${ic("plus")}</span>`}
       </div>
     </div>
   </button>`;
@@ -5063,8 +5077,8 @@ function renderSpot(){
         <div class="spot-foot">
           <div class="price"><small>${T("price")}</small>${priceOr(p, o.price)}</div>
           <div class="spot-btns">
-            <button class="cart-sq" id="spot-add" aria-label="${T("add_cart")}"${dealOver(p) ? " disabled" : ""}>${ic("cart")}</button>
-            <button class="btn" id="spot-buy"${dealOver(p) ? " disabled" : ""}>${ic("bolt")}${T("buy_now")}</button>
+            <button class="cart-sq" id="spot-add" aria-label="${T("add_cart")}"${noPrice(p) ? " disabled" : ""}>${ic("cart")}</button>
+            <button class="btn" id="spot-buy"${noPrice(p) ? " disabled" : ""}>${ic("bolt")}${T("buy_now")}</button>
           </div>
         </div>
       </div>
@@ -5160,8 +5174,8 @@ function renderCatalog(){
   if(dealFilter === "on")  list = list.filter(dealOn);
   if(dealFilter === "off") list = list.filter(p => !dealOn(p));
   if(sortMode === "popular") list.sort((a,b) => b.sold - a.sold);
-  if(sortMode === "low")     list.sort((a,b) => dealOver(a) - dealOver(b) || minPrice(a) - minPrice(b));
-  if(sortMode === "high")    list.sort((a,b) => dealOver(a) - dealOver(b) || minPrice(b) - minPrice(a));
+  if(sortMode === "low")     list.sort((a,b) => noPrice(a) - noPrice(b) || minPrice(a) - minPrice(b));
+  if(sortMode === "high")    list.sort((a,b) => noPrice(a) - noPrice(b) || minPrice(b) - minPrice(a));
   const ckey = catalogCat + "|" + dealFilter + "|" + sortMode + "|" + list.length;
   if(ckey !== catalogKey){ catalogKey = ckey; catalogPage = 0; }
   catalogList = list;
@@ -5238,7 +5252,7 @@ function runSearch(q, box = $("#search-results")){
     [p.name.en, p.name.ckb, p.name.ar, p.label, p.platform, CATEGORIES[p.cat].en].join(" ").toLowerCase().includes(q)
   ).slice(0,6);
   box.innerHTML = hits.length
-    ? hits.map(p => `<button class="sr-item" data-open="${p.id}">${artHTML(p)}<div><b>${L(p.name)}</b><span>${dealOver(p) ? T("deal_over") : moneyPlain(minPrice(p))}</span></div></button>`).join("")
+    ? hits.map(p => `<button class="sr-item" data-open="${p.id}">${artHTML(p)}<div><b>${L(p.name)}</b><span>${askPrice(p) ? T("ask_price") : dealOver(p) ? T("deal_over") : moneyPlain(minPrice(p))}</span></div></button>`).join("")
     : `<div class="sr-empty">${T("no_results")}</div>`;
   box.classList.add("open");
 }
@@ -5267,19 +5281,21 @@ function renderModal(){
       <span class="label">${T("choose")}</span>
       <div class="options">
         ${p.options.map((op,i) => `<button class="opt ${i===modalState.opt?"active":""}" data-opt="${i}">
-          <b><bdi>${L(op.label)}</bdi></b>${dealOver(p) ? "" : `<span>${fmt(op.price).num}</span>${op.old ? `<s>${fmt(op.old).num}</s>` : ""}`}
+          <b><bdi>${L(op.label)}</bdi></b>${noPrice(p) ? "" : `<span>${fmt(op.price).num}</span>${op.old ? `<s>${fmt(op.old).num}</s>` : ""}`}
         </button>`).join("")}
       </div>
+      ${askPrice(p) ? `<div class="ask-box">${noDeal(p)}
+        <a class="btn block messenger" href="${SETTINGS.socials.messenger || ("https://m.me/" + SETTINGS.messenger)}" target="_blank" rel="noopener">${ic("messenger")}${T("ask_btn")}</a></div>` : `
       <div class="qty-row">
         <div><span class="label">${T("qty")}</span>
           <div class="stepper"><button data-mq="-1" aria-label="-">${ic("minus")}</button><span>${modalState.qty}</span><button data-mq="1" aria-label="+">${ic("plus")}</button></div>
         </div>
-        <div style="text-align:end"><span class="label">${T("total")}</span><div class="m-total">${dealOver(p) ? noDeal() : money(o.price * modalState.qty)}</div></div>
+        <div style="text-align:end"><span class="label">${T("total")}</span><div class="m-total">${dealOver(p) ? noDeal(p) : money(o.price * modalState.qty)}</div></div>
       </div>
       <div class="m-actions">
         <button class="btn ghost" id="m-add"${dealOver(p) ? " disabled" : ""}>${ic("cart")}${T("add_cart")}</button>
         <button class="btn" id="m-buy"${dealOver(p) ? " disabled" : ""}>${ic("bolt")}${T("buy_now")}</button>
-      </div>
+      </div>`}
     </div>`;
 }
 
@@ -5294,7 +5310,7 @@ function saveCart(){ store.set("cart", cart); }
 function cartTotal(){ return cart.reduce((s,c) => s + byId(c.id).options[c.opt].price * c.qty, 0); }
 
 function renderCart(){
-  cart = cart.filter(c => byId(c.id) && byId(c.id).options[c.opt] && !(byId(c.id).outDate < Date.now()) && !dealOver(byId(c.id)));
+  cart = cart.filter(c => byId(c.id) && byId(c.id).options[c.opt] && !(byId(c.id).outDate < Date.now()) && !noPrice(byId(c.id)));
   const count = cart.reduce((s,c) => s + c.qty, 0);
   $("#cart-count").textContent = count || "";
   if(!cart.length){
@@ -5437,7 +5453,7 @@ document.addEventListener("click", e => {
   if(d.sopt){ spotOpt[heroItems()[slideIndex].id] = +d.sopt; renderSpot(); return startSlider(); }
   if(t.id === "spot-add" || t.id === "spot-buy"){
     const p = heroItems()[slideIndex];
-    if(dealOver(p)) return toast(T("deal_over"));
+    if(noPrice(p)) return toast(askPrice(p) ? T("ask_contact") : T("deal_over"));
     addToCart(p.id, spotOpt[p.id] != null ? spotOpt[p.id] : 0, 1);
     return t.id === "spot-buy" ? show("#drawer") : toast(T("added"));
   }
@@ -5462,7 +5478,7 @@ document.addEventListener("click", e => {
 
   if(d.opt !== undefined){ modalState.opt = +d.opt; return renderModal(); }
   if(d.mq){ modalState.qty = Math.max(1, Math.min(20, modalState.qty + +d.mq)); return renderModal(); }
-  if((t.id === "m-add" || t.id === "m-buy") && dealOver(byId(modalState.id))) return toast(T("deal_over"));
+  if((t.id === "m-add" || t.id === "m-buy") && noPrice(byId(modalState.id))) return toast(askPrice(byId(modalState.id)) ? T("ask_contact") : T("deal_over"));
   if(t.id === "m-add"){ addToCart(modalState.id, modalState.opt, modalState.qty); hideAll(); return toast(T("added")); }
   if(t.id === "m-buy"){ addToCart(modalState.id, modalState.opt, modalState.qty); $("#modal").classList.remove("open"); return show("#drawer"); }
 

@@ -2380,7 +2380,7 @@ const PRODUCTS = [
     options:[ {label:"$1", price:2500}, {label:"$5", price:10000}, {label:"$10", price:17000}, {label:"$25", price:40000}, {label:"$50", price:78000}, {label:"$100", price:146000} ] },
 
   /* ----- AI & more ----- */
-  { imgFix:3, id:"apple", cat:"gift", platform:"iTUNES", art:"apple", icon:"gift", label:"iTUNES", sold:520,
+  { imgFix:3, askPrice:true, id:"apple", cat:"gift", platform:"iTUNES", art:"apple", icon:"gift", label:"iTUNES", sold:520,
     image:"itunes.jpg", bg:"#7a4fd8",
     name:{ en:"iTunes Gift Card", ckb:"کارتی دیاری iTunes", ar:"بطاقة هدايا iTunes" },
     desc:{ en:"For apps, games, music and subscriptions on iPhone, iPad and Mac.", ckb:"بۆ ئەپ، یاری و مۆسیقا لەسەر ئایفۆن، ئایپاد و ماک.", ar:"للتطبيقات والألعاب والموسيقى والاشتراكات على آيفون وآيباد وماك." },

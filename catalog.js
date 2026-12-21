@@ -168,6 +168,12 @@ const Catalog = (() => {
       if(x){ clean(x.desc); (x.options || []).forEach(o => clean(o.desc)); }
     }
     if((cat.fixes || 0) < 18) cat.fixes = 18;
+    /* One-time (Dec 21): Apple / iTunes gift card: no price shown, "message us for today's price" */
+    if((cat.fixes || 0) < 19){
+      const x = cat.products.find(q => q.id === "apple");
+      if(x) x.askPrice = true;
+    }
+    if((cat.fixes || 0) < 19) cat.fixes = 19;
     return cat;
   }
   function apply(cat, images = {}){
