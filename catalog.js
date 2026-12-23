@@ -174,6 +174,16 @@ const Catalog = (() => {
       if(x) x.askPrice = true;
     }
     if((cat.fixes || 0) < 19) cat.fixes = 19;
+    /* One-time (Dec 23): clearer Kurdish for R6 / Minecraft / Gamertag (English game words); PUBG UC stays in DLC */
+    if((cat.fixes || 0) < 20){
+      const T20 = {"r6-credits-600": {"name": "Rainbow Six Siege · 600 Credits", "note": "Operators · Battle Pass · Skins", "desc": "• بۆ کردنەوەی کارەکتەری نوێ (Operators)\n• بۆ کڕینی Battle Pass\n• بۆ کڕینی Skin بۆ چەک و کارەکتەرەکان\nپێویستت بە یاری Rainbow Six Siege هەیە (یارییەکە لەگەڵیدا نییە).", "opt": "600 Credits"}, "r6-credits-1200": {"name": "Rainbow Six Siege · 1,200 Credits", "note": "Operators · Battle Pass · Skins", "desc": "• بۆ کردنەوەی کارەکتەری نوێ (Operators)\n• بۆ کڕینی Battle Pass\n• بۆ کڕینی Skin بۆ چەک و کارەکتەرەکان\nپێویستت بە یاری Rainbow Six Siege هەیە (یارییەکە لەگەڵیدا نییە).", "opt": "1,200 Credits"}, "r6-credits-3300": {"name": "Rainbow Six Siege · 3,300 Credits", "note": "Operators · Battle Pass · Skins", "desc": "• بۆ کردنەوەی کارەکتەری نوێ (Operators)\n• بۆ کڕینی Battle Pass\n• بۆ کڕینی Skin بۆ چەک و کارەکتەرەکان\nپێویستت بە یاری Rainbow Six Siege هەیە (یارییەکە لەگەڵیدا نییە).", "opt": "3,300 Credits"}, "mc-realms-plus": {"name": "Minecraft Realms Plus", "note": "Private server + 150+ packs", "desc": "• سێرڤەری تایبەتی خۆت (Realm) کە هەمیشە ئۆنلاینە\n• لەگەڵ تا 10 هاوڕێ پێکەوە یاری بکە، هاوڕێکانت بەخۆڕایی یاری دەکەن\n• زیاتر لە 150 Pack لە Marketplace (Worlds، Skins، Texture Packs)، هەموو مانگێک نوێ\nبۆ Minecraft Bedrock (Xbox، PC و مۆبایل)."}, "xbox-gamertag": {"name": "گۆڕینی ناوی Xbox (Gamertag)", "desc": "• ناوێکی نوێ بۆ Gamertag هەڵبژێرە، هەر ناوێک کە دەتەوێت\n• هەموو یاری، Achievements و هاوڕێکانت دەمێننەوە\n• ناوە نوێیەکەمان بۆ بنێرە، سەرەتا دڵنیا دەبینەوە کە بەردەستە"}};
+      cat.products.forEach(q => {
+        const t = T20[q.id]; if(!t) return;
+        ["name","note","desc"].forEach(k => { if(t[k] && q[k] && typeof q[k] === "object") q[k].ckb = t[k]; });
+        if(t.opt && q.options && q.options[0] && q.options[0].label && typeof q.options[0].label === "object") q.options[0].label.ckb = t.opt;
+      });
+    }
+    if((cat.fixes || 0) < 20) cat.fixes = 20;
     return cat;
   }
   function apply(cat, images = {}){
