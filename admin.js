@@ -38,7 +38,19 @@ if(!live){
   let checkingPassword = false;
   ReviewStore.onAuth(user => {
     if(checkingPassword) return;                       // step 1 (password) never opens the manager by itself
-    if(!user) return showLogin(outMsg || "Log in with your owner email and password.");
+    if(!user){
+      const le = ReviewStore.linkError ? ReviewStore.linkError() : "";
+      if(le && !outMsg){
+        showLogin("The Gmail link did not work.");
+        $("#login-msg").textContent =
+          /invalid-action-code|expired/.test(le) ? "This link was already used or is too old. Log in again with your password, then open only the NEWEST email from Gmail, once." :
+          /network/.test(le) ? "No internet connection when the link opened. Check the internet and log in again." :
+          /invalid-email|user-mismatch/.test(le) ? "The link is for a different email. Log in again with ariabdulaa05@gmail.com." :
+          "Please log in again with your password. (Reason: " + le + ")";
+        return;
+      }
+      return showLogin(outMsg || "Log in with your owner email and password.");
+    }
     if((user.email || "").toLowerCase() !== String(SETTINGS.ownerEmail).toLowerCase()){
       showLogin("This account has no access."); $("#login-msg").innerHTML = 'Signed in as ' + esc(user.email) + '. <a href="#" id="so">Sign out</a>';
       $("#so").onclick = e => { e.preventDefault(); ReviewStore.signOut(); }; return;
@@ -72,7 +84,7 @@ if(!live){
     }
     try {
       await firebase.auth().signOut();
-      await firebase.auth().sendSignInLinkToEmail(email, { url: location.origin + location.pathname, handleCodeInApp: true });
+      await firebase.auth().sendSignInLinkToEmail(email, { url: location.origin + location.pathname.replace(/\.html$/, ""), handleCodeInApp: true });
       try { localStorage.setItem("emailForSignIn", JSON.stringify(email)); } catch(e){}
       $("#pw").value = "";
       $("#login-msg").textContent = "Password correct ✓ We sent a login link to your Gmail. Open it on this device to enter.";
@@ -93,7 +105,7 @@ var lastTouch = Date.now(), sessionTimer = null;
 async function endSession(msg){
   outMsg = msg;
   clearInterval(sessionTimer); sessionTimer = null;
-  try { sessionStorage.removeItem("adm"); } catch(e){}
+  try { sessionStorage.removeItem("adm"); localStorage.removeItem("adm_login_at"); } catch(e){}
   try { if(live) await firebase.auth().signOut(); } catch(e){}
   if(started){ location.replace(location.pathname + "?out=" + encodeURIComponent(msg)); return; }
   showLogin(msg);

@@ -12,6 +12,7 @@ const ReviewStore = (() => {
   const listeners = [];
   const emit = () => listeners.forEach(f => f(user));
 
+  let linkError = "";   // why the last Gmail/email sign-in link failed (shown on the admin login page)
   const local = {
     get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
     set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
@@ -42,8 +43,10 @@ const ReviewStore = (() => {
       /* Opened in another browser than the one used to log in? The admin page can still use the owner email */
       const email = local.get("emailForSignIn") || ((typeof SETTINGS !== "undefined" && /admin/.test(location.pathname)) ? SETTINGS.ownerEmail : null);
       if(email){
-        try { await auth.signInWithEmailLink(email, location.href); local.del("emailForSignIn"); try { if(/admin/.test(location.pathname)) localStorage.setItem("adm_login_at", String(Date.now())); } catch(e2){} }
-        catch(e){ console.error(e); }
+        const isAdmin = /admin/.test(location.pathname);
+        try { if(isAdmin) localStorage.setItem("adm_login_at", String(Date.now())); } catch(e2){}   // set first, so the 1-hour check never sees an old time
+        try { await auth.signInWithEmailLink(email, location.href); local.del("emailForSignIn"); }
+        catch(e){ console.error(e); linkError = e.code || e.message || "unknown"; try { if(isAdmin) localStorage.removeItem("adm_login_at"); } catch(e2){} }
       }
       history.replaceState(null, "", location.pathname);
     }
@@ -91,7 +94,7 @@ const ReviewStore = (() => {
       local.set("demo_user", user); emit();
       return "signed";
     }
-    await auth.sendSignInLinkToEmail(email, { url: location.origin + location.pathname, handleCodeInApp: true });
+    await auth.sendSignInLinkToEmail(email, { url: location.origin + location.pathname.replace(/\.html$/, ""), handleCodeInApp: true });
     local.set("emailForSignIn", email);
     return "sent";
   }
@@ -123,5 +126,6 @@ const ReviewStore = (() => {
   }
 
   return { live, init, list, save, nextOrder, signInGoogle, signInEmail, signOut, stats,
+           linkError: () => linkError,
            onAuth: f => listeners.push(f), get user(){ return user; } };
 })();
