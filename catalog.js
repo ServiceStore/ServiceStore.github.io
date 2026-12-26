@@ -184,6 +184,13 @@ const Catalog = (() => {
       });
     }
     if((cat.fixes || 0) < 20) cat.fixes = 20;
+    /* One-time (Dec 26): section order: movies, Game Pass, AI first, then games, gift cards, VPN; own extra sections stay last */
+    if((cat.fixes || 0) < 21){
+      const ORD = ["all","movies","gamepass","ai","fortnite","xbox","pc","mobile","gift","vpn"];
+      const pos = c => { const i = ORD.indexOf(c.key); return i < 0 ? ORD.length : i; };
+      cat.categories.sort((a, b) => pos(a) - pos(b));
+    }
+    if((cat.fixes || 0) < 21) cat.fixes = 21;
     return cat;
   }
   function apply(cat, images = {}){
