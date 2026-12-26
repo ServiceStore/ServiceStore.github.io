@@ -4987,9 +4987,17 @@ window.artFail = img => {
   box.classList.add("art-failed");
 };
 /* phones: ask the store for small pictures (480x270) so many cards do not exhaust memory */
-function smallImg(u){ return typeof u === "string" ? u.replace(/([?&])w=960&h=540/, "$1w=480&h=270") : u; }
-function artHTML(p, extra = ""){
-  if(p && p.image && /w=960&h=540/.test(p.image)){ p = Object.assign({}, p, { image: smallImg(p.image), alt: smallImg(p.alt) }); }
+function smallImg(u){
+  if(typeof u !== "string") return u;
+  return u.replace(/([?&])w=960&h=540/, "$1w=440&h=248").replace(/([?&])w=600&h=900/, "$1w=340&h=510").replace(/([?&])q=90/, "$1q=72");
+}
+/* a bit bigger for the open product window and the big slider (still lighter than the 960px originals) */
+function medImg(u){
+  if(typeof u !== "string") return u;
+  return u.replace(/([?&])w=960&h=540/, "$1w=680&h=383").replace(/([?&])w=600&h=900/, "$1w=420&h=630").replace(/([?&])q=90/, "$1q=78");
+}
+function artHTML(p, extra = "", big){
+  if(p && p.image && /w=(960&h=540|600&h=900)/.test(p.image)){ const f = big ? medImg : smallImg; p = Object.assign({}, p, { image: f(p.image), alt: f(p.alt) }); }
   if(p.image && (p.wide || /steamstatic\.com|s-microsoft\.com/.test(p.image))) return `<div class="art art-img art-wide ${extra}" style="--art:${p.bg || "#0b0b0f"}">
     <img class="fgimg" src="${p.image}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-alts="${[p.alt, ...steamAlts(p.alt || p.image)].filter(Boolean).join("|")}" onerror="artFail(this)">
     <span class="art-label">${p.label}</span><span class="art-shine"></span></div>`;
@@ -5239,7 +5247,7 @@ function renderSpot(){
     <div class="spot-card ${p.image ? "has-img" : ""}" style="--art:${p.image ? p.bg : ART[p.art]}">
       ${p.id === "bundle-streaming" ? `<span class="trio-ring"></span>` : ""}
       <span class="spot-plat">${ic(CATEGORIES[p.cat].icon)}${p.platform}</span>
-      ${p.image ? `<img class="spot-img" src="${(p.id === "bundle-streaming" && "bundle-streaming-wide.jpg") || p.spotImage || p.image}" alt="">` : `<div class="spot-icon">${ic(p.icon)}</div><div class="spot-mark">${p.label}</div>`}
+      ${p.image ? `<img class="spot-img" src="${(p.id === "bundle-streaming" && "bundle-streaming-wide.jpg") || p.spotImage || medImg(p.image)}" alt="">` : `<div class="spot-icon">${ic(p.icon)}</div><div class="spot-mark">${p.label}</div>`}
       <div class="spot-body">
         ${p.note ? `<span class="note-pill">${ic("star")}<span>${L(p.note)}</span></span>` : ""}
         <h1>${L(p.name)}</h1>
@@ -5443,7 +5451,7 @@ function renderModal(){
   const p = byId(modalState.id), o = p.options[modalState.opt];
   $("#modal-inner").style.setProperty("--acc", fxOf(p)[1]); $("#modal-inner").style.setProperty("--accr", rgbOf(fxOf(p)[1]).join());
   $("#modal-inner").innerHTML = `
-    ${p.picker ? pkHero(p) : artHTML(o.image ? {...p, image:o.image} : p)}
+    ${p.picker ? pkHero(p) : artHTML(o.image ? {...p, image:o.image} : p, "", true)}
     <div>
       <span class="m-plat">${p.platform} · ${L(CATEGORIES[p.cat])}</span>
       <h3>${L(p.name)}</h3>
