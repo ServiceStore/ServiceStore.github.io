@@ -1277,6 +1277,32 @@ html.xmas .santa{display:block}
 
 
 .pk-hero.wide,.modal .pk-hero.wide{aspect-ratio:16/9;width:100%}.pk-hero.wide .pk-slide img{object-fit:cover}
+
+/* --- Cleaner look, 28 Dec 2026: plain lists, no star labels, no glow box --- */
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px;border-top:1px solid #26292b;border-bottom:1px solid #26292b}
+.trust div{flex-direction:row!important;align-items:flex-start;gap:14px;text-align:start!important;padding:14px 2px!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.trust i{background:none!important;border:0!important;width:22px!important;height:22px!important;color:#aab2af!important;margin-top:3px}
+.trust i svg{width:22px;height:22px}
+.trust p{flex:1;margin:0}
+.trust b{font-size:.95rem}
+.best{gap:0 28px!important}
+.best-item{background:none!important;border:0!important;border-bottom:1px solid #26292b!important;border-radius:0!important;box-shadow:none!important;padding:12px 0!important}
+.best-item .rank{font-size:1rem!important;font-weight:600!important;color:#7d8582!important;-webkit-text-fill-color:#7d8582;background:none!important;width:18px!important;min-width:18px!important}
+.best-info span{display:none!important}
+.note-pill{background:none!important;border:0!important;padding:0!important;color:#e3bd5c!important;box-shadow:none!important}
+.note-pill>svg{display:none!important}
+/* slanted colour mark, and "See all" as a white button like the arrows */
+.sec-head h2 .bar{width:6px;height:24px;border-radius:1px;transform:skewX(-16deg);margin-inline:3px;flex-shrink:0}
+#cat-rows .see-all{color:#fff;height:38px;padding:0 16px;border:1px solid var(--line-2);border-radius:99px;background:var(--panel);gap:6px;font-size:.86rem;line-height:1}
+#cat-rows .see-all:hover{border-color:var(--green)}
+#cat-rows .see-all .flip,#cat-rows .arrow span{display:grid!important;place-items:center}
+@media(min-width:901px){.spot-body .note-pill{background:rgba(0,0,0,.7)!important;padding:3px 9px!important;border-radius:6px}}
+.card:not([data-cat="xbox"]):not([data-cat="pc"]) .badge.plat{display:none!important}
+.follow{background:#151718!important;border:0!important;border-radius:14px!important;box-shadow:none!important}
+@media(max-width:900px){
+  .trust{display:block}
+  .trust div+div{border-top:1px solid #26292b!important}
+}
 </style>
 </head>
 <body>
@@ -4138,7 +4164,7 @@ const TEXT = {
     featured:"Featured", from:"from", currency:"IQD",
     buy_now:"Buy now", add_cart:"Add to cart", details:"Details",
     logo_title:"Your trusted gaming store", customers:"Happy customers", avg_delivery:"Avg. delivery",
-    t1:"Guaranteed", t1d:"Every service comes with a guarantee", t2:"Payment methods", t2d:"FastPay · FIB · Zain Cash · Qi Card · AsiaPay", t3:"Korek & Asia accepted", t3d:"Small extra charge on the price", flash:"Flash deals", ends:"Ends in",
+    t1:"Guaranteed", t1d:"Every service comes with a guarantee", t2:"Payment methods", t2d:"FastPay · FIB · Zain Cash · Qi Card · AsiaPay", t3:"Korek & Asia accepted", t3d:"With Korek and Asia, the product price becomes a bit higher", flash:"Flash deals", ends:"Ends in",
     best:"Best sellers", sold:"sold",
     see_all:"See all", deal_ends:"Deal ends in {n} days", deal_over:"No discount now", deal_contact:"Contact us for the current price", ask_price:"Price changes all the time", ask_contact:"Message us for today's price", ask_btn:"Message us for the price", store_title:"All products",
     sort_popular:"Most popular", sort_low:"Price: low to high", sort_high:"Price: high to low", df_all:"All games", df_on:"On discount now", df_off:"No discount now",
@@ -4189,7 +4215,7 @@ const TEXT = {
     featured:"تایبەت", from:"لە", currency:"دینار",
     buy_now:"ئێستا بیکڕە", add_cart:"زیادکردن بۆ سەبەتە", details:"وردەکاری",
     logo_title:"فرۆشگای متمانەپێکراوی یارییەکانت", customers:"کڕیاری دڵخۆش", avg_delivery:"تێکڕای گەیاندن",
-    t1:"گەرەنتی و زەمان", t1d:"هەموو خزمەتگوزارییەکان گەرەنتییان لەگەڵدایە", t2:"ڕێگاکانی پارەدان", t2d:"FastPay · FIB · Zain Cash · Qi Card · AsiaPay", t3:"کۆرەک و ئاسیا وەردەگرین", t3d:"بە زیادەیەکی کەم لە نرخ", flash:"داشکاندنی کاتی", ends:"کۆتایی دێت لە",
+    t1:"گەرەنتی و زەمان", t1d:"هەموو خزمەتگوزارییەکان گەرەنتییان لەگەڵدایە", t2:"ڕێگاکانی پارەدان", t2d:"FastPay · FIB · Zain Cash · Qi Card · AsiaPay", t3:"کۆرەک و ئاسیا وەردەگرین", t3d:"بە کۆرەک و ئاسیا، نرخی بەرهەمەکە کەمێک زیاتر دەبێت", flash:"داشکاندنی کاتی", ends:"کۆتایی دێت لە",
     best:"پڕفرۆشترینەکان", sold:"فرۆشراو",
     see_all:"هەمووی ببینە", deal_ends:"داشکاندن: {n} ڕۆژی ماوە", deal_over:"ئێستا داشکاندنی نییە", deal_contact:"بۆ نرخی ئێستا پەیوەندیمان پێوە بکە", ask_price:"نرخ بەردەوام دەگۆڕێت", ask_contact:"نامەمان بۆ بنێرە بۆ زانینی نرخی ئێستا", ask_btn:"نامە بنێرە بۆ زانینی نرخ", store_title:"هەموو بەرهەمەکان",
     sort_popular:"بەناوبانگترین", sort_low:"نرخ: کەم بۆ زۆر", sort_high:"نرخ: زۆر بۆ کەم", df_all:"هەموو یارییەکان", df_on:"ئێستا داشکاندنی هەیە", df_off:"ئێستا داشکاندنی نییە",
@@ -4240,7 +4266,7 @@ const TEXT = {
     featured:"مميز", from:"من", currency:"دينار",
     buy_now:"اشترِ الآن", add_cart:"أضف إلى السلة", details:"التفاصيل",
     logo_title:"متجر ألعابك الموثوق", customers:"عملاء سعداء", avg_delivery:"متوسط التسليم",
-    t1:"ضمان", t1d:"جميع الخدمات مع ضمان", t2:"طرق الدفع", t2d:"FastPay · FIB · Zain Cash · Qi Card · AsiaPay", t3:"نقبل كورك وآسيا", t3d:"مع زيادة بسيطة في السعر", flash:"عروض لفترة محدودة", ends:"ينتهي خلال",
+    t1:"ضمان", t1d:"جميع الخدمات مع ضمان", t2:"طرق الدفع", t2d:"FastPay · FIB · Zain Cash · Qi Card · AsiaPay", t3:"نقبل كورك وآسيا", t3d:"مع كورك وآسيا، يصبح سعر المنتج أعلى قليلاً", flash:"عروض لفترة محدودة", ends:"ينتهي خلال",
     best:"الأكثر مبيعاً", sold:"مُباع",
     see_all:"عرض الكل", deal_ends:"العرض ينتهي خلال {n} أيام", deal_over:"لا يوجد خصم حالياً", deal_contact:"تواصل معنا لمعرفة السعر الحالي", ask_price:"السعر يتغير باستمرار", ask_contact:"راسلنا لمعرفة السعر الحالي", ask_btn:"راسلنا لمعرفة السعر", store_title:"جميع المنتجات",
     sort_popular:"الأكثر شعبية", sort_low:"السعر: من الأقل", sort_high:"السعر: من الأعلى", df_all:"كل الألعاب", df_on:"عليها خصم الآن", df_off:"لا يوجد خصم حالياً",
