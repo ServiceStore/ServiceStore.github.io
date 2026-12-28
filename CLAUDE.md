@@ -46,14 +46,14 @@ If these notes and the files on GitHub disagree, GitHub is right.
 - A product, section or catalog change must go in **both** places: the separate file (`data.js` or `catalog.js`) and the copy inside `index.html`.
 - The catalog saved by Store Manager wins over `data.js`:
   - New products need `isNew:true`, or they will not appear for the owner's saved catalog.
-  - To change an existing product or section, add a one-time update in `mergeNew`, in both `catalog.js` and `index.html`. The last number used is `cat.fixes = 21`, so the next is 22.
+  - To change an existing product or section, add a one-time update in `mergeNew`, in both `catalog.js` and `index.html`. The last number used is `cat.fixes = 22`, so the next is 23.
   - To replace a product picture, raise that product's `imgFix` number.
 - After a catalog change, the owner opens Store Manager and taps **Save**.
 - Test before sending: phone size (390 px), no JavaScript errors, and with an older saved catalog.
 - Do not use `??` or `?.` in the shop's JavaScript.
 
 ## Section order
-Movies & Anime, Game Pass, AI & More, Game Currency & DLC, Xbox Games, Laptop & PC Games, Mobile (hidden when empty), Gift Cards, VPN.
+Movies & Anime, Game Pass, PlayStation Plus, AI & More, Xbox Games, Laptop & PC Games, Game Currency & DLC, Mobile (hidden when empty), Gift Cards, VPN.
 
 ## What was done recently
 - Speed: smaller pictures, the first slider picture loads early, Firebase starts after the page loads, shorter opening animation (1.7 s).
@@ -70,9 +70,9 @@ Movies & Anime, Game Pass, AI & More, Game Currency & DLC, Xbox Games, Laptop & 
 - Smaller Xbox game pictures, and no star label on Super Duolingo and CapCut Pro.
 
 ## Still to do
-1. **The 5 new products from the other chat are only in `index.html`.** They are missing from `data.js`, so they do not show in Store Manager and cannot be edited there. Copy them to `data.js`, with the picture lists they use (`MR_IMG`, `DBD_IMG`, `RL_IMG`, `R6M_IMG`).
-2. `index.html` is about 850 KB because of the pictures inside it. Once the owner has saved in Store Manager, check whether those pictures can be moved out.
-3. `manifest.webmanifest` points to `icon-santa-192.png` and `icon-santa-512.png`, which are not on GitHub. Change it back to `icon-192.png` and `icon-512.png`, which are there. The Santa hat inside the site disappears by itself after 10 January.
+1. Done on 28 Dec: the 5 products from the other chat and PlayStation Plus are now in `data.js`. All 450 products are the same in `data.js` and `index.html`.
+2. `index.html` is about 890 KB because of the pictures inside it. Once the owner has saved in Store Manager, check whether those pictures can be moved out.
+3. **After 10 January:** change `manifest.webmanifest` back to `icon-192.png` and `icon-512.png`. It now points to `icon-santa-192.png` (on GitHub) and `icon-santa-512.png` (never uploaded). The Santa hat inside the site and the iPhone icon go back by themselves.
 4. Google sign-in shows the Firebase address. The fix needs Google Cloud, which did not offer Iraq as a country, so leave `authDomain` as it is.
 5. Ideas not started: New Year offer banner, more Steam games.
 
@@ -149,8 +149,42 @@ The owner posts these in a Messenger group and in Facebook stories. Rules the ow
 1. **CapCut Pro benefits were written from general knowledge:** Pro effects, filters, transitions and fonts; AI tools (auto captions, background removal); export up to 4K; cloud storage. The owner has not confirmed them. Rule 9 says check they are true. The text also says "features can change a little with the app version".
 2. **R6 Membership has no benefit list,** because the owner did not give one. Ask before adding any.
 3. The delivery text for Marvel Rivals, Dead by Daylight and Rocket League says "after you order we message you". This is an assumption. Confirm how the owner really delivers these.
-4. **Copy the new products and the picker code to `data.js`** so Store Manager can edit them. The Fortnite chat only edited `index.html`. This is item 1 in "Still to do" above. Also add the `noStarFor` list, and keep `groupPickers` working with `data.js`. Add `isNew:true` and the picture lists `MR_IMG`, `DBD_IMG`, `RL_IMG`, `R6M_IMG`.
+4. Done on 28 Dec: the new products and their picture lists are in `data.js`. The tabs code (`groupPickers`) and `noStarFor` stay only in `index.html`, because Store Manager does not need them.
 5. The shop description meta tag still names Netflix, AI and VPN in Kurdish. The owner asked only about the link picture. Ask before changing it.
-6. A mistake to avoid: the `manifest.webmanifest` icon problem (item 3 above) is still there on GitHub. It is not from this chat.
+6. `manifest.webmanifest`: see item 3 in "Still to do".
 7. Ideas the owner has not answered: "show more" for long sections; moving the separate product pictures into `index.html`, or the Marvel pictures out of it.
 8. The Fortnite live item shop (`fortniteShop.enabled`) is still `false`. It was not touched.
+
+---
+
+# Added by the design and PlayStation chat (28 Dec 2026)
+
+Checked on 28 Dec at 4:29 PM: GitHub and the live site had everything here except item 6 (text only button), which was sent after that.
+
+## Website changes
+1. **Cleaner look, less like AI** (CSS block "Cleaner look, 28 Dec 2026" in `index.html`): plain trust list, best sellers as one list, no star or box on note labels, no platform badge except on Xbox and PC games.
+2. **Section titles** have one slanted colour line. The "هەمووی ببینە" button is white text on the same dark button as the arrows, with no small arrow in it.
+3. **PlayStation Plus section** (`psplus`) with two products: `psplus-ps4` and `psplus-ps5`. Pictures: `psplus-ps4.jpg` and `psplus-ps5.jpg`.
+   - `plans` makes the row of plan tabs (Essential, Extra, Deluxe, Premium). Each option name is "Plan · months". A new option added in Store Manager, like `Extra · 6 Months`, goes under the right plan (`planOf`, `planMonths`).
+   - The product text (`PS_HOW`) says how the customer gets it: we give an account with instructions, the customer activates it, and it works on their own account. It can be edited in Store Manager. The benefits of each plan (`PS_DESC`) are saved inside the options and cannot be edited there.
+   - Store discounts and Cloud saves were removed from the benefits, because they do not work on another account. Game Trials and Cloud Streaming say "on the account we give you". Cloud Streaming on the customer's own account was not confirmed.
+   - Prices in dinar:
+
+| Plan | PS4: 1 / 3 / 12 months | PS5: 1 / 3 / 12 months |
+|---|---|---|
+| Essential | 6,000 / 12,000 / none | 15,000 / 25,000 / none |
+| Extra | 10,000 / 15,000 / none | 17,000 / 30,000 / none |
+| Deluxe | 12,000 / 17,000 / 35,000 | 19,000 / 35,000 / 65,000 |
+| Premium | 15,000 / 25,000 / 50,000 | 21,000 / 47,000 / 125,000 |
+
+4. **Section icons** come from `SEC_LOGO` and `secIc(key)` in `index.html`: Xbox logo (Game Pass), PlayStation logo, robot (AI), Xbox controller (Xbox Games), DLC with a chest (Game Currency & DLC). The menu and the big section banner use the same icons. For these 5 sections, the icon chosen in Store Manager does not show. The chest shape is from game-icons.net (CC BY 3.0), so keep the credit comment in the code.
+5. **Section banner on phones:** the icon is beside the product count, so the title does not cover it.
+6. **"دەربارەی ئێمە" button in the menu:** blank with a thin grey line, text only. It has no logo, because the logo is already at the top of the menu.
+7. **Korek and Asia:** the text says the price is a bit higher when paying with them.
+8. **Santa icon** for "Add to Home Screen" on Android and iPhone until 10 January.
+
+## What the owner liked and did not like
+- Liked: the slanted colour line, solid icons with real logos, the chest with DLC, the blank button with a thin line, small buttons drawn inside the controller.
+- Did not like: the logo shown twice in the menu, the same icon on three sections, a controller that is not accurate, coins next to the DLC chest, white prices (keep them green), hiding the arrow buttons, changing product pictures.
+- When changing an icon or a name, change it **everywhere** it shows (menu, banner, cards), not only in one place.
+- Section names must be in Kurdish, not English.
