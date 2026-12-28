@@ -216,6 +216,20 @@ const Catalog = (() => {
       });
     }
     if((cat.fixes || 0) < 23) cat.fixes = 23;
+    /* One-time (Dec 28): VPN products move into "AI & More" (after Snapchat, so the home page shows them); the VPN section is gone */
+    if((cat.fixes || 0) < 24){
+      const VPN = ["surfshark","expressvpn","nordvpn"], isV = q => q.cat === "vpn" || (q.cat === "ai" && VPN.indexOf(q.id) >= 0);
+      const v = cat.products.filter(isV), rest = cat.products.filter(q => !isV(q));
+      let at = rest.findIndex(q => q.id === "snapchat-plus" && q.cat === "ai");
+      if(at < 0) rest.forEach((q, i) => { if(q.cat === "ai") at = i; });
+      v.forEach(q => q.cat = "ai");
+      rest.splice(at < 0 ? rest.length : at + 1, 0, ...v);
+      cat.products = rest;
+      cat.categories = cat.categories.filter(q => q.key !== "vpn");
+      const x = cat.categories.find(q => q.key === "ai"), s = ORIGINAL.categories.find(q => q.key === "ai");
+      if(x && s && x.tag && x.tag.en === "ChatGPT, Claude, Gemini, Spotify and more") x.tag = copy(s.tag);
+    }
+    if((cat.fixes || 0) < 24) cat.fixes = 24;
     return cat;
   }
   function apply(cat, images = {}){

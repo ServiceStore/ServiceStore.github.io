@@ -59,7 +59,7 @@ const CATEGORIES = {
   psplus:      { icon:"controller", color: "#0070d1", en: "PlayStation Plus", ckb: "پلەیستەیشن پلەس", ar: "بلايستيشن بلس", isNew:true,
                  tag:{ en:"Essential, Extra, Deluxe and Premium", ckb:"Essential، Extra، Deluxe و Premium", ar:"Essential وExtra وDeluxe وPremium" } },
   ai:          { icon:"sparkle",    color: "#19c3b0", en: "AI & More",   ckb: "خزمەتگوزاری زیرەکی دەستکرد و هیتر", ar: "خدمات الذكاء الاصطناعي وغيرها",
-                 tag:{ en:"ChatGPT, Claude, Gemini, Spotify and more", ckb:"ChatGPT، Claude، جێمینای، سپۆتیفای و زیاتر", ar:"ChatGPT وClaude وجيميني وسبوتيفاي والمزيد" } },
+                 tag:{ en:"ChatGPT, Claude, Spotify, VPN and more", ckb:"ChatGPT، Claude، سپۆتیفای، VPN و زیاتر", ar:"ChatGPT وClaude وسبوتيفاي وVPN والمزيد" } },
   xbox:        { icon:"controller", color: "#107c10", en: "Xbox Games",  ckb: "یارییەکانی ئێکس بۆکس", ar: "ألعاب إكس بوكس",
                  tag:{ en:"GTA V, Cyberpunk 2077, Forza and more", ckb:"GTA V، سایبەرپەنک 2077، فۆرزا و زیاتر", ar:"GTA V وسايبربانك 2077 وفورزا والمزيد" } },
   pc:          { icon:"monitor",    color: "#66c0f4", en: "Laptop & PC Games", ckb: "یارییەکانی لاپتۆپ و کۆمپیوتەر", ar: "ألعاب اللابتوب والكمبيوتر",
@@ -70,8 +70,6 @@ const CATEGORIES = {
                  tag:{ en:"PUBG, Free Fire and more", ckb:"پەبجی، فری فایەر و زیاتر", ar:"ببجي وفري فاير والمزيد" } },
   gift:        { icon:"gift",       color: "#a66bff", en: "Gift Cards",  ckb: "گیفت کارت", ar: "بطاقات الهدايا",
                  tag:{ en:"iTunes and Xbox gift cards", ckb:"کارتی دیاری iTunes و ئێکس بۆکس", ar:"بطاقات هدايا iTunes وإكس بوكس" } },
-  vpn:         { icon:"shield",     color: "#3b82f6", en: "VPN Subscriptions", ckb: "بەشداریکردنی VPN", ar: "اشتراكات VPN", isNew:true,
-                 tag:{ en:"Surfshark, ExpressVPN and NordVPN", ckb:"سێرفشارک، ئێکسپرێس VPN و نۆرد VPN", ar:"سيرفشارك وإكسبريس VPN ونورد VPN" } },
 };
 
 /* Delivery text for Steam PC games (new account, the customer changes password + email to their own) */
@@ -358,6 +356,24 @@ const PRODUCTS = [
     desc:{ en:"No need to send your Snapchat email or password. We buy it for your account.", ckb:"پێویست ناکات ئیمەیڵ یان وشەی نهێنی ئەکاونتی سناپچاتەکەت بنێریت. بۆ ئەکاونتەکەت دەیکڕین.", ar:"لا حاجة لإرسال بريد أو كلمة مرور حساب سناب شات. نشتريه لحسابك." },
     options:[ {label:Y1, price:15000} ] },
 
+  { imgFix:3, id:"surfshark", isNew:true, cat:"ai", platform:"VPN", art:"office", icon:"shield", label:"SURFSHARK", sold:150,
+    image:"surfshark.jpg", bg:"#1ebfbf",
+    name:{ en:"Surfshark", ckb:"سێرفشارک", ar:"سيرفشارك" },
+    desc:{ en:"We give you a ready account with the Surfshark subscription on it. Log in on your phone or computer and connect.\n✨ Unlimited devices on one account, plus CleanWeb that blocks ads and harmful sites.\n🎮 You can also use it for Xbox Game Pass Cloud Gaming on mobile.", ckb:"ئەکاونتێکی ئامادەت پێدەدەین کە بەشداریکردنی سێرفشارکی لەسەرە. لەسەر مۆبایل یان کۆمپیوتەرەکەت بچۆ ژوورەوە و پەیوەست بە.\n✨ ئامێری بێسنوور لەسەر یەک ئەکاونت، لەگەڵ CleanWeb کە ڕیکلام و ماڵپەڕی زیانبەخش دەوەستێنێت.\n🎮 دەتوانیت بۆ گەیم پاس کلاود (Xbox Cloud Gaming) لەسەر مۆبایلیش بەکاری بهێنیت.", ar:"نعطيك حساباً جاهزاً عليه اشتراك سيرفشارك. سجّل الدخول على هاتفك أو حاسوبك واتصل.\n✨ أجهزة غير محدودة على حساب واحد، مع CleanWeb لحظر الإعلانات والمواقع الضارة.\n🎮 ويمكنك استخدامه للعب Xbox Game Pass السحابي على الهاتف." },
+    options:[ {label:Y1, price:10000} ] },
+
+  { imgFix:3, id:"expressvpn", isNew:true, cat:"ai", platform:"VPN", art:"office", icon:"shield", label:"EXPRESSVPN", sold:170,
+    image:"expressvpn.jpg", bg:"#da3940",
+    name:{ en:"ExpressVPN", ckb:"ئێکسپرێس VPN", ar:"إكسبريس VPN" },
+    desc:{ en:"We give you a ready account with the ExpressVPN subscription on it. Log in on your phone or computer and connect.\n✨ One of the fastest VPNs, with its Lightway connection and servers in over 100 countries.\n🎮 You can also use it for Xbox Game Pass Cloud Gaming on mobile.", ckb:"ئەکاونتێکی ئامادەت پێدەدەین کە بەشداریکردنی ئێکسپرێس VPNی لەسەرە. لەسەر مۆبایل یان کۆمپیوتەرەکەت بچۆ ژوورەوە و پەیوەست بە.\n✨ یەکێکە لە خێراترین VPNەکان، بە پەیوەندی Lightway و سێرڤەر لە زیاتر لە ١٠٠ وڵات.\n🎮 دەتوانیت بۆ گەیم پاس کلاود (Xbox Cloud Gaming) لەسەر مۆبایلیش بەکاری بهێنیت.", ar:"نعطيك حساباً جاهزاً عليه اشتراك إكسبريس VPN. سجّل الدخول على هاتفك أو حاسوبك واتصل.\n✨ من أسرع شبكات VPN، باتصال Lightway وخوادم في أكثر من ١٠٠ دولة.\n🎮 ويمكنك استخدامه للعب Xbox Game Pass السحابي على الهاتف." },
+    options:[ {label:M6, price:10000} ] },
+
+  { imgFix:3, id:"nordvpn", isNew:true, cat:"ai", platform:"VPN", art:"office", icon:"shield", label:"NORDVPN", sold:160,
+    image:"nordvpn.jpg", bg:"#4980ff",
+    name:{ en:"NordVPN", ckb:"نۆرد VPN", ar:"نورد VPN" },
+    desc:{ en:"We give you a ready account with the NordVPN subscription on it. Log in on your phone or computer and connect.\n✨ Strong security with Threat Protection that blocks ads and malware, and the fast NordLynx connection.\n🎮 You can also use it for Xbox Game Pass Cloud Gaming on mobile.", ckb:"ئەکاونتێکی ئامادەت پێدەدەین کە بەشداریکردنی نۆرد VPNی لەسەرە. لەسەر مۆبایل یان کۆمپیوتەرەکەت بچۆ ژوورەوە و پەیوەست بە.\n✨ پاراستنی بەهێز بە Threat Protection کە ڕیکلام و ڤایرۆس دەوەستێنێت، لەگەڵ پەیوەندی خێرای NordLynx.\n🎮 دەتوانیت بۆ گەیم پاس کلاود (Xbox Cloud Gaming) لەسەر مۆبایلیش بەکاری بهێنیت.", ar:"نعطيك حساباً جاهزاً عليه اشتراك نورد VPN. سجّل الدخول على هاتفك أو حاسوبك واتصل.\n✨ حماية قوية مع Threat Protection لحظر الإعلانات والبرمجيات الخبيثة، واتصال NordLynx السريع.\n🎮 ويمكنك استخدامه للعب Xbox Game Pass السحابي على الهاتف." },
+    options:[ {label:M3, price:8000} ] },
+
   { imgFix:3, id:"discord", cat:"ai", platform:"PC", art:"discord", icon:"chat", label:"NITRO", sold:300,
     image:"discord.jpg", bg:"#6a3fd6",
     name:{ en:"Discord Nitro", ckb:"دیسکۆرد نایترۆ", ar:"ديسكورد نيترو" },
@@ -394,22 +410,6 @@ const PRODUCTS = [
            ckb:"لەسەر ئیمەیڵی تایبەت (شەخسی) بەخۆت چالاکی دەکەین.\n\n✨ تایبەتمەندییەکانی Super Duolingo:\n• بەبێ رێکلام\n• دڵی بێسنور (Hearts)\n• Streak Repair هەموو مانگێک\n• بۆ هەموو زمانەکانی ناو Duolingo",
            ar:"نفعّله على بريدك الإلكتروني الشخصي.\n\n✨ مميزات سوبر دولينجو:\n• بدون إعلانات\n• قلوب غير محدودة: أخطئ وتابع التعلّم\n• إصلاح السلسلة (Streak) كل شهر\n• لكل اللغات في دولينجو" },
     options:[ {label:M1, price:5000}, {label:M6, price:18000}, {label:Y1, price:30000} ] },
-
-  { imgFix:3, id:"surfshark", isNew:true, cat:"vpn", platform:"VPN", art:"office", icon:"shield", label:"SURFSHARK", sold:150,
-    image:"surfshark.jpg", bg:"#1ebfbf",
-    name:{ en:"Surfshark", ckb:"سێرفشارک", ar:"سيرفشارك" },
-    desc:{ en:"We give you a ready account with the Surfshark subscription on it. Log in on your phone or computer and connect.\n✨ Unlimited devices on one account, plus CleanWeb that blocks ads and harmful sites.\n🎮 You can also use it for Xbox Game Pass Cloud Gaming on mobile.", ckb:"ئەکاونتێکی ئامادەت پێدەدەین کە بەشداریکردنی سێرفشارکی لەسەرە. لەسەر مۆبایل یان کۆمپیوتەرەکەت بچۆ ژوورەوە و پەیوەست بە.\n✨ ئامێری بێسنوور لەسەر یەک ئەکاونت، لەگەڵ CleanWeb کە ڕیکلام و ماڵپەڕی زیانبەخش دەوەستێنێت.\n🎮 دەتوانیت بۆ گەیم پاس کلاود (Xbox Cloud Gaming) لەسەر مۆبایلیش بەکاری بهێنیت.", ar:"نعطيك حساباً جاهزاً عليه اشتراك سيرفشارك. سجّل الدخول على هاتفك أو حاسوبك واتصل.\n✨ أجهزة غير محدودة على حساب واحد، مع CleanWeb لحظر الإعلانات والمواقع الضارة.\n🎮 ويمكنك استخدامه للعب Xbox Game Pass السحابي على الهاتف." },
-    options:[ {label:Y1, price:10000} ] },
-  { imgFix:3, id:"expressvpn", isNew:true, cat:"vpn", platform:"VPN", art:"office", icon:"shield", label:"EXPRESSVPN", sold:170,
-    image:"expressvpn.jpg", bg:"#da3940",
-    name:{ en:"ExpressVPN", ckb:"ئێکسپرێس VPN", ar:"إكسبريس VPN" },
-    desc:{ en:"We give you a ready account with the ExpressVPN subscription on it. Log in on your phone or computer and connect.\n✨ One of the fastest VPNs, with its Lightway connection and servers in over 100 countries.\n🎮 You can also use it for Xbox Game Pass Cloud Gaming on mobile.", ckb:"ئەکاونتێکی ئامادەت پێدەدەین کە بەشداریکردنی ئێکسپرێس VPNی لەسەرە. لەسەر مۆبایل یان کۆمپیوتەرەکەت بچۆ ژوورەوە و پەیوەست بە.\n✨ یەکێکە لە خێراترین VPNەکان، بە پەیوەندی Lightway و سێرڤەر لە زیاتر لە ١٠٠ وڵات.\n🎮 دەتوانیت بۆ گەیم پاس کلاود (Xbox Cloud Gaming) لەسەر مۆبایلیش بەکاری بهێنیت.", ar:"نعطيك حساباً جاهزاً عليه اشتراك إكسبريس VPN. سجّل الدخول على هاتفك أو حاسوبك واتصل.\n✨ من أسرع شبكات VPN، باتصال Lightway وخوادم في أكثر من ١٠٠ دولة.\n🎮 ويمكنك استخدامه للعب Xbox Game Pass السحابي على الهاتف." },
-    options:[ {label:M6, price:10000} ] },
-  { imgFix:3, id:"nordvpn", isNew:true, cat:"vpn", platform:"VPN", art:"office", icon:"shield", label:"NORDVPN", sold:160,
-    image:"nordvpn.jpg", bg:"#4980ff",
-    name:{ en:"NordVPN", ckb:"نۆرد VPN", ar:"نورد VPN" },
-    desc:{ en:"We give you a ready account with the NordVPN subscription on it. Log in on your phone or computer and connect.\n✨ Strong security with Threat Protection that blocks ads and malware, and the fast NordLynx connection.\n🎮 You can also use it for Xbox Game Pass Cloud Gaming on mobile.", ckb:"ئەکاونتێکی ئامادەت پێدەدەین کە بەشداریکردنی نۆرد VPNی لەسەرە. لەسەر مۆبایل یان کۆمپیوتەرەکەت بچۆ ژوورەوە و پەیوەست بە.\n✨ پاراستنی بەهێز بە Threat Protection کە ڕیکلام و ڤایرۆس دەوەستێنێت، لەگەڵ پەیوەندی خێرای NordLynx.\n🎮 دەتوانیت بۆ گەیم پاس کلاود (Xbox Cloud Gaming) لەسەر مۆبایلیش بەکاری بهێنیت.", ar:"نعطيك حساباً جاهزاً عليه اشتراك نورد VPN. سجّل الدخول على هاتفك أو حاسوبك واتصل.\n✨ حماية قوية مع Threat Protection لحظر الإعلانات والبرمجيات الخبيثة، واتصال NordLynx السريع.\n🎮 ويمكنك استخدامه للعب Xbox Game Pass السحابي على الهاتف." },
-    options:[ {label:M3, price:8000} ] },
 
   /* ----- Xbox games ----- */
 

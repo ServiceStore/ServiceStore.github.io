@@ -46,14 +46,14 @@ If these notes and the files on GitHub disagree, GitHub is right.
 - A product, section or catalog change must go in **both** places: the separate file (`data.js` or `catalog.js`) and the copy inside `index.html`.
 - The catalog saved by Store Manager wins over `data.js`:
   - New products need `isNew:true`, or they will not appear for the owner's saved catalog.
-  - To change an existing product or section, add a one-time update in `mergeNew`, in both `catalog.js` and `index.html`. The last number used is `cat.fixes = 23`, so the next is 24.
+  - To change an existing product or section, add a one-time update in `mergeNew`, in both `catalog.js` and `index.html`. The last number used is `cat.fixes = 24`, so the next is 25.
   - To replace a product picture, raise that product's `imgFix` number.
 - After a catalog change, the owner opens Store Manager and taps **Save**.
 - Test before sending: phone size (390 px), no JavaScript errors, and with an older saved catalog.
 - Do not use `??` or `?.` in the shop's JavaScript.
 
 ## Section order
-Movies & Anime, Game Pass, PlayStation Plus, AI & More, Xbox Games, Laptop & PC Games, Game Currency & DLC, Mobile (hidden when empty), Gift Cards, VPN.
+Movies & Anime, Game Pass, PlayStation Plus, AI & More, Xbox Games, Laptop & PC Games, Game Currency & DLC, Mobile (hidden when empty), Gift Cards. There is no VPN section any more: Surfshark, ExpressVPN and NordVPN are in AI & More, because the owner wanted fewer sections.
 
 ## What was done recently
 - Speed: smaller pictures, the first slider picture loads early, Firebase starts after the page loads, shorter opening animation (1.7 s).
@@ -194,3 +194,4 @@ Checked on 28 Dec at 4:29 PM: GitHub and the live site had everything here excep
 - Shahid VIP: 1 month = 7,000; 3 months = 18,000.
 - Xbox Gift Card: $1 = 3,000. The other amounts did not change.
 - The TikTok button is in the "ئاگادار بە" box, next to Facebook and Messenger.
+- One-time update 24 moved the VPN products. They sit right after Snapchat, because the home page shows only the first 12 products of a section (`ROW_MAX`). Discord, Telegram and Windows are now under "See all".
