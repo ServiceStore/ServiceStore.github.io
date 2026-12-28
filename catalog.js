@@ -39,6 +39,11 @@ const Catalog = (() => {
       const q = cat.products.find(x => x.id === p.id);
       if(q && (q.imgFix || 0) < p.imgFix){ q.image = p.image; q.imgFix = p.imgFix; if(p.alt) q.alt = p.alt; if(p.wide) q.wide = true; }
     });
+    /* Prices changed in data.js (priceFix number went up) replace older saved prices and names */
+    ORIGINAL.products.filter(p => p.priceFix).forEach(p => {
+      const q = cat.products.find(x => x.id === p.id);
+      if(q && (q.priceFix || 0) < p.priceFix){ q.options = copy(p.options); q.name = copy(p.name); q.label = p.label; q.priceFix = p.priceFix; }
+    });
     /* Xbox games no longer show the "one console" label */
     cat.products.filter(x => x.cat === "xbox").forEach(x => {
       if(x.note && /console/i.test(x.note.en || "")) delete x.note;
@@ -186,11 +191,18 @@ const Catalog = (() => {
     if((cat.fixes || 0) < 20) cat.fixes = 20;
     /* One-time (Dec 26): section order: movies, Game Pass, AI first, then games, gift cards, VPN; own extra sections stay last */
     if((cat.fixes || 0) < 21){
-      const ORD = ["all","movies","gamepass","ai","fortnite","xbox","pc","mobile","gift","vpn"];
+      const ORD = ["all","movies","gamepass","psplus","ai","fortnite","xbox","pc","mobile","gift","vpn"];
       const pos = c => { const i = ORD.indexOf(c.key); return i < 0 ? ORD.length : i; };
       cat.categories.sort((a, b) => pos(a) - pos(b));
     }
     if((cat.fixes || 0) < 21) cat.fixes = 21;
+    /* One-time (Dec 28): PlayStation Plus after Game Pass; Xbox games, PC games, then game currency & DLC after AI */
+    if((cat.fixes || 0) < 22){
+      const ORD = ["all","movies","gamepass","psplus","ai","xbox","pc","fortnite","mobile","gift","vpn"];
+      const pos = c => { const i = ORD.indexOf(c.key); return i < 0 ? ORD.length : i; };
+      cat.categories.sort((a, b) => pos(a) - pos(b));
+    }
+    if((cat.fixes || 0) < 22) cat.fixes = 22;
     return cat;
   }
   function apply(cat, images = {}){
