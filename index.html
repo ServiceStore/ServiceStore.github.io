@@ -1291,11 +1291,16 @@ html.xmas .santa{display:block}
 .best-info span{display:none!important}
 .note-pill{background:none!important;border:0!important;padding:0!important;color:#e3bd5c!important;box-shadow:none!important}
 .note-pill>svg{display:none!important}
+/* PlayStation Plus plan tabs */
+.plan-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--bg-2);border:1px solid var(--line-2);border-radius:12px;padding:4px;margin:10px 0 14px;direction:ltr}
+.plan-tabs button{padding:10px 2px;border-radius:9px;font-family:"Rubik",sans-serif;font-size:.84rem;font-weight:600;color:var(--muted)}
+.plan-tabs button.active{background:#0070d1;color:#fff}
 /* slanted colour mark, and "See all" as a white button like the arrows */
 .sec-head h2 .bar{width:6px;height:24px;border-radius:1px;transform:skewX(-16deg);margin-inline:3px;flex-shrink:0}
 #cat-rows .see-all{color:#fff;height:38px;padding:0 16px;border:1px solid var(--line-2);border-radius:99px;background:var(--panel);gap:6px;font-size:.86rem;line-height:1}
 #cat-rows .see-all:hover{border-color:var(--green)}
-#cat-rows .see-all .flip,#cat-rows .arrow span{display:grid!important;place-items:center}
+#cat-rows .see-all .flip{display:none!important}
+#cat-rows .arrow span{display:grid!important;place-items:center}
 @media(min-width:901px){.spot-body .note-pill{background:rgba(0,0,0,.7)!important;padding:3px 9px!important;border-radius:6px}}
 .card:not([data-cat="xbox"]):not([data-cat="pc"]) .badge.plat{display:none!important}
 .follow{background:#151718!important;border:0!important;border-radius:14px!important;box-shadow:none!important}
@@ -1628,6 +1633,8 @@ const CATEGORIES = {
                  tag:{ en:"Netflix, Shahid, Crunchyroll and more", ckb:"نێتفلیکس، شاهید، کرەنچیڕۆڵ و زیاتر", ar:"نتفليكس وشاهد وكرانشي رول والمزيد" } },
   gamepass:    { icon:"controller", color: "#52b043", en: "Game Pass (Xbox & PC)", ckb: "گەیم پاس (ئێکس بۆکس و PC)", ar: "جيم باس (إكس بوكس وPC)",
                  tag:{ en:"Ultimate, Premium, Essential and PC", ckb:"ئەڵتیمەیت، پریمیەم، ئێسێنشاڵ و PC", ar:"ألتيميت، بريميوم، إسينشال وPC" } },
+  psplus:      { icon:"controller", color: "#0070d1", en: "PlayStation Plus", ckb: "PlayStation Plus", ar: "PlayStation Plus", isNew:true,
+                 tag:{ en:"Essential, Extra, Deluxe and Premium", ckb:"Essential، Extra، Deluxe و Premium", ar:"Essential وExtra وDeluxe وPremium" } },
   ai:          { icon:"sparkle",    color: "#19c3b0", en: "AI & More",   ckb: "خزمەتگوزاری زیرەکی دەستکرد و هیتر", ar: "خدمات الذكاء الاصطناعي وغيرها",
                  tag:{ en:"ChatGPT, Claude, Gemini, Spotify and more", ckb:"ChatGPT، Claude، جێمینای، سپۆتیفای و زیاتر", ar:"ChatGPT وClaude وجيميني وسبوتيفاي والمزيد" } },
   fortnite:    { icon:"coins",      color: "#9d4dff", en: "Game Currency & DLC", ckb: "پارە و DLCی یارییەکان", ar: "عملات الألعاب وDLC",
@@ -1656,6 +1663,30 @@ const M12 = { en: "12 Months", ckb: "١٢ مانگ", ar: "١٢ شهراً" };
 const M2  = { en: "2 Months",  ckb: "٢ مانگ",  ar: "شهران" };
 const M6  = { en: "6 Months",  ckb: "٦ مانگ",  ar: "٦ أشهر" };
 const Y1  = { en: "1 Year",    ckb: "١ ساڵ",   ar: "سنة واحدة" };
+
+/* PlayStation Plus: one product per console. "plans" shows a row of plan tabs, then the months of that plan */
+const PS_PLANS = ["Essential", "Extra", "Deluxe", "Premium"];
+const PS_DESC = {
+  4:[ { en:"• Play online with your friends\n• Monthly games (not every game works on PS4)\n• Special discounts in the PlayStation Store\n• Save your game progress in the cloud",
+        ckb:"• یاری ئۆنلاین لەگەڵ هاوڕێکانت\n• یاری مانگانە (هەموو یارییەک لەسەر PS4 کار ناکات)\n• داشکاندنی تایبەت لە PlayStation Store\n• پاراستنی سەیڤی یارییەکانت لە Cloud",
+        ar:"• اللعب أونلاين مع أصدقائك\n• ألعاب شهرية (ليست كل الألعاب تعمل على PS4)\n• خصومات خاصة في PlayStation Store\n• حفظ تقدمك في الألعاب على السحابة" },
+      { en:"• Everything in Essential\n• Game Catalog: hundreds of games to download and play",
+        ckb:"• هەموو تایبەتمەندییەکانی Essential\n• Game Catalog: سەدان یاری بۆ داگرتن و یاریکردن",
+        ar:"• كل مزايا Essential\n• Game Catalog: مئات الألعاب للتحميل واللعب" },
+      { en:"• Everything in Extra\n• Classic PlayStation games\n• Try some games for a limited time before you buy (Game Trials)",
+        ckb:"• هەموو تایبەتمەندییەکانی Extra\n• یارییە کۆنەکانی PlayStation (Classics)\n• تاقیکردنەوەی هەندێک یاری بۆ ماوەیەکی کەم پێش کڕین (Game Trials)",
+        ar:"• كل مزايا Extra\n• ألعاب PlayStation الكلاسيكية\n• تجربة بعض الألعاب لوقت محدود قبل الشراء (Game Trials)" },
+      { en:"• Everything in Deluxe\n• Cloud streaming: play without downloading (only in supported countries)",
+        ckb:"• هەموو تایبەتمەندییەکانی Deluxe\n• Cloud Streaming: یاریکردن بەبێ داگرتن (تەنها لە هەندێک وڵات کار دەکات)",
+        ar:"• كل مزايا Deluxe\n• Cloud Streaming: اللعب دون تحميل (في الدول المدعومة فقط)" } ]
+};
+PS_DESC[5] = PS_DESC[4].slice();
+PS_DESC[5][0] = { en:PS_DESC[4][0].en.replace(" (not every game works on PS4)", ""), ckb:PS_DESC[4][0].ckb.replace(" (هەموو یارییەک لەسەر PS4 کار ناکات)", ""), ar:PS_DESC[4][0].ar.replace(" (ليست كل الألعاب تعمل على PS4)", "") };
+/* rows: [plan number, month label, price] */
+function psOptions(ps, rows){
+  return rows.map(function(r){ var n = PS_PLANS[r[0]], m = r[1];
+    return { plan:r[0], dur:m, label:{ en:n + " · " + m.en, ckb:"\u200f" + n + " · " + m.ckb, ar:"\u200f" + n + " · " + m.ar }, price:r[2], desc:PS_DESC[ps][r[0]] }; });
+}
 
 /* products that show no gold note label (star + text) */
 function noStarFor(p){ return ["super-duolingo","capcut-pro"].indexOf(p.id) >= 0; }
@@ -1848,6 +1879,36 @@ const PRODUCTS = [
               {label:{en:"4 Months 20 Days", ckb:"٤ مانگ و ٢٠ ڕۆژ", ar:"٤ أشهر و٢٠ يوماً"}, price:33000},
               {label:M6, price:45000},
               {label:M12, price:75000} ] },
+
+  { isNew:true, id:"psplus-ps4", cat:"psplus", platform:"PS4", art:"xbox", icon:"controller", label:"PLAYSTATION PLUS PS4", sold:0,
+    image:"psplus-ps4.jpg", bg:"#d0d0d4", plans:PS_PLANS,
+    name:{ en:"PlayStation Plus Active PS4", ckb:"PlayStation Plus Active PS4", ar:"PlayStation Plus Active PS4" },
+    desc:PS_DESC[4][0],
+    options:psOptions(4, [ [0,M1,6000],
+              [0,M3,12000],
+              [1,M1,10000],
+              [1,M3,15000],
+              [2,M1,12000],
+              [2,M3,17000],
+              [2,M12,35000],
+              [3,M1,15000],
+              [3,M3,25000],
+              [3,M12,50000] ]) },
+
+  { isNew:true, id:"psplus-ps5", cat:"psplus", platform:"PS5", art:"xbox", icon:"controller", label:"PLAYSTATION PLUS PS5", sold:0,
+    image:"psplus-ps5.jpg", bg:"#d0d0d4", plans:PS_PLANS,
+    name:{ en:"PlayStation Plus Active PS5", ckb:"PlayStation Plus Active PS5", ar:"PlayStation Plus Active PS5" },
+    desc:PS_DESC[5][0],
+    options:psOptions(5, [ [0,M1,15000],
+              [0,M3,25000],
+              [1,M1,17000],
+              [1,M3,30000],
+              [2,M1,19000],
+              [2,M3,35000],
+              [2,M12,65000],
+              [3,M1,21000],
+              [3,M3,47000],
+              [3,M12,125000] ]) },
 
   { imgFix:3, id:"chatgpt-plus", cat:"ai", platform:"AI", art:"chatgpt", icon:"sparkle", label:"CHATGPT PLUS", sold:2300,
     image:"chatgpt.jpg", bg:"#0b5a45",
@@ -4618,7 +4679,7 @@ const Catalog = (() => {
     if((cat.fixes || 0) < 20) cat.fixes = 20;
     /* One-time (Dec 26): section order: movies, Game Pass, AI first, then games, gift cards, VPN; own extra sections stay last */
     if((cat.fixes || 0) < 21){
-      const ORD = ["all","movies","gamepass","ai","fortnite","xbox","pc","mobile","gift","vpn"];
+      const ORD = ["all","movies","gamepass","psplus","ai","fortnite","xbox","pc","mobile","gift","vpn"];
       const pos = c => { const i = ORD.indexOf(c.key); return i < 0 ? ORD.length : i; };
       cat.categories.sort((a, b) => pos(a) - pos(b));
     }
@@ -5093,7 +5154,7 @@ const FX = {
   surfshark:["scan","#26d9d9"], expressvpn:["scan","#ff4c55"], nordvpn:["scan","#5b8dff"],
   "pubg-uc":["coins","#a366ff"], "xbox-card":["pulse","#21c21c"], apple:["confetti","#c56cff"],
 };
-const FX_CAT = { fortnite:["coins","#a366ff"], movies:["sparkle","#ff4d5e"], gamepass:["pulse","#21c21c"], xbox:["embers","#ff7a1a"],
+const FX_CAT = { psplus:["pulse","#0a84ff"], fortnite:["coins","#a366ff"], movies:["sparkle","#ff4d5e"], gamepass:["pulse","#21c21c"], xbox:["embers","#ff7a1a"],
   ai:["sparkle","#2fd182"], vpn:["scan","#3b82f6"], mobile:["embers","#f2b300"], gift:["confetti","#2fd182"], pc:["pulse","#1a9fff"] };
 function fxOf(p){ return FX[p.id] || FX_CAT[p.cat] || ["sparkle","#2fd182"]; }
 function fxHTML(p){
@@ -5137,7 +5198,7 @@ function cardHTML(p){
       ${dealHTML(p)}
       ${p.shop
         ? `<span class="sub"><bdi class="vb">${p.vbucks} V-Bucks</bdi></span><span class="sub leaves" data-left="${p.outDate}"></span>`
-        : `<span class="sub">${p.options.map(o => `<bdi>${L(o.label)}</bdi>`).slice(0,3).join(" · ")}</span>`}
+        : `<span class="sub">${(p.plans ? p.plans.map(n => `<bdi>${n}</bdi>`) : p.options.map(o => `<bdi>${L(o.label)}</bdi>`).slice(0,3)).join(" · ")}</span>`}
       <div class="card-foot">
         <div class="price">${priceOr(p, minPrice(p))}</div>
         ${noPrice(p) ? "" : `<span class="add-btn" aria-hidden="true">${ic("plus")}</span>`}
@@ -5530,11 +5591,12 @@ function renderModal(){
       <h3>${L(p.name)}</h3>
       ${p.note && !noStarFor(p) ? `<span class="note-pill">${ic("star")}<span>${L(p.note)}</span></span>` : ""}
       ${dealHTML(p)}
+      ${p.plans ? `<div class="plan-tabs">${p.plans.map((n,k) => `<button class="${k===o.plan?"active":""}" data-opt="${p.options.findIndex(x => x.plan === k)}">${n}</button>`).join("")}</div>` : ""}
       <p class="desc">${L(o.desc || p.desc)}</p>
       <span class="label">${T("choose")}</span>
       ${p.picker ? pkTabs(p) : `      <div class="options">
-        ${p.options.map((op,i) => `<button class="opt ${i===modalState.opt?"active":""}" data-opt="${i}">
-          <b><bdi>${L(op.label)}</bdi></b>${noPrice(p) ? "" : `<span>${fmt(op.price).num}</span>${op.old ? `<s>${fmt(op.old).num}</s>` : ""}`}
+        ${p.options.map((op,i) => p.plans && op.plan !== o.plan ? "" : `<button class="opt ${i===modalState.opt?"active":""}" data-opt="${i}">
+          <b><bdi>${L(p.plans ? op.dur : op.label)}</bdi></b>${noPrice(p) ? "" : `<span>${fmt(op.price).num}</span>${op.old ? `<s>${fmt(op.old).num}</s>` : ""}`}
         </button>`).join("")}
       </div>`}
       ${askPrice(p) ? `<div class="ask-box">${noDeal(p)}
