@@ -1291,6 +1291,10 @@ html.xmas .santa{display:block}
 .best-info span{display:none!important}
 .note-pill{background:none!important;border:0!important;padding:0!important;color:#e3bd5c!important;box-shadow:none!important}
 .note-pill>svg{display:none!important}
+/* About us button: blank with a thin line (owner's choice, Dec 28) */
+.about-btn,.about-btn:hover{background:transparent;border:1px solid #34343b;box-shadow:none}
+.about-btn .ab-text small{color:#9aa8a2}
+.about-btn .ab-chev{color:#fff}
 /* menu icons */
 .m-nav button > svg:first-child{width:27px;height:27px}
 .m-nav button[data-cat="xbox"] > svg:first-child{width:30px;height:30px;margin-inline:-1.5px}
@@ -1636,16 +1640,16 @@ const CATEGORIES = {
                  tag:{ en:"Netflix, Shahid, Crunchyroll and more", ckb:"نێتفلیکس، شاهید، کرەنچیڕۆڵ و زیاتر", ar:"نتفليكس وشاهد وكرانشي رول والمزيد" } },
   gamepass:    { icon:"controller", color: "#52b043", en: "Game Pass (Xbox & PC)", ckb: "گەیم پاس (ئێکس بۆکس و PC)", ar: "جيم باس (إكس بوكس وPC)",
                  tag:{ en:"Ultimate, Premium, Essential and PC", ckb:"ئەڵتیمەیت، پریمیەم، ئێسێنشاڵ و PC", ar:"ألتيميت، بريميوم، إسينشال وPC" } },
-  psplus:      { icon:"controller", color: "#0070d1", en: "PlayStation Plus", ckb: "PlayStation Plus", ar: "PlayStation Plus", isNew:true,
+  psplus:      { icon:"controller", color: "#0070d1", en: "PlayStation Plus", ckb: "پلەیستەیشن پلەس", ar: "بلايستيشن بلس", isNew:true,
                  tag:{ en:"Essential, Extra, Deluxe and Premium", ckb:"Essential، Extra، Deluxe و Premium", ar:"Essential وExtra وDeluxe وPremium" } },
   ai:          { icon:"sparkle",    color: "#19c3b0", en: "AI & More",   ckb: "خزمەتگوزاری زیرەکی دەستکرد و هیتر", ar: "خدمات الذكاء الاصطناعي وغيرها",
                  tag:{ en:"ChatGPT, Claude, Gemini, Spotify and more", ckb:"ChatGPT، Claude، جێمینای، سپۆتیفای و زیاتر", ar:"ChatGPT وClaude وجيميني وسبوتيفاي والمزيد" } },
-  fortnite:    { icon:"coins",      color: "#9d4dff", en: "Game Currency & DLC", ckb: "پارە و DLCی یارییەکان", ar: "عملات الألعاب وDLC",
-                 tag:{ en:"V-Bucks, PUBG UC, Fortnite Crew and more", ckb:"V-Bucks، UCی پەبجی، فۆرتنایت کرو و زیاتر", ar:"في-باكس وشدات ببجي وفورتنايت كرو والمزيد" } },
   xbox:        { icon:"controller", color: "#107c10", en: "Xbox Games",  ckb: "یارییەکانی ئێکس بۆکس", ar: "ألعاب إكس بوكس",
                  tag:{ en:"GTA V, Cyberpunk 2077, Forza and more", ckb:"GTA V، سایبەرپەنک 2077، فۆرزا و زیاتر", ar:"GTA V وسايبربانك 2077 وفورزا والمزيد" } },
   pc:          { icon:"monitor",    color: "#66c0f4", en: "Laptop & PC Games", ckb: "یارییەکانی لاپتۆپ و کۆمپیوتەر", ar: "ألعاب اللابتوب والكمبيوتر",
                  tag:{ en:"Steam games on a new account that becomes yours", ckb:"یارییەکانی Steam لەسەر ئەکاونتێکی نوێ کە دەبێتە هی خۆت", ar:"ألعاب Steam على حساب جديد يصبح ملكك" } },   // hidden until it has products
+  fortnite:    { icon:"coins",      color: "#9d4dff", en: "Game Currency & DLC", ckb: "پارە و DLCی یارییەکان", ar: "عملات الألعاب وDLC",
+                 tag:{ en:"V-Bucks, PUBG UC, Fortnite Crew and more", ckb:"V-Bucks، UCی پەبجی، فۆرتنایت کرو و زیاتر", ar:"في-باكس وشدات ببجي وفورتنايت كرو والمزيد" } },
   mobile:      { icon:"phone",      color: "#f2a900", en: "Mobile",      ckb: "مۆبایل",     ar: "موبايل",
                  tag:{ en:"PUBG, Free Fire and more", ckb:"پەبجی، فری فایەر و زیاتر", ar:"ببجي وفري فاير والمزيد" } },
   gift:        { icon:"gift",       color: "#a66bff", en: "Gift Cards",  ckb: "گیفت کارت", ar: "بطاقات الهدايا",
@@ -1885,7 +1889,7 @@ const PRODUCTS = [
 
   { isNew:true, id:"psplus-ps4", cat:"psplus", platform:"PS4", art:"xbox", icon:"controller", label:"PLAYSTATION PLUS PS4", sold:0,
     image:"psplus-ps4.jpg", bg:"#d0d0d4", plans:PS_PLANS,
-    name:{ en:"PlayStation Plus Active PS4", ckb:"PlayStation Plus Active PS4", ar:"PlayStation Plus Active PS4" },
+    name:{ en:"PlayStation Plus Active PS4", ckb:"پلەیستەیشن پلەس Active PS4", ar:"بلايستيشن بلس Active PS4" },
     desc:PS_DESC[4][0],
     options:psOptions(4, [ [0,M1,6000],
               [0,M3,12000],
@@ -1900,7 +1904,7 @@ const PRODUCTS = [
 
   { isNew:true, id:"psplus-ps5", cat:"psplus", platform:"PS5", art:"xbox", icon:"controller", label:"PLAYSTATION PLUS PS5", sold:0,
     image:"psplus-ps5.jpg", bg:"#d0d0d4", plans:PS_PLANS,
-    name:{ en:"PlayStation Plus Active PS5", ckb:"PlayStation Plus Active PS5", ar:"PlayStation Plus Active PS5" },
+    name:{ en:"PlayStation Plus Active PS5", ckb:"پلەیستەیشن پلەس Active PS5", ar:"بلايستيشن بلس Active PS5" },
     desc:PS_DESC[5][0],
     options:psOptions(5, [ [0,M1,15000],
               [0,M3,25000],
@@ -4687,6 +4691,13 @@ const Catalog = (() => {
       cat.categories.sort((a, b) => pos(a) - pos(b));
     }
     if((cat.fixes || 0) < 21) cat.fixes = 21;
+    /* One-time (Dec 28): PlayStation Plus after Game Pass; Xbox games, PC games, then game currency & DLC after AI */
+    if((cat.fixes || 0) < 22){
+      const ORD = ["all","movies","gamepass","psplus","ai","xbox","pc","fortnite","mobile","gift","vpn"];
+      const pos = c => { const i = ORD.indexOf(c.key); return i < 0 ? ORD.length : i; };
+      cat.categories.sort((a, b) => pos(a) - pos(b));
+    }
+    if((cat.fixes || 0) < 22) cat.fixes = 22;
     return cat;
   }
   function apply(cat, images = {}){
