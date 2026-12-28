@@ -12,6 +12,7 @@ const SETTINGS = {
   socials: {                           // put your real links here
     facebook: "https://www.facebook.com/profile.php?id=61558775286217",
     messenger: "https://m.me/61558775286217",
+    tiktok: "https://www.tiktok.com/@service_store01",
   },
   /* REVIEWS: paste your Firebase web config here to make reviews public (see SETUP-REVIEWS.md).
      While this is null, reviews run in DEMO mode and are only saved in the visitor's own browser. */
@@ -185,7 +186,7 @@ const PRODUCTS = [
     name:{ en:"Shahid VIP", ckb:"شاهید VIP", ar:"شاهد VIP" },
     note:{ en:"VIP", ckb:"VIP", ar:"VIP" },
     desc:{ en:"We give you an account. Sign in on your device and watch your favorite movies.", ckb:"ئەکاونتێکت پێدەدەین. لەسەر ئامێرەکەت بچۆ ژوورەوە و فیلمە دڵخوازەکانت ببینە.", ar:"نعطيك حساباً. سجّل الدخول على جهازك وشاهد أفلامك المفضلة." },
-    options:[ {label:M1, price:5000}, {label:M3, price:15000} ] },
+    options:[ {label:M1, price:7000}, {label:M3, price:18000} ] },
 
   { imgFix:3, id:"crunchyroll", cat:"movies", platform:"ANIME", art:"crunchyroll", icon:"play", label:"CRUNCHYROLL", sold:830,
     image:"crunchyroll.jpg", bg:"#c2580f",
@@ -2548,14 +2549,14 @@ const PRODUCTS = [
     image:"xbox-card.jpg", bg:"#107c10",
     name:{ en:"Xbox Gift Card", ckb:"کارتی دیاری ئێکس بۆکس", ar:"بطاقة هدايا إكس بوكس" },
     desc:{ en:"Credit for games, add-ons and subscriptions on the Xbox Store.", ckb:"باڵانس بۆ یاری و زیادکراو لە ئێکس بۆکس ستۆر.", ar:"رصيد للألعاب والإضافات والاشتراكات في متجر إكس بوكس." },
-    options:[ {label:"$1", price:2500}, {label:"$5", price:10000}, {label:"$10", price:17000}, {label:"$25", price:40000}, {label:"$50", price:78000}, {label:"$100", price:146000} ] },
+    options:[ {label:"$1", price:3000}, {label:"$5", price:10000}, {label:"$10", price:17000}, {label:"$25", price:40000}, {label:"$50", price:78000}, {label:"$100", price:146000} ] },
 
   /* ----- AI & more ----- */
-  { imgFix:3, askPrice:true, id:"apple", cat:"gift", platform:"iTUNES", art:"apple", icon:"gift", label:"iTUNES", sold:520,
+  { imgFix:3, id:"apple", cat:"gift", platform:"iTUNES", art:"apple", icon:"gift", label:"iTUNES", sold:520,
     image:"itunes.jpg", bg:"#7a4fd8",
     name:{ en:"iTunes Gift Card", ckb:"کارتی دیاری iTunes", ar:"بطاقة هدايا iTunes" },
     desc:{ en:"For apps, games, music and subscriptions on iPhone, iPad and Mac.", ckb:"بۆ ئەپ، یاری و مۆسیقا لەسەر ئایفۆن، ئایپاد و ماک.", ar:"للتطبيقات والألعاب والموسيقى والاشتراكات على آيفون وآيباد وماك." },
-    options:[ {label:"$2", price:5000}, {label:"$5", price:10000}, {label:"$15", price:28000}, {label:"$25", price:45000} ] },];
+    options:[ {label:"$10", price:22000}, {label:"$15", price:31000}, {label:"$25", price:49500}, {label:"$50", price:95000}, {label:"$100", price:185000}, {label:"$200", price:368000} ] },];
 
 /* ---------- 4) TEXT (every sentence in 3 languages) ---------- */
 const TEXT = {

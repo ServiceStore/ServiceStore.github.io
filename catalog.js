@@ -203,6 +203,19 @@ const Catalog = (() => {
       cat.categories.sort((a, b) => pos(a) - pos(b));
     }
     if((cat.fixes || 0) < 22) cat.fixes = 22;
+    /* One-time (Dec 28, owner's prices): iTunes prices are back, new Shahid prices, Xbox $1 card = 3,000 */
+    if((cat.fixes || 0) < 23){
+      ["apple","shahid"].forEach(id => {
+        const x = cat.products.find(q => q.id === id), s = ORIGINAL.products.find(q => q.id === id);
+        if(x && s){ x.options = copy(s.options); if(id === "apple") delete x.askPrice; }
+      });
+      const xb = cat.products.find(q => q.id === "xbox-card");
+      if(xb) (xb.options || []).forEach(o => {
+        const l = o.label && typeof o.label === "object" ? (o.label.en || o.label.ckb) : o.label;
+        if(l === "$1"){ o.price = 3000; delete o.old; }
+      });
+    }
+    if((cat.fixes || 0) < 23) cat.fixes = 23;
     return cat;
   }
   function apply(cat, images = {}){

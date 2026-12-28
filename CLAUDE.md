@@ -25,7 +25,7 @@ If these notes and the files on GitHub disagree, GitHub is right.
 3. Use short, simple English.
 4. Kurdish text must be simple and correct. If you are not sure of a Kurdish word, use the English word. Keep game words in English (Credits, Battle Pass, Skins, Operators).
 5. Add only what was asked for. No privacy policy page and no help links.
-6. Do not mention WhatsApp, Instagram or TikTok on the site or in replies. Customers are sent to Messenger.
+6. Do not mention WhatsApp or Instagram on the site or in replies. Customers are sent to Messenger to order. TikTok is allowed only as the follow button (`SETTINGS.socials.tiktok`), which the owner asked for on 28 Dec.
 7. Never ask for passwords or Gmail codes. If one appears in the chat, tell the owner not to share it.
 8. The owner prefers new product pictures inside the files, not as separate files. Make them small (about 440 px, JPEG quality 75), because every picture inside `index.html` slows the site.
 9. Every new product needs a picture, a price and its benefits. Check the benefits are true.
@@ -46,7 +46,7 @@ If these notes and the files on GitHub disagree, GitHub is right.
 - A product, section or catalog change must go in **both** places: the separate file (`data.js` or `catalog.js`) and the copy inside `index.html`.
 - The catalog saved by Store Manager wins over `data.js`:
   - New products need `isNew:true`, or they will not appear for the owner's saved catalog.
-  - To change an existing product or section, add a one-time update in `mergeNew`, in both `catalog.js` and `index.html`. The last number used is `cat.fixes = 22`, so the next is 23.
+  - To change an existing product or section, add a one-time update in `mergeNew`, in both `catalog.js` and `index.html`. The last number used is `cat.fixes = 23`, so the next is 24.
   - To replace a product picture, raise that product's `imgFix` number.
 - After a catalog change, the owner opens Store Manager and taps **Save**.
 - Test before sending: phone size (390 px), no JavaScript errors, and with an older saved catalog.
@@ -57,7 +57,7 @@ Movies & Anime, Game Pass, PlayStation Plus, AI & More, Xbox Games, Laptop & PC 
 
 ## What was done recently
 - Speed: smaller pictures, the first slider picture loads early, Firebase starts after the page loads, shorter opening animation (1.7 s).
-- Apple / iTunes gift card shows no price (`askPrice:true`). It says the price changes and has a Messenger button.
+- Apple / iTunes gift card shows prices again since 28 Dec (the `askPrice` code is still there if it is needed again).
 - Added: R6 Credits 600 / 1,200 / 3,300, Minecraft Realms Plus, Xbox Gamertag change, Super Duolingo, and two Steam games.
 - PUBG UC has a purple moving light, like the rest of its section.
 - Store Manager: log out button, logs out after 1 hour, or after 20 minutes without use.
@@ -188,3 +188,9 @@ Checked on 28 Dec at 4:29 PM: GitHub and the live site had everything here excep
 - Did not like: the logo shown twice in the menu, the same icon on three sections, a controller that is not accurate, coins next to the DLC chest, white prices (keep them green), hiding the arrow buttons, changing product pictures.
 - When changing an icon or a name, change it **everywhere** it shows (menu, banner, cards), not only in one place.
 - Section names must be in Kurdish, not English.
+
+## Prices set by the owner in the evening of 28 Dec (one-time update 23)
+- iTunes: $10 = 22,000; $15 = 31,000; $25 = 49,500; $50 = 95,000; $100 = 185,000; $200 = 368,000. The old $2 and $5 cards were taken out, because they were not in the owner's new list.
+- Shahid VIP: 1 month = 7,000; 3 months = 18,000.
+- Xbox Gift Card: $1 = 3,000. The other amounts did not change.
+- The TikTok button is in the "ئاگادار بە" box, next to Facebook and Messenger.

@@ -1604,6 +1604,7 @@ const SETTINGS = {
   socials: {                           // put your real links here
     facebook: "https://www.facebook.com/profile.php?id=61558775286217",
     messenger: "https://m.me/61558775286217",
+    tiktok: "https://www.tiktok.com/@service_store01",
   },
   /* REVIEWS: paste your Firebase web config here to make reviews public (see SETUP-REVIEWS.md).
      While this is null, reviews run in DEMO mode and are only saved in the visitor's own browser. */
@@ -1836,7 +1837,7 @@ const PRODUCTS = [
     name:{ en:"Shahid VIP", ckb:"شاهید VIP", ar:"شاهد VIP" },
     note:{ en:"VIP", ckb:"VIP", ar:"VIP" },
     desc:{ en:"We give you an account. Sign in on your device and watch your favorite movies.", ckb:"ئەکاونتێکت پێدەدەین. لەسەر ئامێرەکەت بچۆ ژوورەوە و فیلمە دڵخوازەکانت ببینە.", ar:"نعطيك حساباً. سجّل الدخول على جهازك وشاهد أفلامك المفضلة." },
-    options:[ {label:M1, price:5000}, {label:M3, price:15000} ] },
+    options:[ {label:M1, price:7000}, {label:M3, price:18000} ] },
 
   { imgFix:3, id:"crunchyroll", cat:"movies", platform:"ANIME", art:"crunchyroll", icon:"play", label:"CRUNCHYROLL", sold:830,
     image:"crunchyroll.jpg", bg:"#c2580f",
@@ -4199,14 +4200,14 @@ const PRODUCTS = [
     image:"xbox-card.jpg", bg:"#107c10",
     name:{ en:"Xbox Gift Card", ckb:"کارتی دیاری ئێکس بۆکس", ar:"بطاقة هدايا إكس بوكس" },
     desc:{ en:"Credit for games, add-ons and subscriptions on the Xbox Store.", ckb:"باڵانس بۆ یاری و زیادکراو لە ئێکس بۆکس ستۆر.", ar:"رصيد للألعاب والإضافات والاشتراكات في متجر إكس بوكس." },
-    options:[ {label:"$1", price:2500}, {label:"$5", price:10000}, {label:"$10", price:17000}, {label:"$25", price:40000}, {label:"$50", price:78000}, {label:"$100", price:146000} ] },
+    options:[ {label:"$1", price:3000}, {label:"$5", price:10000}, {label:"$10", price:17000}, {label:"$25", price:40000}, {label:"$50", price:78000}, {label:"$100", price:146000} ] },
 
   /* ----- AI & more ----- */
-  { imgFix:3, askPrice:true, id:"apple", cat:"gift", platform:"iTUNES", art:"apple", icon:"gift", label:"iTUNES", sold:520,
+  { imgFix:3, id:"apple", cat:"gift", platform:"iTUNES", art:"apple", icon:"gift", label:"iTUNES", sold:520,
     image:"itunes.jpg", bg:"#7a4fd8",
     name:{ en:"iTunes Gift Card", ckb:"کارتی دیاری iTunes", ar:"بطاقة هدايا iTunes" },
     desc:{ en:"For apps, games, music and subscriptions on iPhone, iPad and Mac.", ckb:"بۆ ئەپ، یاری و مۆسیقا لەسەر ئایفۆن، ئایپاد و ماک.", ar:"للتطبيقات والألعاب والموسيقى والاشتراكات على آيفون وآيباد وماك." },
-    options:[ {label:"$2", price:5000}, {label:"$5", price:10000}, {label:"$15", price:28000}, {label:"$25", price:45000} ] },];
+    options:[ {label:"$10", price:22000}, {label:"$15", price:31000}, {label:"$25", price:49500}, {label:"$50", price:95000}, {label:"$100", price:185000}, {label:"$200", price:368000} ] },];
 
 /* ---------- 4) TEXT (every sentence in 3 languages) ---------- */
 const TEXT = {
@@ -4709,6 +4710,19 @@ const Catalog = (() => {
       cat.categories.sort((a, b) => pos(a) - pos(b));
     }
     if((cat.fixes || 0) < 22) cat.fixes = 22;
+    /* One-time (Dec 28, owner's prices): iTunes prices are back, new Shahid prices, Xbox $1 card = 3,000 */
+    if((cat.fixes || 0) < 23){
+      ["apple","shahid"].forEach(id => {
+        const x = cat.products.find(q => q.id === id), s = ORIGINAL.products.find(q => q.id === id);
+        if(x && s){ x.options = copy(s.options); if(id === "apple") delete x.askPrice; }
+      });
+      const xb = cat.products.find(q => q.id === "xbox-card");
+      if(xb) (xb.options || []).forEach(o => {
+        const l = o.label && typeof o.label === "object" ? (o.label.en || o.label.ckb) : o.label;
+        if(l === "$1"){ o.price = 3000; delete o.old; }
+      });
+    }
+    if((cat.fixes || 0) < 23) cat.fixes = 23;
     return cat;
   }
   function apply(cat, images = {}){
@@ -5042,6 +5056,7 @@ const ICONS = {
   monitor:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>',
   phone:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17h2"/>',
   flame:'<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 1.6 1.2 2.6 2.5 3 0-3-1-5.5 0-8z"/>',
+  tiktok:'<path d="M21 7.917v4.034A9.95 9.95 0 0 1 16 10v4.5a6.5 6.5 0 1 1-8-6.326V12.5a2.5 2.5 0 1 0 4 2V3h4.083A6.005 6.005 0 0 0 21 7.917"/>',
   facebook:'<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/>',
 };
 const ic = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[name] || ""}</svg>`;
@@ -5564,7 +5579,7 @@ function renderFooter(){
     .map(([k,c]) => `<li><a href="#store" data-see="${k}">${L(c)}</a></li>`).join("");
   $("#pay").innerHTML = SETTINGS.payments.map(p => `<span>${p}</span>`).join("");
   $("#socials").innerHTML = Object.entries(SETTINGS.socials).map(([k,url]) =>
-    `<a href="${url}" target="_blank" rel="noopener">${ic(k)}${k[0].toUpperCase()+k.slice(1)}</a>`).join("");
+    `<a href="${url}" target="_blank" rel="noopener">${ic(k)}${k === "tiktok" ? "TikTok" : k[0].toUpperCase()+k.slice(1)}</a>`).join("");
   $("#foot-hours").textContent = L(SETTINGS.hours);
   $("#year").textContent = new Date().getFullYear();
   /* tap the year 5 times quickly to open the store manager (only you can log in) */
