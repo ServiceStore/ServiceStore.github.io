@@ -315,6 +315,22 @@ const PRODUCTS = [
               {label:{ en:"Plus (12 Months)", ckb:"‏Plus (١٢ مانگ)", ar:"‏Plus (١٢ شهراً)" }, price:35000, image:"gemini-plus.jpg",
                desc:{ en:"We buy it for your personal email.\n\n✨ Google AI Plus features:\n• Access to the Gemini Pro model\n• 2x higher usage limits in Gemini\n• Create and edit images, plus video with lower limits\n• Gemini inside Gmail and Docs\n• NotebookLM\n• At least 200 GB of storage for Gmail, Drive and Photos\n\nCheaper than Pro, good for everyday use.", ckb:"بۆسەر ئیمەیڵی تایبەت (شەخسی) بەخۆت ئەیکڕین.\n\n✨ تایبەتمەندییەکانی Google AI Plus:\n• دەستگەیشتن بە مۆدێلی Gemini Pro\n• ٢ هێندە سنووری بەکارهێنانی زیاتر لە Gemini\n• دروستکردن و دەستکاریکردنی وێنە، و ڤیدیۆ بە سنووری کەمتر\n• Gemini لەناو Gmail و Docs\n• NotebookLM\n• لانیکەم 200 GB شوێنی هەڵگرتن بۆ Gmail و Drive و Photos\n\nهەرزانترە لە Pro، گونجاوە بۆ بەکارهێنانی ڕۆژانە.", ar:"نشتريه على بريدك الإلكتروني الشخصي.\n\n✨ مميزات Google AI Plus:\n• الوصول إلى نموذج Gemini Pro\n• حدود استخدام أعلى بضعفين في Gemini\n• إنشاء وتعديل الصور، والفيديو بحدود أقل\n• Gemini داخل Gmail وDocs\n• NotebookLM\n• مساحة تخزين لا تقل عن 200 GB لـ Gmail وDrive وPhotos\n\nأرخص من Pro، ومناسب للاستخدام اليومي." } } ] },
 
+  { isNew:true, id:"cascadeur", cat:"ai", platform:"CASCADEUR", art:"office", icon:"sparkle", label:"CASCADEUR", sold:0,
+    image:"cascadeur.jpg", bg:"#0096e8",
+    name:{ en:"Cascadeur", ckb:"Cascadeur", ar:"Cascadeur" },
+    desc:{ en:"A computer program for making 3D animation. It makes character movement for games and videos easier.\n\n• 14-day subscription\n• 200 credits for the AI tools, such as making movement from text or video\n• AutoPosing: move a few points and the AI sets the rest of the body\n• AutoPhysics: makes the movement look natural\n• Inbetweening: the AI makes the movement between two poses\n• For Windows, Linux and Mac (M1 or newer)",
+           ckb:"بەرنامەیەکی کۆمپیوتەرە بۆ دروستکردنی ئەنیمەیشنی 3D. جووڵەی کارەکتەر بۆ یاری و ڤیدیۆ ئاسانتر دەکات.\n\n• بەشداریکردنی ١٤ ڕۆژ\n• ٢٠٠ Credit بۆ ئامرازەکانی AI، وەک دروستکردنی جووڵە لە نووسین یان ڤیدیۆ\n• AutoPosing: چەند خاڵێک دەجووڵێنیت و AI باقی جەستەکە ڕێکدەخات\n• AutoPhysics: جووڵەکان سروشتیتر دەکات\n• Inbetweening: AI جووڵەی نێوان دوو پۆز دروست دەکات\n• بۆ Windows، Linux و Mac (M1 یان نوێتر)",
+           ar:"برنامج كمبيوتر لصنع الأنيميشن ثلاثي الأبعاد. يسهّل حركة الشخصيات للألعاب والفيديو.\n\n• اشتراك ١٤ يوماً\n• ٢٠٠ Credit لأدوات الذكاء الاصطناعي، مثل صنع الحركة من نص أو فيديو\n• AutoPosing: حرّك بضع نقاط والذكاء الاصطناعي يضبط باقي الجسم\n• AutoPhysics: يجعل الحركة طبيعية أكثر\n• Inbetweening: الذكاء الاصطناعي يصنع الحركة بين وضعيتين\n• لأجهزة Windows وLinux وMac (M1 أو أحدث)" },
+    options:[ {label:{ en:"14 Days · 200 Credits", ckb:"١٤ ڕۆژ · 200 Credits", ar:"١٤ يوماً · 200 Credits" }, price:10000} ] },
+
+  { isNew:true, id:"tripo-3d", cat:"ai", platform:"TRIPO", art:"office", icon:"sparkle", label:"TRIPO 3D", sold:0,
+    image:"tripo.jpg", bg:"#000000",
+    name:{ en:"Tripo 3D", ckb:"Tripo 3D", ar:"Tripo 3D" },
+    desc:{ en:"An AI website that makes 3D models. You don't need to know 3D design.\n\n• 200 credits\n• Text to 3D: write what you want and the AI makes the 3D model\n• Image to 3D: upload a picture and it becomes a 3D model\n• Useful for games, animation, design and 3D printing\n• Works in the browser, nothing to install\n• Every model you make uses some credits",
+           ckb:"وێبسایتێکی AIـە بۆ دروستکردنی مۆدێلی 3D. پێویست ناکات شارەزای دیزاینی 3D بیت.\n\n• ٢٠٠ Credit\n• نووسین بۆ 3D: بنووسە چیت دەوێت و AI مۆدێلەکە دروست دەکات\n• وێنە بۆ 3D: وێنەیەک دابنێ و دەبێتە مۆدێلی 3D\n• بەسوودە بۆ یاری، ئەنیمەیشن، دیزاین و چاپی 3D\n• لەناو وێبگەڕ (Browser) کار دەکات، پێویست بە دابەزاندن ناکات\n• هەر مۆدێلێک دروستی بکەیت هەندێک Credit بەکاردەهێنێت",
+           ar:"موقع ذكاء اصطناعي لصنع نماذج 3D. لا تحتاج إلى خبرة في تصميم 3D.\n\n• ٢٠٠ Credit\n• من نص إلى 3D: اكتب ما تريد والذكاء الاصطناعي يصنع النموذج\n• من صورة إلى 3D: ارفع صورة لتصبح نموذج 3D\n• مفيد للألعاب والأنيميشن والتصميم والطباعة 3D\n• يعمل في المتصفح بدون تثبيت\n• كل نموذج تصنعه يستهلك بعض الـ Credits" },
+    options:[ {label:"200 Credits", price:10000} ] },
+
   { isNew:true, imgFix:1, id:"idm", cat:"ai", platform:"PC", art:"chatgpt", icon:"sparkle", label:"IDM", sold:120,
     image:"idm.jpg", bg:"#2878d0",
     name:{ en:"Internet Download Manager", ckb:"Internet Download Manager", ar:"Internet Download Manager" },

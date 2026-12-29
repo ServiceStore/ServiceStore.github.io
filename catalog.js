@@ -230,6 +230,24 @@ const Catalog = (() => {
       if(x && s && x.tag && x.tag.en === "ChatGPT, Claude, Gemini, Spotify and more") x.tag = copy(s.tag);
     }
     if((cat.fixes || 0) < 24) cat.fixes = 24;
+    /* One-time (Dec 29): Cascadeur sits right after Gemini, so the home page shows it */
+    if((cat.fixes || 0) < 25){
+      const c = cat.products.find(q => q.id === "cascadeur"), g = cat.products.findIndex(q => q.id === "gemini");
+      if(c && g >= 0){
+        cat.products = cat.products.filter(q => q !== c);
+        cat.products.splice(cat.products.findIndex(q => q.id === "gemini") + 1, 0, c);
+      }
+    }
+    if((cat.fixes || 0) < 25) cat.fixes = 25;
+    /* One-time (Dec 29): Tripo 3D sits right after Cascadeur, so the home page shows it */
+    if((cat.fixes || 0) < 26){
+      const t = cat.products.find(q => q.id === "tripo-3d");
+      if(t && cat.products.some(q => q.id === "cascadeur")){
+        cat.products = cat.products.filter(q => q !== t);
+        cat.products.splice(cat.products.findIndex(q => q.id === "cascadeur") + 1, 0, t);
+      }
+    }
+    if((cat.fixes || 0) < 26) cat.fixes = 26;
     return cat;
   }
   function apply(cat, images = {}){
