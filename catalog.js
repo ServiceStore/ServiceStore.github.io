@@ -248,6 +248,15 @@ const Catalog = (() => {
       }
     }
     if((cat.fixes || 0) < 26) cat.fixes = 26;
+    /* One-time (Dec 29): coin pictures saved inside the options are separate files now */
+    if((cat.fixes || 0) < 27){
+      const m = cat.products.find(q => q.id === "marvel-rivals"), s = ORIGINAL.products.find(q => q.id === "marvel-rivals");
+      if(m && s) (m.options || []).forEach(o => {
+        const n = s.options.find(q => q.amt === o.amt);
+        if(n && o.image && o.image.indexOf("data:") === 0) o.image = n.image;
+      });
+    }
+    if((cat.fixes || 0) < 27) cat.fixes = 27;
     return cat;
   }
   function apply(cat, images = {}){

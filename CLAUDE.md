@@ -46,7 +46,7 @@ If these notes and the files on GitHub disagree, GitHub is right.
 - A product, section or catalog change must go in **both** places: the separate file (`data.js` or `catalog.js`) and the copy inside `index.html`.
 - The catalog saved by Store Manager wins over `data.js`:
   - New products need `isNew:true`, or they will not appear for the owner's saved catalog.
-  - To change an existing product or section, add a one-time update in `mergeNew`, in both `catalog.js` and `index.html`. The last number used is `cat.fixes = 26`, so the next is 27.
+  - To change an existing product or section, add a one-time update in `mergeNew`, in both `catalog.js` and `index.html`. The last number used is `cat.fixes = 27`, so the next is 28.
   - To replace a product picture, raise that product's `imgFix` number.
 - After a catalog change, the owner opens Store Manager and taps **Save**.
 - Test before sending: phone size (390 px), no JavaScript errors, and with an older saved catalog.
@@ -204,3 +204,7 @@ Checked on 28 Dec at 4:29 PM: GitHub and the live site had everything here excep
 - `tripo-3d` in AI & More, after Cascadeur: 200 credits, 10,000. The logo came from the owner: `tripo.jpg` (440 px).
 - To confirm with the owner: how it is delivered and which plan it is. Tripo's own free plan also gives 200 credits a month, and it limits downloads. The site text does not promise commercial use, private models or a file type.
 - The owner is worried about the size of `index.html`. New product pictures must be separate .jpg files, not put inside the code.
+
+## Pictures out of the code (29 Dec 2026)
+- The last 9 pictures inside `index.html` and `data.js` are separate files now (Marvel coins, Duolingo, R6 Credits, Minecraft Realms, Xbox Gamertag). There are no product pictures inside the code any more; keep it that way.
+- The owner's online saved catalog is from 1 Dec 2026 (36 products). It also has 7 old pictures (about 460 KB) that every visitor still downloads, although newer files replace them. This can be improved in `fetchSaved` if the owner wants it.
