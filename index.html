@@ -4800,6 +4800,15 @@ const Catalog = (() => {
     if(window.groupPickers) window.groupPickers();
   }
 
+  /* Saved pictures the shop really shows. A picture that a newer file replaces (imgFix) is not downloaded. */
+  function neededImages(cat){
+    return cat.products.filter(p => {
+      if(!p.image || p.image.indexOf("db:") !== 0) return false;
+      const s = ORIGINAL.products.find(q => q.id === p.id);
+      return !(s && (p.imgFix || 0) < (s.imgFix || 0));
+    }).map(p => p.image.slice(3));
+  }
+
   async function fetchSaved(){
     if(!live){
       const c = LS.get("demo_catalog");
@@ -4810,9 +4819,10 @@ const Catalog = (() => {
       const db = firebase.firestore();
       const doc = await db.collection("catalog").doc("main").get();
       if(!doc.exists) return null;
-      const images = {};
-      (await db.collection("images").get()).forEach(d => images[d.id] = d.data().data);
-      const saved = { cat: JSON.parse(doc.data().json), images };
+      const images = {}, savedCat = JSON.parse(doc.data().json);
+      (await Promise.all(neededImages(savedCat).map(id => db.collection("images").doc(id).get())))
+        .forEach(d => { if(d.exists) images[d.id] = d.data().data; });
+      const saved = { cat: savedCat, images };
       LS.set("live_catalog", saved) || LS.set("live_catalog", { cat: saved.cat, images: {} });
       return saved;
     } catch(err){
@@ -4830,7 +4840,7 @@ const Catalog = (() => {
     try {
       const c = LS.get("live_catalog");
       if(!c || !c.cat) return false;
-      if(JSON.stringify(c.cat).includes('"db:') && !Object.keys(c.images || {}).length) return false;
+      if(neededImages(c.cat).length && !Object.keys(c.images || {}).length) return false;
       const sig = sigOf(c);
       apply(c.cat, c.images || {});
       shownSig = sig;

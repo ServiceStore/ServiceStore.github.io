@@ -207,4 +207,4 @@ Checked on 28 Dec at 4:29 PM: GitHub and the live site had everything here excep
 
 ## Pictures out of the code (29 Dec 2026)
 - The last 9 pictures inside `index.html` and `data.js` are separate files now (Marvel coins, Duolingo, R6 Credits, Minecraft Realms, Xbox Gamertag). There are no product pictures inside the code any more; keep it that way.
-- The owner's online saved catalog is from 1 Dec 2026 (36 products). It also has 7 old pictures (about 460 KB) that every visitor still downloads, although newer files replace them. This can be improved in `fetchSaved` if the owner wants it.
+- The owner's online saved catalog is from 1 Dec 2026 (36 products). It also has 7 old pictures (about 460 KB) that newer files replace. Since 29 Dec the shop skips them (`neededImages` in `index.html`) and downloads only saved pictures it really shows. `catalog.js` (Store Manager) still loads all pictures on purpose, so it can delete unused ones when the owner saves.
