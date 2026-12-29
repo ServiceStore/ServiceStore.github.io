@@ -209,3 +209,9 @@ Checked on 28 Dec at 4:29 PM: GitHub and the live site had everything here excep
 - The last 9 pictures inside `index.html` and `data.js` are separate files now (Marvel coins, Duolingo, R6 Credits, Minecraft Realms, Xbox Gamertag). There are no product pictures inside the code any more; keep it that way.
 - The owner's online saved catalog is from 1 Dec 2026 (36 products). It also has 7 old pictures (about 460 KB) that newer files replace. Since 29 Dec the shop skips them (`neededImages` in `index.html`) and downloads only saved pictures it really shows. `catalog.js` (Store Manager) still loads all pictures on purpose, so it can delete unused ones when the owner saves.
 - Every product outside Xbox Games must have a **square** picture (no `wide:true`), or its card is half empty next to the others. Dead by Daylight, Rocket League and R6 Membership got square pictures (`...-sq.jpg`) made from the same official art, because the owner did not like the wide ones.
+
+## Visitors page (improved 29 Dec 2026)
+- `stats/dYYYYMMDD` now also has `g` (days since the browser's last visit, `n` = new) and `act` (people who tapped, scrolled or typed). They are written in separate requests, so the main count keeps working if the Firestore rule refuses them.
+- "Last 7 days" shows different people after 7 full days of `g`, "Last 30 days" after 30. Before that it shows daily visits added together.
+- The owner is not counted: `admin.js` sets `svc_owner` in the browser after login.
+- When `admin.js` changes, raise the number in `admin.js?v=...` in `admin.html` (Cloudflare keeps it for 4 hours).

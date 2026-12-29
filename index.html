@@ -5973,23 +5973,49 @@ setLanguage(store.get("lang") || SETTINGS.defaultLanguage);
 setTheme(catalogCat);
 startSlider();
 tick(); setInterval(tick, 1000);
-/* Visitor counter: one "visit" per browser per day (Baghdad time) + every page view, with the visitor's country from Cloudflare */
+/* Visitor counter: one "visit" per browser per day (Baghdad time) + every page view, with the visitor's country from Cloudflare.
+   Extra numbers are written separately, so the main count can never break because of them:
+   g.<n> = days since this browser's last visit ("n" = first time ever), used to count DIFFERENT people in 7 / 30 days
+   act   = people who really touched, scrolled or typed (robots normally don't)
+   A browser that was logged in to the Store Manager (svc_owner) is the owner and is not counted. */
 (async function trackVisit(){
   try {
     if(!ReviewStore.live || navigator.webdriver) return;
     if(/bot|crawl|spider|slurp|facebookexternalhit|facebot|preview|lighthouse|headless/i.test(navigator.userAgent)) return;
+    try { if(localStorage.getItem("svc_owner")) return; } catch(e){}
     const day = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Baghdad"}).format(new Date()).replace(/-/g,"");
-    let first = false;
-    try { const k = "seen_" + day; first = !localStorage.getItem(k); localStorage.setItem(k, "1"); } catch(e){}
+    const num = d => Date.UTC(+d.slice(0,4), +d.slice(4,6) - 1, +d.slice(6,8)) / 86400000;
+    const evs = ["pointerdown","touchstart","wheel","keydown"];
+    const touched = new Promise(res => {
+      const f = () => { evs.forEach(e => removeEventListener(e, f)); res(); };
+      evs.forEach(e => addEventListener(e, f, { passive:true }));
+    });
+    let first = false, gap = "n", stored = false;
+    try {
+      const k = "seen_" + day; first = !localStorage.getItem(k);
+      if(first){
+        const old = Object.keys(localStorage).filter(x => /^(seen|act)_\d{8}$/.test(x));
+        const last = old.filter(x => x.indexOf("seen_") === 0).map(x => num(x.slice(5))).sort((a, b) => b - a)[0];
+        if(last) gap = String(Math.min(30, Math.max(1, num(day) - last)));
+        old.forEach(x => localStorage.removeItem(x));
+      }
+      localStorage.setItem(k, "1"); stored = true;
+    } catch(e){}
     let cc = "";
     if(first){
       try { const r = await fetch("/cdn-cgi/trace", {cache:"no-store"}); const m = (await r.text()).match(/^loc=([A-Z]{2})$/m); if(m) cc = m[1]; } catch(e){}
     }
     await ReviewStore.init();
     const inc = firebase.firestore.FieldValue.increment(1);
+    const ref = firebase.firestore().collection("stats").doc("d" + day);
     const data = { views: inc };
     if(first){ data.unique = inc; if(cc) data.c = { [cc]: inc }; }
-    await firebase.firestore().collection("stats").doc("d" + day).set(data, { merge: true });
+    await ref.set(data, { merge: true });
+    if(first) ref.set({ g: { [gap]: inc } }, { merge: true }).catch(() => {});
+    if(stored && !localStorage.getItem("act_" + day)) touched.then(() => {
+      localStorage.setItem("act_" + day, "1");
+      return ref.set({ act: inc }, { merge: true });
+    }).catch(() => {});
   } catch(e){ /* never disturb the shopper */ }
 })();
 ReviewStore.init().then(() => ReviewStore.list()).then(l => { rvList = l; renderReviewSummary(); })

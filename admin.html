@@ -57,6 +57,8 @@ input[dir=rtl],textarea[dir=rtl]{font-family:"Noto Kufi Arabic",sans-serif}
 .vh{font-size:.95rem;margin:0 0 12px}
 .vbars{display:flex;align-items:flex-end;gap:3px;height:160px;direction:ltr}
 .vbar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:0}
+.vbar em{flex:none;height:12px;line-height:12px;white-space:nowrap} .vbar i{flex:none}
+[lang=ckb]{font-family:"Noto Kufi Arabic",sans-serif}
 .vbar i{display:block;width:100%;background:linear-gradient(180deg,#2fd182,#15803d);border-radius:4px 4px 0 0;min-height:2px}
 .vbar em{font-style:normal;font-size:.55rem;color:var(--muted)} .vbar.today i{background:linear-gradient(180deg,#ffd76a,#d4a017)}
 .vc{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:.88rem} .vc .nm{width:150px;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -70,7 +72,7 @@ input[dir=rtl],textarea[dir=rtl]{font-family:"Noto Kufi Arabic",sans-serif}
 <div class="wrap">
   <div class="top">
     <span class="logo-wrap"><img src="logo.jpg" alt=""><svg class="santa" viewBox="0 0 100 84" aria-hidden="true"><defs><linearGradient id="shr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4a4a"/><stop offset=".55" stop-color="#e0142a"/><stop offset="1" stop-color="#9e0b1c"/></linearGradient><linearGradient id="shw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dde3"/></linearGradient></defs><path d="M12 60 C16 26 44 6 72 12 C86 15 94 27 92 40 L85 39 C83 30 76 25 68 27 C73 37 77 48 80 60 Z" fill="url(#shr)"/><path d="M24 50 C30 30 46 18 62 17" fill="none" stroke="#ff8a8a" stroke-width="3" stroke-linecap="round" opacity=".55"/><rect x="6" y="54" width="80" height="20" rx="10" fill="url(#shw)"/><circle cx="90" cy="43" r="9" fill="url(#shw)"/><circle cx="87" cy="40" r="3" fill="#fff" opacity=".9"/></svg></span>
-    <h1>Store Manager · بەڕێوەبردنی فرۆشگا</h1>
+    <h1>Store Manager · <bdi lang="ckb">بەڕێوەبردنی فرۆشگا</bdi></h1>
     <span class="mode" id="mode"></span>
     <button class="logout" id="logout" hidden>Log out</button>
   </div>
@@ -94,21 +96,21 @@ input[dir=rtl],textarea[dir=rtl]{font-family:"Noto Kufi Arabic",sans-serif}
 
   <!-- MAIN -->
   <div id="main" hidden>
-    <div class="tabs"><button data-tab="products" class="on">Products · بەرهەمەکان</button><button data-tab="sections">Sections · بەشەکان</button><button data-tab="visitors">Visitors · سەردانکەران</button></div>
+    <div class="tabs"><button data-tab="products" class="on">Products · <bdi lang="ckb">بەرهەمەکان</bdi></button><button data-tab="sections">Sections · <bdi lang="ckb">بەشەکان</bdi></button><button data-tab="visitors">Visitors · <bdi lang="ckb">سەردانکەران</bdi></button></div>
     <div id="tab-products">
       <div class="bar"><select id="filter"></select><button class="btn small" id="add-product">+ Add product</button></div>
       <div id="plist"></div>
     </div>
     <div id="tab-visitors" hidden>
       <div class="vgrid">
-        <div class="vbox"><span>Today · ئەمڕۆ</span><b id="v-today">–</b><small id="v-today-v"></small></div>
-        <div class="vbox"><span>Yesterday · دوێنێ</span><b id="v-yest">–</b><small id="v-yest-v"></small></div>
-        <div class="vbox"><span>Last 7 days · ٧ ڕۆژ</span><b id="v-7">–</b><small id="v-7-v"></small></div>
-        <div class="vbox"><span>Last 30 days · ٣٠ ڕۆژ</span><b id="v-30">–</b><small id="v-30-v"></small></div>
+        <div class="vbox"><span>Today · <bdi lang="ckb">ئەمڕۆ</bdi></span><b id="v-today">–</b><small id="v-today-v"></small></div>
+        <div class="vbox"><span>Yesterday · <bdi lang="ckb">دوێنێ</bdi></span><b id="v-yest">–</b><small id="v-yest-v"></small></div>
+        <div class="vbox"><span>Last 7 days · <bdi lang="ckb">٧ ڕۆژ</bdi></span><b id="v-7">–</b><small id="v-7-v"></small></div>
+        <div class="vbox"><span>Last 30 days · <bdi lang="ckb">٣٠ ڕۆژ</bdi></span><b id="v-30">–</b><small id="v-30-v"></small></div>
       </div>
-      <div class="panel"><h3 class="vh">People per day · کەس لە ڕۆژێکدا (30 days)</h3><div class="vbars" id="v-bars"></div></div>
-      <div class="panel"><h3 class="vh">Countries · وڵاتەکان (30 days)</h3><div id="v-countries"></div></div>
-      <p class="hint" id="v-note">"People" = different visitors that day (each phone or computer counted once a day). "Views" = every time the site was opened. Days follow Baghdad time.</p>
+      <div class="panel"><h3 class="vh">People per day · <bdi lang="ckb">کەس لە ڕۆژێکدا</bdi> (30 days)</h3><div class="vbars" id="v-bars"></div></div>
+      <div class="panel"><h3 class="vh">Countries · <bdi lang="ckb">وڵاتەکان</bdi> (30 days)</h3><div id="v-countries"></div></div>
+      <p class="hint" id="v-note">"People" = each phone or computer, counted once a day. "Daily visits" = the days added together, so one person who comes on 3 days is 3. "Different people" = that person is 1. "Tapped or scrolled" = really used the site (robots normally don't). "Views" = every time the site was opened. Your own phone is not counted after you log in here. Days follow Baghdad time.</p>
       <button class="btn small ghost" id="v-refresh">Refresh</button>
     </div>
     <div id="tab-sections" hidden>
@@ -138,7 +140,7 @@ input[dir=rtl],textarea[dir=rtl]{font-family:"Noto Kufi Arabic",sans-serif}
   <div class="f"><label>Information text</label><div class="tri" id="p-desc"></div></div>
   <div class="f"><label>Options and prices (IQD)</label>
     <div id="p-opts"></div><button class="btn small ghost" id="p-addopt">+ Add option</button>
-    <p class="hint">Each row: Kurdish · English · Arabic name, then price. Example: ١ مانگ · 1 Month · شهر واحد · 5000</p></div>
+    <p class="hint">Each row: Kurdish · English · Arabic name, then price. Example: ١ مانگ · 1 Month · <bdi lang="ckb">شهر واحد</bdi> · 5000</p></div>
   <div class="f check"><input type="checkbox" id="p-hero"><label for="p-hero" style="margin:0">Show in the big top slider</label></div>
   <button class="btn danger" id="p-del">Delete this product</button>
 </div></div>
@@ -163,6 +165,6 @@ input[dir=rtl],textarea[dir=rtl]{font-family:"Noto Kufi Arabic",sans-serif}
 <script src="data.js"></script>
 <script src="reviews.js"></script>
 <script src="catalog.js"></script>
-<script src="admin.js"></script>
+<script src="admin.js?v=1229"></script>
 </body>
 </html>

@@ -129,6 +129,7 @@ var started = false;
 async function start(){
   if(started) return; started = true;
   $("#login").hidden = true; $("#main").hidden = false; $("#savebar").hidden = false;
+  try { if(live) localStorage.setItem("svc_owner", "1"); } catch(e){}   // the shop does not count the owner's own visits
   watchSession();
   try {
     const saved = await Catalog.fetchSaved();
@@ -205,18 +206,35 @@ async function loadVisitors(){
   try {
     await ReviewStore.init();
     const db = firebase.firestore();
-    const days = Array.from({length:30}, (_, i) => bagDay(29 - i));
+    const days = Array.from({length:31}, (_, i) => bagDay(30 - i));
     const snaps = await Promise.all(days.map(d => db.collection("stats").doc("d" + d).get()));
-    const rows = snaps.map((s, i) => ({ day: days[i], ...(s.exists ? s.data() : {}) }));
+    const all = snaps.map((s, i) => ({ day: days[i], ...(s.exists ? s.data() : {}) })), rows = all.slice(1);
     const sum = (arr, k) => arr.reduce((t, r) => t + (r[k] || 0), 0);
     const today = rows[29], yest = rows[28];
-    $("#v-today").textContent = fmtN(today.unique); $("#v-today-v").textContent = fmtN(today.views) + " views";
-    $("#v-yest").textContent = fmtN(yest.unique);   $("#v-yest-v").textContent = fmtN(yest.views) + " views";
-    $("#v-7").textContent = fmtN(sum(rows.slice(-7), "unique")); $("#v-7-v").textContent = fmtN(sum(rows.slice(-7), "views")) + " views";
-    $("#v-30").textContent = fmtN(sum(rows, "unique")); $("#v-30-v").textContent = fmtN(sum(rows, "views")) + " views";
+    /* Different people in the last n days: a visit counts only if this browser's previous visit was before those days.
+       Works after the shop has collected "g" for the whole period; until then the daily numbers are added together. */
+    const since = all.find(r => r.g);
+    const different = n => {
+      const w = rows.slice(-n);
+      if(!since || !(w[0].day > since.day)) return null;
+      return w.reduce((t, r, i) => t + Object.entries(r.g || {}).reduce((x, e) => x + (e[0] === "n" || +e[0] > i ? e[1] : 0), 0), 0);
+    };
+    const dayBox = (id, r) => {
+      $("#v-" + id).textContent = fmtN(r.unique);
+      const more = [fmtN(r.views) + " views"];
+      if(r.g) more.push(fmtN(r.g.n) + " new");
+      if(r.act) more.push(fmtN(r.act) + " tapped or scrolled");
+      $("#v-" + id + "-v").textContent = more.join(" · ");
+    };
+    const sumBox = (id, n) => {
+      const w = rows.slice(-n), d = different(n), visits = sum(w, "unique"), views = fmtN(sum(w, "views")) + " views";
+      $("#v-" + id).textContent = fmtN(d === null ? visits : d);
+      $("#v-" + id + "-v").textContent = d === null ? "daily visits · " + views : "different people · " + fmtN(visits) + " daily visits · " + views;
+    };
+    dayBox("today", today); dayBox("yest", yest); sumBox("7", 7); sumBox("30", 30);
     const max = Math.max(1, ...rows.map(r => r.unique || 0));
     $("#v-bars").innerHTML = rows.map((r, i) => `<div class="vbar${i === 29 ? " today" : ""}" title="${r.day.slice(6)}/${r.day.slice(4,6)}: ${fmtN(r.unique)} people, ${fmtN(r.views)} views">
-      <em>${r.unique ? fmtN(r.unique) : ""}</em><i style="height:${Math.round((r.unique || 0) / max * 100)}%"></i><em>${i % 3 === 2 || i === 29 ? r.day.slice(6) : ""}</em></div>`).join("");
+      <em>${r.unique ? fmtN(r.unique) : ""}</em><i style="height:calc((100% - 34px) * ${((r.unique || 0) / max).toFixed(3)})"></i><em>${i % 3 === 2 || i === 29 ? r.day.slice(6) : ""}</em></div>`).join("");
     const cc = {}; rows.forEach(r => Object.entries(r.c || {}).forEach(([k, v]) => cc[k] = (cc[k] || 0) + v));
     const list = Object.entries(cc).sort((a, b) => b[1] - a[1]).slice(0, 15);
     const total = list.reduce((t, x) => t + x[1], 0) || 1;
