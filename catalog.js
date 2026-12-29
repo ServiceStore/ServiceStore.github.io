@@ -257,6 +257,18 @@ const Catalog = (() => {
       });
     }
     if((cat.fixes || 0) < 27) cat.fixes = 27;
+    /* One-time (Dec 29): square pictures for Dead by Daylight, Rocket League and R6 Membership, so their cards look like the others */
+    if((cat.fixes || 0) < 28){
+      const sq = u => typeof u === "string" ? u.replace(/^((?:dbd-auric|rocket-league)-\d+|r6-membership)\.jpg$/, "$1-sq.jpg") : u;
+      ["dbd-auric-cells","rocket-league-credits","r6-membership"].forEach(id => {
+        const x = cat.products.find(q => q.id === id);
+        if(!x) return;
+        delete x.wide;
+        if(x.image) x.image = sq(x.image);
+        (x.options || []).forEach(o => { if(o.image) o.image = sq(o.image); });
+      });
+    }
+    if((cat.fixes || 0) < 28) cat.fixes = 28;
     return cat;
   }
   function apply(cat, images = {}){

@@ -1708,9 +1708,9 @@ function psOptions(ps, rows){
 /* products that show no gold note label (star + text) */
 function noStarFor(p){ return ["super-duolingo","capcut-pro"].indexOf(p.id) >= 0; }
 const MR_IMG = ["marvel-coins-500.jpg", "marvel-coins-1000.jpg", "marvel-coins-2180.jpg"];   // Marvel Rivals coin pictures (500 / 1,000 / 2,180)
-const DBD_IMG = ["dbd-auric-500.jpg", "dbd-auric-1100.jpg", "dbd-auric-2250.jpg"];   // Dead by Daylight Auric Cells pictures (files)
-const RL_IMG = ["rocket-league-500.jpg", "rocket-league-1100.jpg", "rocket-league-3000.jpg"];   // Rocket League Credits pictures (files)
-const R6M_IMG = "r6-membership.jpg";   // R6 Siege Membership picture (file)
+const DBD_IMG = ["dbd-auric-500-sq.jpg", "dbd-auric-1100-sq.jpg", "dbd-auric-2250-sq.jpg"];   // Dead by Daylight Auric Cells pictures (files)
+const RL_IMG = ["rocket-league-500-sq.jpg", "rocket-league-1100-sq.jpg", "rocket-league-3000-sq.jpg"];   // Rocket League Credits pictures (files)
+const R6M_IMG = "r6-membership-sq.jpg";   // R6 Siege Membership picture (file)
 /* ---------- Currency packs (V-Bucks, R6 Credits, game coins): tabs + picture that changes ---------- */
 const PICKER_DEFS = [
   { id:"fn-vbucks", members:["fn-gift-800","fn-gift-1600","fn-gift-2400"], pk:"#9d4dff",
@@ -4119,8 +4119,8 @@ const PRODUCTS = [
               {label:{en:"2,180 Coins",ckb:"2,180 کۆین",ar:"2,180 عملة"}, amt:"2,180", price:26000, image:MR_IMG[2]} ] },
 
   /* ----- Dead by Daylight / Rocket League / R6 Membership ----- */
-  { isNew:true, id:"dbd-auric-cells", cat:"fortnite", platform:"DEAD BY DAYLIGHT", art:"xbox", icon:"coin", label:"DBD AURIC CELLS", sold:0,
-    picker:true, wide:true, pk:"#ffb02e", image:DBD_IMG[0], bg:"#000",
+  { imgFix:1, isNew:true, id:"dbd-auric-cells", cat:"fortnite", platform:"DEAD BY DAYLIGHT", art:"xbox", icon:"coin", label:"DBD AURIC CELLS", sold:0,
+    picker:true, pk:"#ffb02e", image:DBD_IMG[0], bg:"#000",
     unit:{ en:"Auric Cells", ckb:"Auric Cells", ar:"Auric Cells" },
     name:{ en:"Dead by Daylight Auric Cells", ckb:"Auric Cellsی Dead by Daylight", ar:"Auric Cells ديد باي ديلايت" },
     desc:{ en:"• The in-game currency of Dead by Daylight: buy characters, outfits and more.\n• For your personal account.\n• Pick your pack. After you order we message you to finish it.",
@@ -4130,8 +4130,8 @@ const PRODUCTS = [
               {label:{en:"1,100 Auric Cells",ckb:"1,100 Auric Cells",ar:"1,100 Auric Cells"}, amt:"1,100", price:14000, image:DBD_IMG[1]},
               {label:{en:"2,250 Auric Cells",ckb:"2,250 Auric Cells",ar:"2,250 Auric Cells"}, amt:"2,250", price:23000, image:DBD_IMG[2]} ] },
 
-  { isNew:true, id:"rocket-league-credits", cat:"fortnite", platform:"ROCKET LEAGUE", art:"xbox", icon:"coin", label:"ROCKET LEAGUE CREDITS", sold:0,
-    picker:true, wide:true, pk:"#3d8bff", image:RL_IMG[0], bg:"#1a0a3a",
+  { imgFix:1, isNew:true, id:"rocket-league-credits", cat:"fortnite", platform:"ROCKET LEAGUE", art:"xbox", icon:"coin", label:"ROCKET LEAGUE CREDITS", sold:0,
+    picker:true, pk:"#3d8bff", image:RL_IMG[0], bg:"#1a0a3a",
     unit:{ en:"Credits", ckb:"Credits", ar:"رصيد" },
     name:{ en:"Rocket League Credits", ckb:"Creditsی Rocket League", ar:"رصيد Rocket League" },
     desc:{ en:"• The in-game currency of Rocket League: buy cars, wheels, decals and more from the Item Shop.\n• For your personal account.\n• Pick your pack. After you order we message you to finish it.",
@@ -4141,8 +4141,8 @@ const PRODUCTS = [
               {label:{en:"1,100 Credits",ckb:"1,100 Credits",ar:"1,100 رصيد"}, amt:"1,100", price:11000, image:RL_IMG[1]},
               {label:{en:"3,000 Credits",ckb:"3,000 Credits",ar:"3,000 رصيد"}, amt:"3,000", price:21000, image:RL_IMG[2]} ] },
 
-  { isNew:true, id:"r6-membership", cat:"fortnite", platform:"R6 SIEGE", art:"xbox", icon:"crown", label:"R6 MEMBERSHIP", sold:0,
-    wide:true, image:R6M_IMG, bg:"#1a1410",
+  { imgFix:1, isNew:true, id:"r6-membership", cat:"fortnite", platform:"R6 SIEGE", art:"xbox", icon:"crown", label:"R6 MEMBERSHIP", sold:0,
+    image:R6M_IMG, bg:"#1a1410",
     name:{ en:"Rainbow Six Siege Membership", ckb:"Rainbow Six Siege · Membership", ar:"رينبو سيكس سيج · العضوية" },
     desc:{ en:"• Rainbow Six Siege membership, 1 month.\n• For your personal account.\n• You need Rainbow Six Siege on your account. After you order we message you to finish it.",
            ckb:"• Membershipی Rainbow Six Siege، ١ مانگ.\n• بۆ ئەکاونتی شەخسی خۆت.\n• پێویستە یاری Rainbow Six Siege لە ئەکاونتەکەتدا هەبێت. دوای داواکردن پەیامت بۆ دەنێرین بۆ تەواوکردنی.",
@@ -4780,6 +4780,18 @@ const Catalog = (() => {
       });
     }
     if((cat.fixes || 0) < 27) cat.fixes = 27;
+    /* One-time (Dec 29): square pictures for Dead by Daylight, Rocket League and R6 Membership, so their cards look like the others */
+    if((cat.fixes || 0) < 28){
+      const sq = u => typeof u === "string" ? u.replace(/^((?:dbd-auric|rocket-league)-\d+|r6-membership)\.jpg$/, "$1-sq.jpg") : u;
+      ["dbd-auric-cells","rocket-league-credits","r6-membership"].forEach(id => {
+        const x = cat.products.find(q => q.id === id);
+        if(!x) return;
+        delete x.wide;
+        if(x.image) x.image = sq(x.image);
+        (x.options || []).forEach(o => { if(o.image) o.image = sq(o.image); });
+      });
+    }
+    if((cat.fixes || 0) < 28) cat.fixes = 28;
     return cat;
   }
   function apply(cat, images = {}){

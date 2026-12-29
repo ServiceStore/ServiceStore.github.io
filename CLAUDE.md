@@ -46,7 +46,7 @@ If these notes and the files on GitHub disagree, GitHub is right.
 - A product, section or catalog change must go in **both** places: the separate file (`data.js` or `catalog.js`) and the copy inside `index.html`.
 - The catalog saved by Store Manager wins over `data.js`:
   - New products need `isNew:true`, or they will not appear for the owner's saved catalog.
-  - To change an existing product or section, add a one-time update in `mergeNew`, in both `catalog.js` and `index.html`. The last number used is `cat.fixes = 27`, so the next is 28.
+  - To change an existing product or section, add a one-time update in `mergeNew`, in both `catalog.js` and `index.html`. The last number used is `cat.fixes = 28`, so the next is 29.
   - To replace a product picture, raise that product's `imgFix` number.
 - After a catalog change, the owner opens Store Manager and taps **Save**.
 - Test before sending: phone size (390 px), no JavaScript errors, and with an older saved catalog.
@@ -208,3 +208,4 @@ Checked on 28 Dec at 4:29 PM: GitHub and the live site had everything here excep
 ## Pictures out of the code (29 Dec 2026)
 - The last 9 pictures inside `index.html` and `data.js` are separate files now (Marvel coins, Duolingo, R6 Credits, Minecraft Realms, Xbox Gamertag). There are no product pictures inside the code any more; keep it that way.
 - The owner's online saved catalog is from 1 Dec 2026 (36 products). It also has 7 old pictures (about 460 KB) that newer files replace. Since 29 Dec the shop skips them (`neededImages` in `index.html`) and downloads only saved pictures it really shows. `catalog.js` (Store Manager) still loads all pictures on purpose, so it can delete unused ones when the owner saves.
+- Every product outside Xbox Games must have a **square** picture (no `wide:true`), or its card is half empty next to the others. Dead by Daylight, Rocket League and R6 Membership got square pictures (`...-sq.jpg`) made from the same official art, because the owner did not like the wide ones.
