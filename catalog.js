@@ -269,6 +269,15 @@ const Catalog = (() => {
       });
     }
     if((cat.fixes || 0) < 28) cat.fixes = 28;
+    /* One-time (Dec 30, owner's price): Claude Pro Shared = 15,000 */
+    if((cat.fixes || 0) < 29){
+      const x = cat.products.find(q => q.id === "claude-pro");
+      if(x) (x.options || []).forEach(o => {
+        const l = o.label && typeof o.label === "object" ? o.label.en : o.label;
+        if(l === "Pro Shared (1 Month)"){ o.price = 15000; delete o.old; }
+      });
+    }
+    if((cat.fixes || 0) < 29) cat.fixes = 29;
     return cat;
   }
   function apply(cat, images = {}){

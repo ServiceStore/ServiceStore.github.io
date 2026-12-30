@@ -46,7 +46,7 @@ If these notes and the files on GitHub disagree, GitHub is right.
 - A product, section or catalog change must go in **both** places: the separate file (`data.js` or `catalog.js`) and the copy inside `index.html`.
 - The catalog saved by Store Manager wins over `data.js`:
   - New products need `isNew:true`, or they will not appear for the owner's saved catalog.
-  - To change an existing product or section, add a one-time update in `mergeNew`, in both `catalog.js` and `index.html`. The last number used is `cat.fixes = 28`, so the next is 29.
+  - To change an existing product or section, add a one-time update in `mergeNew`, in both `catalog.js` and `index.html`. The last number used is `cat.fixes = 29`, so the next is 30.
   - To replace a product picture, raise that product's `imgFix` number.
 - After a catalog change, the owner opens Store Manager and taps **Save**.
 - Test before sending: phone size (390 px), no JavaScript errors, and with an older saved catalog.
@@ -215,3 +215,6 @@ Checked on 28 Dec at 4:29 PM: GitHub and the live site had everything here excep
 - "Last 7 days" shows different people after 7 full days of `g`, "Last 30 days" after 30. Before that it shows daily visits added together.
 - The owner is not counted: `admin.js` sets `svc_owner` in the browser after login.
 - When `admin.js` changes, raise the number in `admin.js?v=...` in `admin.html` (Cloudflare keeps it for 4 hours).
+
+## Price change (30 Dec 2026, one-time update 29)
+- Claude Pro Shared (1 month) = 15,000 (was 10,000). Private stays 32,000.
