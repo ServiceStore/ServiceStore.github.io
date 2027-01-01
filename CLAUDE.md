@@ -226,3 +226,7 @@ Checked on 28 Dec at 4:29 PM: GitHub and the live site had everything here excep
 - Prices: 300 = 7,000; 500 = 10,000; 1,000 = 18,500; 3,500 = 60,000; 5,000 = 89,000; 10,000 = 175,000. The owner kept 89,000 after being told it costs more per coin than the 3,500 pack.
 - Picture from the owner: `tiktok-coins.jpg` (separate file).
 - The text says the Coins go to the customer's own account, and that TikTok requires age 18 or older. How the shop delivers them was not said. Never ask customers for passwords in the site text.
+
+## Best sellers list (changed 1 Jan 2027)
+- `renderBest` in `index.html` sorts by `sold`, then swaps two places with the owner's picks (`SWAP`): `shahid` shows `capcut-pro`, and `spotify` shows `snapchat-plus`. Surfshark is no longer in this list.
+- To change this list, edit `SWAP`. No Store Manager update is needed.

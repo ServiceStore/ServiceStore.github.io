@@ -5606,8 +5606,9 @@ function renderFlash(){ if(!$("#row-flash")) return;
 }
 
 function renderBest(){
+  const SWAP = { shahid:"capcut-pro", spotify:"snapchat-plus" };   // owner's picks take these places
   const top = [...PRODUCTS].sort((a,b) => b.sold - a.sold).slice(0,7)
-    .map(p => (p.id === "shahid" && byId("surfshark")) || p);   // Surfshark takes this place
+    .map(p => byId(SWAP[p.id]) || p);
   $("#best").innerHTML = top.map((p,i) => `
     <button class="best-item" data-open="${p.id}">
       <span class="rank">${i+1}</span>
