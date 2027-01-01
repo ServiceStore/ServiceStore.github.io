@@ -25,7 +25,7 @@ If these notes and the files on GitHub disagree, GitHub is right.
 3. Use short, simple English.
 4. Kurdish text must be simple and correct. If you are not sure of a Kurdish word, use the English word. Keep game words in English (Credits, Battle Pass, Skins, Operators).
 5. Add only what was asked for. No privacy policy page and no help links.
-6. Do not mention WhatsApp or Instagram on the site or in replies. Customers are sent to Messenger to order. TikTok is allowed only as the follow button (`SETTINGS.socials.tiktok`), which the owner asked for on 28 Dec.
+6. Do not mention WhatsApp or Instagram on the site or in replies. Customers are sent to Messenger to order. TikTok is allowed only as the follow button (`SETTINGS.socials.tiktok`, asked on 28 Dec) and the TikTok Coins product (asked on 1 Jan 2027).
 7. Never ask for passwords or Gmail codes. If one appears in the chat, tell the owner not to share it.
 8. The owner prefers new product pictures inside the files, not as separate files. Make them small (about 440 px, JPEG quality 75), because every picture inside `index.html` slows the site.
 9. Every new product needs a picture, a price and its benefits. Check the benefits are true.
@@ -46,14 +46,14 @@ If these notes and the files on GitHub disagree, GitHub is right.
 - A product, section or catalog change must go in **both** places: the separate file (`data.js` or `catalog.js`) and the copy inside `index.html`.
 - The catalog saved by Store Manager wins over `data.js`:
   - New products need `isNew:true`, or they will not appear for the owner's saved catalog.
-  - To change an existing product or section, add a one-time update in `mergeNew`, in both `catalog.js` and `index.html`. The last number used is `cat.fixes = 29`, so the next is 30.
+  - To change an existing product or section, add a one-time update in `mergeNew`, in both `catalog.js` and `index.html`. The last number used is `cat.fixes = 30`, so the next is 31.
   - To replace a product picture, raise that product's `imgFix` number.
 - After a catalog change, the owner opens Store Manager and taps **Save**.
 - Test before sending: phone size (390 px), no JavaScript errors, and with an older saved catalog.
 - Do not use `??` or `?.` in the shop's JavaScript.
 
 ## Section order
-Movies & Anime, Game Pass, PlayStation Plus, AI & More, Xbox Games, Laptop & PC Games, Game Currency & DLC, Mobile (hidden when empty), Gift Cards. There is no VPN section any more: Surfshark, ExpressVPN and NordVPN are in AI & More, because the owner wanted fewer sections.
+Movies & Anime, Game Pass, PlayStation Plus, AI & More, Xbox Games, Laptop & PC Games, Game Currency & DLC, Mobile (hidden when empty), Gift Cards & Social Media Coins (key `gift`). There is no VPN section any more: Surfshark, ExpressVPN and NordVPN are in AI & More, because the owner wanted fewer sections.
 
 ## What was done recently
 - Speed: smaller pictures, the first slider picture loads early, Firebase starts after the page loads, shorter opening animation (1.7 s).
@@ -218,3 +218,10 @@ Checked on 28 Dec at 4:29 PM: GitHub and the live site had everything here excep
 
 ## Price change (30 Dec 2026, one-time update 29)
 - Claude Pro Shared (1 month) = 15,000 (was 10,000). Private stays 32,000.
+
+## TikTok Coins (added 1 Jan 2027, one-time update 30)
+- Section `gift` is now "گیفت کارت و Coinی سۆشیال میدیا".
+- `tiktok-coins`, with tabs for the amounts (`picker:true`, set in `data.js` itself). `noBest:true` hides the "Best value" label. An amount added in Store Manager takes its number from its name (`amtOf`).
+- Prices: 300 = 7,000; 500 = 10,000; 1,000 = 18,500; 3,500 = 60,000; 5,000 = 89,000; 10,000 = 175,000. The owner kept 89,000 after being told it costs more per coin than the 3,500 pack.
+- Picture from the owner: `tiktok-coins.jpg` (separate file).
+- The text says the Coins go to the customer's own account, and that TikTok requires age 18 or older. How the shop delivers them was not said. Never ask customers for passwords in the site text.

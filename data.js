@@ -68,8 +68,8 @@ const CATEGORIES = {
                  tag:{ en:"V-Bucks, PUBG UC, Fortnite Crew and more", ckb:"V-Bucks، UCی پەبجی، فۆرتنایت کرو و زیاتر", ar:"في-باكس وشدات ببجي وفورتنايت كرو والمزيد" } },
   mobile:      { icon:"phone",      color: "#f2a900", en: "Mobile",      ckb: "مۆبایل",     ar: "موبايل",
                  tag:{ en:"PUBG, Free Fire and more", ckb:"پەبجی، فری فایەر و زیاتر", ar:"ببجي وفري فاير والمزيد" } },
-  gift:        { icon:"gift",       color: "#a66bff", en: "Gift Cards",  ckb: "گیفت کارت", ar: "بطاقات الهدايا",
-                 tag:{ en:"iTunes and Xbox gift cards", ckb:"کارتی دیاری iTunes و ئێکس بۆکس", ar:"بطاقات هدايا iTunes وإكس بوكس" } },
+  gift:        { icon:"gift",       color: "#a66bff", en: "Gift Cards & Social Media Coins", ckb: "گیفت کارت و Coinی سۆشیال میدیا", ar: "بطاقات الهدايا وعملات التواصل",
+                 tag:{ en:"iTunes, Xbox and TikTok Coins", ckb:"iTunes، ئێکس بۆکس و TikTok Coins", ar:"iTunes وإكس بوكس وعملات TikTok" } },
 };
 
 /* Delivery text for Steam PC games (new account, the customer changes password + email to their own) */
@@ -2572,7 +2572,18 @@ const PRODUCTS = [
     image:"itunes.jpg", bg:"#7a4fd8",
     name:{ en:"iTunes Gift Card", ckb:"کارتی دیاری iTunes", ar:"بطاقة هدايا iTunes" },
     desc:{ en:"For apps, games, music and subscriptions on iPhone, iPad and Mac.", ckb:"بۆ ئەپ، یاری و مۆسیقا لەسەر ئایفۆن، ئایپاد و ماک.", ar:"للتطبيقات والألعاب والموسيقى والاشتراكات على آيفون وآيباد وماك." },
-    options:[ {label:"$10", price:22000}, {label:"$15", price:31000}, {label:"$25", price:49500}, {label:"$50", price:95000}, {label:"$100", price:185000}, {label:"$200", price:368000} ] },];
+    options:[ {label:"$10", price:22000}, {label:"$15", price:31000}, {label:"$25", price:49500}, {label:"$50", price:95000}, {label:"$100", price:185000}, {label:"$200", price:368000} ] },
+
+  { isNew:true, id:"tiktok-coins", cat:"gift", platform:"TIKTOK", art:"apple", icon:"coin", label:"TIKTOK COINS", sold:0,
+    image:"tiktok-coins.jpg", bg:"#fef5e4", picker:true, pk:"#fe2c55", noBest:true,
+    unit:{ en:"Coins", ckb:"Coins", ar:"عملة" },
+    name:{ en:"TikTok Coins", ckb:"TikTok Coins", ar:"عملات TikTok" },
+    note:{ en:"To your own account", ckb:"بۆ ئەکاونتی خۆت", ar:"إلى حسابك الشخصي" },
+    desc:{ en:"The Coins go to your own personal TikTok account.\n\n✨ What you can do with TikTok Coins:\n• Send Gifts to creators during LIVE\n• Send Gifts on videos that accept them\n• Support your favourite creators\n• Stand out in the LIVE chat with your Gift\n\nTikTok rule: you must be 18 or older to use Coins.",
+           ckb:"Coinەکان دەچنە سەر ئەکاونتی TikTokی شەخسی خۆت.\n\n✨ سوودەکانی TikTok Coins:\n• ناردنی Gift لە کاتی LIVE\n• ناردنی Gift لەسەر ئەو ڤیدیۆیانەی Gift وەردەگرن\n• پشتگیری کردنی ئەو کەسانەی حەزت لێیانە\n• بە Giftەکەت لە LIVE دیار دەبیت\n\nیاسای TikTok: بۆ بەکارهێنانی Coin دەبێت تەمەنت ١٨ ساڵ یان زیاتر بێت.",
+           ar:"تصل العملات إلى حسابك الشخصي في TikTok.\n\n✨ فوائد عملات TikTok:\n• إرسال الهدايا لصنّاع المحتوى أثناء البث المباشر\n• إرسال الهدايا على الفيديوهات التي تقبلها\n• دعم صنّاع المحتوى المفضلين لديك\n• تظهر هديتك في دردشة البث\n\nقانون TikTok: يجب أن يكون عمرك ١٨ سنة أو أكثر." },
+    options:[ {label:"300 Coins", amt:"300", price:7000}, {label:"500 Coins", amt:"500", price:10000}, {label:"1,000 Coins", amt:"1,000", price:18500}, {label:"3,500 Coins", amt:"3,500", price:60000}, {label:"5,000 Coins", amt:"5,000", price:89000}, {label:"10,000 Coins", amt:"10,000", price:175000} ] },
+];
 
 /* ---------- 4) TEXT (every sentence in 3 languages) ---------- */
 const TEXT = {

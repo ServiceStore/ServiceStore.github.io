@@ -278,6 +278,12 @@ const Catalog = (() => {
       });
     }
     if((cat.fixes || 0) < 29) cat.fixes = 29;
+    /* One-time (Jan 1): the gift section also sells social media coins: new name */
+    if((cat.fixes || 0) < 30){
+      const c = cat.categories.find(q => q.key === "gift"), s = ORIGINAL.categories.find(q => q.key === "gift");
+      if(c && s){ c.en = s.en; c.ckb = s.ckb; c.ar = s.ar; c.tag = copy(s.tag); }
+    }
+    if((cat.fixes || 0) < 30) cat.fixes = 30;
     return cat;
   }
   function apply(cat, images = {}){

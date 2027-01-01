@@ -1660,8 +1660,8 @@ const CATEGORIES = {
                  tag:{ en:"V-Bucks, PUBG UC, Fortnite Crew and more", ckb:"V-Bucks، UCی پەبجی، فۆرتنایت کرو و زیاتر", ar:"في-باكس وشدات ببجي وفورتنايت كرو والمزيد" } },
   mobile:      { icon:"phone",      color: "#f2a900", en: "Mobile",      ckb: "مۆبایل",     ar: "موبايل",
                  tag:{ en:"PUBG, Free Fire and more", ckb:"پەبجی، فری فایەر و زیاتر", ar:"ببجي وفري فاير والمزيد" } },
-  gift:        { icon:"gift",       color: "#a66bff", en: "Gift Cards",  ckb: "گیفت کارت", ar: "بطاقات الهدايا",
-                 tag:{ en:"iTunes and Xbox gift cards", ckb:"کارتی دیاری iTunes و ئێکس بۆکس", ar:"بطاقات هدايا iTunes وإكس بوكس" } },
+  gift:        { icon:"gift",       color: "#a66bff", en: "Gift Cards & Social Media Coins", ckb: "گیفت کارت و Coinی سۆشیال میدیا", ar: "بطاقات الهدايا وعملات التواصل",
+                 tag:{ en:"iTunes, Xbox and TikTok Coins", ckb:"iTunes، ئێکس بۆکس و TikTok Coins", ar:"iTunes وإكس بوكس وعملات TikTok" } },
 };
 
 /* Delivery text for Steam PC games (new account, the customer changes password + email to their own) */
@@ -1752,18 +1752,20 @@ function pkHero(p){
     ${p.options.map((o,i) => `<div class="pk-slide ${i===modalState.opt?"active":""}" data-s="${i}"><img src="${o.image || p.image}" alt=""></div>`).join("")}
     <span class="pk-glow"></span><i class="pk-sp s1"></i><i class="pk-sp s2"></i><i class="pk-sp s3"></i></div>`;
 }
+/* an option added in Store Manager has no "amt": take the number from its name */
+function amtOf(o){ return o.amt || (String(L(o.label)).match(/[\d,]+/) || [""])[0]; }
 function pkTabs(p){
   const last = p.options.length - 1;
   return `<div class="pk-tabs" style="--pk:${p.pk || "#2fd182"}">
     ${p.options.map((o,i) => `<button class="pk-tab ${i===modalState.opt?"active":""}" data-opt="${i}">
-      ${i===last && last>0 ? `<em>${T("best_value")}</em>` : ""}<b><bdi>${o.amt}</bdi></b><small>${L(p.unit)}</small></button>`).join("")}</div>
+      ${i===last && last>0 && !p.noBest ? `<em>${T("best_value")}</em>` : ""}<b><bdi>${amtOf(o)}</bdi></b><small>${L(p.unit)}</small></button>`).join("")}</div>
     ${noPrice(p) ? "" : `<div class="pk-price"><span id="pk-amt"></span><b id="pk-pr"></b></div>`}`;
 }
 function updatePicker(){
   const p = byId(modalState.id), o = p.options[modalState.opt];
   $$("#modal .pk-slide").forEach(e => e.classList.toggle("active", +e.dataset.s === modalState.opt));
   $$("#modal .pk-tab").forEach((e,i) => e.classList.toggle("active", i === modalState.opt));
-  const am = $("#pk-amt"); if(am) am.innerHTML = `<bdi>${o.amt} ${L(p.unit)}</bdi>`;
+  const am = $("#pk-amt"); if(am) am.innerHTML = `<bdi>${amtOf(o)} ${L(p.unit)}</bdi>`;
   const pr = $("#pk-pr"); if(pr){ pr.innerHTML = money(o.price); pr.classList.remove("pop"); void pr.offsetWidth; pr.classList.add("pop"); }
   const dsc = $("#modal .desc"); if(dsc) dsc.textContent = L(o.desc || p.desc);
   const tt = $("#modal .m-total"); if(tt && !dealOver(p)) tt.innerHTML = money(o.price * modalState.qty);
@@ -4223,7 +4225,18 @@ const PRODUCTS = [
     image:"itunes.jpg", bg:"#7a4fd8",
     name:{ en:"iTunes Gift Card", ckb:"کارتی دیاری iTunes", ar:"بطاقة هدايا iTunes" },
     desc:{ en:"For apps, games, music and subscriptions on iPhone, iPad and Mac.", ckb:"بۆ ئەپ، یاری و مۆسیقا لەسەر ئایفۆن، ئایپاد و ماک.", ar:"للتطبيقات والألعاب والموسيقى والاشتراكات على آيفون وآيباد وماك." },
-    options:[ {label:"$10", price:22000}, {label:"$15", price:31000}, {label:"$25", price:49500}, {label:"$50", price:95000}, {label:"$100", price:185000}, {label:"$200", price:368000} ] },];
+    options:[ {label:"$10", price:22000}, {label:"$15", price:31000}, {label:"$25", price:49500}, {label:"$50", price:95000}, {label:"$100", price:185000}, {label:"$200", price:368000} ] },
+
+  { isNew:true, id:"tiktok-coins", cat:"gift", platform:"TIKTOK", art:"apple", icon:"coin", label:"TIKTOK COINS", sold:0,
+    image:"tiktok-coins.jpg", bg:"#fef5e4", picker:true, pk:"#fe2c55", noBest:true,
+    unit:{ en:"Coins", ckb:"Coins", ar:"عملة" },
+    name:{ en:"TikTok Coins", ckb:"TikTok Coins", ar:"عملات TikTok" },
+    note:{ en:"To your own account", ckb:"بۆ ئەکاونتی خۆت", ar:"إلى حسابك الشخصي" },
+    desc:{ en:"The Coins go to your own personal TikTok account.\n\n✨ What you can do with TikTok Coins:\n• Send Gifts to creators during LIVE\n• Send Gifts on videos that accept them\n• Support your favourite creators\n• Stand out in the LIVE chat with your Gift\n\nTikTok rule: you must be 18 or older to use Coins.",
+           ckb:"Coinەکان دەچنە سەر ئەکاونتی TikTokی شەخسی خۆت.\n\n✨ سوودەکانی TikTok Coins:\n• ناردنی Gift لە کاتی LIVE\n• ناردنی Gift لەسەر ئەو ڤیدیۆیانەی Gift وەردەگرن\n• پشتگیری کردنی ئەو کەسانەی حەزت لێیانە\n• بە Giftەکەت لە LIVE دیار دەبیت\n\nیاسای TikTok: بۆ بەکارهێنانی Coin دەبێت تەمەنت ١٨ ساڵ یان زیاتر بێت.",
+           ar:"تصل العملات إلى حسابك الشخصي في TikTok.\n\n✨ فوائد عملات TikTok:\n• إرسال الهدايا لصنّاع المحتوى أثناء البث المباشر\n• إرسال الهدايا على الفيديوهات التي تقبلها\n• دعم صنّاع المحتوى المفضلين لديك\n• تظهر هديتك في دردشة البث\n\nقانون TikTok: يجب أن يكون عمرك ١٨ سنة أو أكثر." },
+    options:[ {label:"300 Coins", amt:"300", price:7000}, {label:"500 Coins", amt:"500", price:10000}, {label:"1,000 Coins", amt:"1,000", price:18500}, {label:"3,500 Coins", amt:"3,500", price:60000}, {label:"5,000 Coins", amt:"5,000", price:89000}, {label:"10,000 Coins", amt:"10,000", price:175000} ] },
+];
 
 /* ---------- 4) TEXT (every sentence in 3 languages) ---------- */
 const TEXT = {
@@ -4801,6 +4814,12 @@ const Catalog = (() => {
       });
     }
     if((cat.fixes || 0) < 29) cat.fixes = 29;
+    /* One-time (Jan 1): the gift section also sells social media coins: new name */
+    if((cat.fixes || 0) < 30){
+      const c = cat.categories.find(q => q.key === "gift"), s = ORIGINAL.categories.find(q => q.key === "gift");
+      if(c && s){ c.en = s.en; c.ckb = s.ckb; c.ar = s.ar; c.tag = copy(s.tag); }
+    }
+    if((cat.fixes || 0) < 30) cat.fixes = 30;
     return cat;
   }
   function apply(cat, images = {}){
@@ -5272,7 +5291,7 @@ function artHTML(p, extra = "", big){
 
 /* ---------- Product motion: each product gets its brand colour + its own little animation ---------- */
 const FX = {
-  "fn-gift-800":["coins","#a366ff"], "fn-vbucks":["coins","#a366ff"], "r6-credits":["coins","#4f9bff"], "marvel-rivals":["coins","#ff4050"], "dbd-auric-cells":["coins","#ff7a2a"], "rocket-league-credits":["coins","#3d8bff"], "fn-gift-1600":["coins","#a366ff"], "fn-gift-2400":["coins","#a366ff"], "fn-crew":["sparkle","#b46cff"],
+  "fn-gift-800":["coins","#a366ff"], "fn-vbucks":["coins","#a366ff"], "r6-credits":["coins","#4f9bff"], "marvel-rivals":["coins","#ff4050"], "dbd-auric-cells":["coins","#ff7a2a"], "tiktok-coins":["coins","#fe2c55"], "rocket-league-credits":["coins","#3d8bff"], "fn-gift-1600":["coins","#a366ff"], "fn-gift-2400":["coins","#a366ff"], "fn-crew":["sparkle","#b46cff"],
   netflix:["beam","#e50914"], shahid:["sparkle","#2fd3b5"], crunchyroll:["embers","#ff7a1a"], disney:["sparkle","#4f8dff"],
   appletv:["pulse","#d7d7e0"], prime:["pulse","#1fb6ff"],
   "gp-ultimate":["pulse","#21c21c"], "gp-premium":["pulse","#b46cff"], "pc-gamepass":["pulse","#9be36b"],
