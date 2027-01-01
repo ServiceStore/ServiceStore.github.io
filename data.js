@@ -68,7 +68,7 @@ const CATEGORIES = {
                  tag:{ en:"V-Bucks, PUBG UC, Fortnite Crew and more", ckb:"V-Bucks، UCی پەبجی، فۆرتنایت کرو و زیاتر", ar:"في-باكس وشدات ببجي وفورتنايت كرو والمزيد" } },
   mobile:      { icon:"phone",      color: "#f2a900", en: "Mobile",      ckb: "مۆبایل",     ar: "موبايل",
                  tag:{ en:"PUBG, Free Fire and more", ckb:"پەبجی، فری فایەر و زیاتر", ar:"ببجي وفري فاير والمزيد" } },
-  gift:        { icon:"gift",       color: "#a66bff", en: "Gift Cards & Social Media Coins", ckb: "گیفت کارت و Coinی سۆشیال میدیا", ar: "بطاقات الهدايا وعملات التواصل",
+  gift:        { icon:"gift",       color: "#a66bff", en: "Gift Cards & Social Media Coins", ckb: "گیفت کارت و کۆینی سۆشیال میدیا", ar: "بطاقات الهدايا وعملات التواصل",
                  tag:{ en:"iTunes, Xbox and TikTok Coins", ckb:"iTunes، ئێکس بۆکس و TikTok Coins", ar:"iTunes وإكس بوكس وعملات TikTok" } },
 };
 
@@ -2578,7 +2578,6 @@ const PRODUCTS = [
     image:"tiktok-coins.jpg", bg:"#fef5e4", picker:true, pk:"#fe2c55", noBest:true,
     unit:{ en:"Coins", ckb:"Coins", ar:"عملة" },
     name:{ en:"TikTok Coins", ckb:"TikTok Coins", ar:"عملات TikTok" },
-    note:{ en:"To your own account", ckb:"بۆ ئەکاونتی خۆت", ar:"إلى حسابك الشخصي" },
     desc:{ en:"The Coins go to your own personal TikTok account.\n\n✨ What you can do with TikTok Coins:\n• Send Gifts to creators during LIVE\n• Send Gifts on videos that accept them\n• Support your favourite creators\n• Stand out in the LIVE chat with your Gift\n\nTikTok rule: you must be 18 or older to use Coins.",
            ckb:"Coinەکان دەچنە سەر ئەکاونتی TikTokی شەخسی خۆت.\n\n✨ سوودەکانی TikTok Coins:\n• ناردنی Gift لە کاتی LIVE\n• ناردنی Gift لەسەر ئەو ڤیدیۆیانەی Gift وەردەگرن\n• پشتگیری کردنی ئەو کەسانەی حەزت لێیانە\n• بە Giftەکەت لە LIVE دیار دەبیت\n\nیاسای TikTok: بۆ بەکارهێنانی Coin دەبێت تەمەنت ١٨ ساڵ یان زیاتر بێت.",
            ar:"تصل العملات إلى حسابك الشخصي في TikTok.\n\n✨ فوائد عملات TikTok:\n• إرسال الهدايا لصنّاع المحتوى أثناء البث المباشر\n• إرسال الهدايا على الفيديوهات التي تقبلها\n• دعم صنّاع المحتوى المفضلين لديك\n• تظهر هديتك في دردشة البث\n\nقانون TikTok: يجب أن يكون عمرك ١٨ سنة أو أكثر." },

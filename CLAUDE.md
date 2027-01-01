@@ -46,7 +46,7 @@ If these notes and the files on GitHub disagree, GitHub is right.
 - A product, section or catalog change must go in **both** places: the separate file (`data.js` or `catalog.js`) and the copy inside `index.html`.
 - The catalog saved by Store Manager wins over `data.js`:
   - New products need `isNew:true`, or they will not appear for the owner's saved catalog.
-  - To change an existing product or section, add a one-time update in `mergeNew`, in both `catalog.js` and `index.html`. The last number used is `cat.fixes = 30`, so the next is 31.
+  - To change an existing product or section, add a one-time update in `mergeNew`, in both `catalog.js` and `index.html`. The last number used is `cat.fixes = 31`, so the next is 32.
   - To replace a product picture, raise that product's `imgFix` number.
 - After a catalog change, the owner opens Store Manager and taps **Save**.
 - Test before sending: phone size (390 px), no JavaScript errors, and with an older saved catalog.
@@ -220,7 +220,8 @@ Checked on 28 Dec at 4:29 PM: GitHub and the live site had everything here excep
 - Claude Pro Shared (1 month) = 15,000 (was 10,000). Private stays 32,000.
 
 ## TikTok Coins (added 1 Jan 2027, one-time update 30)
-- Section `gift` is now "گیفت کارت و Coinی سۆشیال میدیا".
+- Section `gift` is now "گیفت کارت و کۆینی سۆشیال میدیا" (the owner wants "کۆین" in Kurdish in the section name, one-time update 31).
+- The owner removed the yellow line "بۆ ئەکاونتی خۆت" under the product name. Do not add it back.
 - `tiktok-coins`, with tabs for the amounts (`picker:true`, set in `data.js` itself). `noBest:true` hides the "Best value" label. An amount added in Store Manager takes its number from its name (`amtOf`).
 - Prices: 300 = 7,000; 500 = 10,000; 1,000 = 18,500; 3,500 = 60,000; 5,000 = 89,000; 10,000 = 175,000. The owner kept 89,000 after being told it costs more per coin than the 3,500 pack.
 - Picture from the owner: `tiktok-coins.jpg` (separate file).

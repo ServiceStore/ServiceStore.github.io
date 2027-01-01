@@ -284,6 +284,14 @@ const Catalog = (() => {
       if(c && s){ c.en = s.en; c.ckb = s.ckb; c.ar = s.ar; c.tag = copy(s.tag); }
     }
     if((cat.fixes || 0) < 30) cat.fixes = 30;
+    /* One-time (Jan 1): "کۆین" in Kurdish in the section name, and no "your own account" line under TikTok Coins */
+    if((cat.fixes || 0) < 31){
+      const c = cat.categories.find(q => q.key === "gift"), s = ORIGINAL.categories.find(q => q.key === "gift");
+      if(c && s && c.ckb === "گیفت کارت و Coinی سۆشیال میدیا") c.ckb = s.ckb;
+      const t = cat.products.find(q => q.id === "tiktok-coins");
+      if(t && t.note && t.note.en === "To your own account") delete t.note;
+    }
+    if((cat.fixes || 0) < 31) cat.fixes = 31;
     return cat;
   }
   function apply(cat, images = {}){
